@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>খেদমত পয়েন্ট — মসজিদ মাদ্রাসার খেদমতের ফ্রি প্ল্যাটফর্ম</title>
+<meta name="description" content="খেদমত পয়েন্ট — মসজিদ ও মাদ্রাসার জন্য সম্পূর্ণ ফ্রি খেদমত প্ল্যাটফর্ম। ইমাম, খতিব, মুয়াজ্জিন, হাফেজ, নূরানী ও মাদরাসা শিক্ষকের নিয়োগ বিজ্ঞপ্তি এবং প্রার্থীর প্রোফাইল। নম্বর দেখতে কোনো টাকা লাগে না — কোনো প্রিমিয়াম নেই।">
+<meta name="theme-color" content="#D91668">
+<meta property="og:title" content="খেদমত পয়েন্ট — মসজিদ মাদ্রাসার খেদমতের ফ্রি প্ল্যাটফর্ম">
+<meta property="og:description" content="সম্পূর্ণ ফ্রি খেদমত প্ল্যাটফর্ম। নম্বর দেখতে কোনো টাকা লাগে না — কোনো প্রিমিয়াম নেই।">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D91668'/%3E%3Cpath d='M32 12c4 5 10 7 10 14v14H22V26c0-7 6-9 10-14z' fill='%23fff'/%3E%3Crect x='29' y='6' width='6' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'SolaimanLipi';src:url('./SolaimanLipi.ttf') format('truetype');font-weight:normal;font-style:normal}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--pink:#D91668;--pink-dark:#B30F55;--pink-soft:#FBDCE9;--pink-bg:#FDF0F5;--ink:#2b2320;--muted:#8a7a72;--cream:#FFF9F6;--line:#F3E2D8;--green:#1E9E62;--red:#D93A2B;--gold:#E9A100}
+html{font-size:15px}
+body{font-family:'SolaimanLipi','Hind Siliguri','Noto Sans Bengali',sans-serif;background:var(--cream);color:var(--ink);padding-bottom:84px;min-height:100vh;font-size:.9rem;line-height:1.45}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
+a{color:var(--pink);text-decoration:none}
+header{position:sticky;top:0;z-index:40;background:var(--pink);color:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.18);border-bottom:2px solid var(--pink-dark)}
+header .logo{width:38px;height:38px;flex:none;background:rgba(255,255,255,.16);border-radius:10px;display:flex;align-items:center;justify-content:center}
+header h1{font-size:1.08rem;font-weight:bold;line-height:1.15}
+header p{font-size:.7rem;opacity:.92}
+header .free{margin-left:auto;background:#fff;color:var(--pink);font-weight:bold;font-size:.72rem;border-radius:99px;padding:4px 10px;flex:none}
+main{max-width:680px;margin:0 auto;padding:11px 12px 8px}
+.hero{background:var(--pink);color:#fff;border-radius:14px;padding:16px 15px 14px;box-shadow:0 1px 4px rgba(90,40,20,.15);position:relative;overflow:hidden}
+
+.hero h2{font-size:1.33rem;line-height:1.3;margin-bottom:5px}
+.hero p{font-size:.88rem;opacity:.95;line-height:1.5}
+.hero .stats{display:flex;gap:8px;margin-top:11px;position:relative;z-index:1}
+.hero .stat{background:rgba(255,255,255,.18);border-radius:10px;padding:7px 8px;flex:1;text-align:center}
+.hero .stat b{font-size:1.02rem;display:block}
+.hero .stat span{font-size:.7rem;opacity:.92}
+.searchbar{display:flex;gap:8px;margin:11px 0 2px}
+.searchbar input{flex:1;border:1.5px solid var(--pink-soft);border-radius:11px;padding:9px 12px;background:#fff;min-height:44px;outline:none}
+.searchbar input:focus{border-color:var(--pink)}
+.searchbar .btn{flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pink);color:#fff;border-radius:10px;padding:9px 14px;font-size:.88rem;font-weight:bold;min-height:42px;box-shadow:0 1px 2px rgba(90,40,20,.12)}
+.btn:active{background:var(--pink-dark)}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--pink);border:2px solid var(--pink-soft);box-shadow:none}
+.btn.green{background:var(--green);box-shadow:0 1px 2px rgba(90,40,20,.12)}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:.82rem;border-radius:9px}
+.btn:disabled{opacity:.55}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#fff;border:1.5px solid var(--pink-soft);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:.84rem;min-height:38px}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:bold}
+.chips.lbl{flex-wrap:wrap;overflow:visible}
+select.sel{width:100%;border:1.5px solid var(--pink-soft);border-radius:10px;padding:9px 11px;background:#fff;min-height:44px;outline:none}
+select.sel:focus{border-color:var(--pink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px 11px;margin:9px 0;box-shadow:0 1px 2px rgba(90,40,20,.05)}
+.jhead{display:flex;align-items:flex-start;gap:10px}
+.jtitle{font-size:1rem;font-weight:bold;line-height:1.28}
+.jorg{color:var(--pink);font-weight:bold;font-size:.88rem;margin-top:1px}
+.savebtn{margin-left:auto;flex:none;width:36px;height:36px;border-radius:10px;background:var(--pink-bg);color:var(--pink);display:flex;align-items:center;justify-content:center}
+.savebtn.on{background:var(--pink);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:7px;font-size:.8rem;color:#5c4c44}
+.meta b{color:var(--ink)}
+.badge{display:inline-block;background:var(--pink-soft);color:var(--pink-dark);border-radius:99px;padding:2px 9px;font-size:.72rem;font-weight:bold;white-space:nowrap}
+.badge.type{background:#EFE7FB;color:#5B3FA8}
+.badge.filled{background:#E4F5EC;color:var(--green)}
+.badge.hiddenb{background:#F6E3E0;color:var(--red)}
+.badge.newb{background:#FCEFD2;color:#8A5A00}
+.cardfoot{display:flex;align-items:center;gap:8px;margin-top:10px}
+.cardfoot .ago{color:var(--muted);font-size:.78rem}
+.cardfoot .btn{margin-left:auto}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:4px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 10px;text-align:center;box-shadow:0 1px 2px rgba(90,40,20,.05);cursor:pointer}
+.avatar{width:54px;height:54px;border-radius:50%;margin:0 auto 7px;background:var(--pink-soft);color:var(--pink-dark);display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:bold;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.ccard .nm{font-weight:bold;font-size:.95rem;line-height:1.28}
+.ccard .sub{color:var(--muted);font-size:.78rem;margin-top:2px;line-height:1.4}
+.detailrow{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.detailrow .k{color:var(--muted);flex:none;width:106px}
+.detailrow .v{font-weight:bold}
+.callrow{display:flex;gap:8px;margin:13px 0 5px}
+.callrow .btn{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);display:flex;box-shadow:0 -1px 3px rgba(90,40,20,.08);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:7px 2px 9px;font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center}
+nav button .ic{line-height:1;display:flex}nav button .ic svg{display:block}
+nav button.on{color:var(--pink);font-weight:bold}
+nav button.post .ic{background:var(--pink);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-14px;box-shadow:0 1px 3px rgba(0,0,0,.2);border:3px solid #fff}
+label.lbl{display:block;font-size:.82rem;color:var(--muted);margin:11px 0 4px}
+input.inp,textarea.inp{width:100%;border:1.5px solid var(--pink-soft);border-radius:10px;padding:9px 11px;background:#fff;min-height:44px;outline:none}
+textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
+input.inp:focus,textarea.inp:focus{border-color:var(--pink)}
+.tabs{display:flex;background:var(--pink-soft);border-radius:11px;padding:4px;gap:4px;margin-bottom:6px}
+.tabs button{flex:1;border-radius:9px;padding:9px 6px;font-size:.9rem;color:var(--pink-dark)}
+.tabs button.on{background:#fff;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.empty{text-align:center;color:var(--muted);padding:28px 14px;font-size:.92rem;line-height:1.6}
+.empty .big{display:block;margin-bottom:8px;line-height:1}
+h2.sec{font-size:1.05rem;margin:12px 0 3px}
+.backbtn{color:var(--pink);font-size:.92rem;font-weight:bold;padding:7px 0;display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.skel{border-radius:13px;background:linear-gradient(90deg,#F7E8EE 25%,#FDF3F7 50%,#F7E8EE 75%);background-size:200% 100%;animation:sk 1.2s infinite;height:118px;margin:11px 0}
+@keyframes sk{to{background-position:-200% 0}}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#2b2320;color:#fff;padding:10px 16px;border-radius:99px;font-size:.87rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.notice{background:#FFF4DE;border:1px solid #F2D488;color:#7A5A00;border-radius:11px;padding:10px 12px;font-size:.85rem;line-height:1.5;margin:9px 0}
+footer{max-width:680px;margin:14px auto 0;padding:14px 14px 4px;text-align:center;color:var(--muted);font-size:.8rem;line-height:1.6}
+footer b{color:var(--pink)}
+.profilehead{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center;margin:9px 0}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.minirow .btn{flex:1;min-width:100px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+@media(max-width:380px){.cgrid{grid-template-columns:1fr 1fr}.detailrow .k{width:100px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="5.5" r="1.8"/><path d="M32 8v6"/><path d="M32 14c5.5 6.5 12 9 12 18v13H20V32c0-9 6.5-11.5 12-18z"/><path d="M27.5 45v-5.5a4.5 4.5 0 0 1 9 0V45"/><path d="M15 45h34"/><path d="M10 45V25"/><path d="M6.5 25h7"/><path d="M10 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/><path d="M54 45V25"/><path d="M50.5 25h7"/><path d="M54 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/></svg></div>
+  <div><h1>খেদমত পয়েন্ট</h1><p>মসজিদ–মাদ্রাসার ফ্রি খেদমত প্ল্যাটফর্ম</p></div>
+  <div class="free">সম্পূর্ণ ফ্রি</div>
+</header>
+<main id="app"><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>
+<footer>
+  <div><b>খেদমত পয়েন্ট</b> — মসজিদ ও মাদ্রাসার খেদমতের সম্পূর্ণ ফ্রি প্ল্যাটফর্ম।</div>
+  <div>আমাদের প্রতিশ্রুতি: <b>সম্পূর্ণ ফ্রি — কোনো প্রিমিয়াম নেই</b>, নম্বর দেখতে কখনো টাকা লাগবে না।</div>
+  <div>গোপনীয়তা: আপনার দেওয়া মোবাইল নম্বর শুধু খেদমতের যোগাযোগের জন্যই পোস্টে প্রকাশিত হয়। ভুল বা ভুয়া পোস্ট দেখলে রিপোর্ট করুন।</div>
+</footer>
+<nav id="tabbar">
+  <button data-nav="home"><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6h5v6"/></svg></span>হোম</button>
+  <button data-nav="jobs"><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>নিয়োগ</button>
+  <button data-nav="post" class="post"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>পোস্ট করুন</button>
+  <button data-nav="cands"><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.3 12 4.5l10 4.8L12 14z"/><path d="M6 11.3V16c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.7"/><path d="M22 9.3V15"/></svg></span>প্রার্থী</button>
+  <button data-nav="me"><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.6c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/></svg></span>আমার</button>
+</nav>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ================= খেদমত পয়েন্ট — অ্যাপ লজিক ================= */
+'use strict';
+var SB=null;
+try{if(window.supabase&&window.supabase.createClient){SB=window.supabase.createClient('https://diyqsmjrzyczcfkstqpy.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpeXFzbWpyenljemNma3N0cXB5Iiwicm9sZSI6ImFub29iLCJpYXQiOjE3OTYwODEwOTksImV4cCI6MjExMTY1NzA5OX0.TCadu2o8P1JRGKVU6aQYvf9X6TtcAvFuLUV_HaQ8udw');}}catch(e){SB=null;}
+
+var ORG_TYPES=['মসজিদ','পুরুষ মাদ্রাসা','মহিলা মাদ্রাসা'];
+var POSTS=['ইমাম','খতিব','মুয়াজ্জিন','হাফেজ','নূরানী শিক্ষক','মাদরাসা শিক্ষক','অন্যান্য'];
+var DIVISIONS=['ঢাকা','চট্টগ্রাম','রাজশাহী','খুলনা','বরিশাল','সিলেট','রংপুর','ময়মনসিংহ'];
+var DISTRICTS={
+'ঢাকা':['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','টাঙ্গাইল','নরসিংদী','মুন্সীগঞ্জ','মানিকগঞ্জ','মাদারীপুর','রাজবাড়ী','গোপালগঞ্জ','ফরিদপুর','শরীয়তপুর','কিশোরগঞ্জ'],
+'চট্টগ্রাম':['চট্টগ্রাম','কক্সবাজার','কুমিল্লা','ফেনী','ব্রাহ্মণবাড়িয়া','চাঁদপুর','লক্ষ্মীপুর','নোয়াখালী','খাগড়াছড়ি','রাঙ্গামাটি','বান্দরবান'],
+'রাজশাহী':['রাজশাহী','বগুড়া','পাবনা','সিরাজগঞ্জ','নাটোর','চাঁপাইনবাবগঞ্জ','নওগাঁ','জয়পুরহাট'],
+'খুলনা':['খুলনা','যশোর','কুষ্টিয়া','ঝিনাইদহ','সাতক্ষীরা','বাগেরহাট','চুয়াডাঙ্গা','মেহেরপুর','নড়াইল','মাগুরা'],
+'বরিশাল':['বরিশাল','পটুয়াখালী','ভোলা','পিরোজপুর','বরগুনা','ঝালকাঠি'],
+'সিলেট':['সিলেট','মৌলভীবাজার','হবিগঞ্জ','সুনামগঞ্জ'],
+'রংপুর':['রংপুর','দিনাজপুর','কুড়িগ্রাম','গাইবান্ধা','লালমনিরহাট','নীলফামারী','পঞ্চগড়','ঠাকুরগাঁও'],
+'ময়মনসিংহ':['ময়মনসিংহ','জামালপুর','নেত্রকোণা','শেরপুর']};
+var ALL_DISTRICTS=[];Object.keys(DISTRICTS).forEach(function(d){DISTRICTS[d].forEach(function(x){ALL_DISTRICTS.push(x);});});
+function districtDivision(d){for(var dv in DISTRICTS){if(DISTRICTS[dv].indexOf(d)>=0)return dv;}return '';}
+function districtOptions(sel){var h='<option value="">সব জেলা</option>';DIVISIONS.forEach(function(dv){h+='<optgroup label="'+dv+' বিভাগ">';DISTRICTS[dv].forEach(function(d){h+='<option value="'+d+'"'+(d===sel?' selected':'')+'>'+d+'</option>';});h+='</optgroup>';});return h;}
+
+/* ---------- ডেমো ডেটা (টেবিল তৈরি না হলে প্রিভিউয়ের জন্য) ---------- */
+function hoursAgo(h){return new Date(Date.now()-h*3600*1000).toISOString();}
+var DEMO_JOBS=[
+{id:'demo-j1',user_id:'demo',org_name:'বায়তুল আমান জামে মসজিদ',org_type:'মসজিদ',post_title:'ইমাম',district:'ময়মনসিংহ',upazila:'গফরগাঁও',hadiya:'১৫,০০০ টাকা (আলোচনা সাপেক্ষ)',facilities:'থাকা ও খাওয়ার ব্যবস্থা আছে',qualification:'দাওরা হাদিস (কামিল), হাফেজ হলে অগ্রাধিকার',description:'জুমার খুতবা ও পাঁচ ওয়াক্ত নামাজের ইমামতি করতে হবে। স্থানীয় প্রার্থীদের অগ্রাধিকার দেওয়া হবে।',mobile:'01712345678',status:'active',created_at:hoursAgo(2)},
+{id:'demo-j2',user_id:'demo',org_name:'দারুল উলুম হাফিজিয়া মাদরাসা',org_type:'পুরুষ মাদ্রাসা',post_title:'হাফেজ',district:'ঢাকা',upazila:'যাত্রাবাড়ী',hadiya:'১২,০০০ টাকা',facilities:'থাকা ফ্রি, খাওয়া মাদরাসায়',qualification:'হিফজ সম্পন্ন, নূরানী প্রশিক্ষণ থাকলে ভালো',description:'হিফজ বিভাগে শিক্ষক প্রয়োজন। অভিজ্ঞতা কমপক্ষে ২ বছর হলে ভালো হয়।',mobile:'01812345678',status:'active',created_at:hoursAgo(5)},
+{id:'demo-j3',user_id:'demo',org_name:'নূরানী তালিমুল কুরআন মাদরাসা',org_type:'পুরুষ মাদ্রাসা',post_title:'নূরানী শিক্ষক',district:'কুমিল্লা',upazila:'লাকসাম',hadiya:'১০,০০০–১২,০০০ টাকা',facilities:'থাকার ব্যবস্থা আছে',qualification:'নূরানী মুয়াল্লিম প্রশিক্ষণপ্রাপ্ত, প্রথম বিভাগ',description:'নূরানী বিভাগে ২ জন শিক্ষক নিয়োগ দেওয়া হবে। আবেদনের সময় সনদের কপি আনতে হবে।',mobile:'01912345678',status:'active',created_at:hoursAgo(11)},
+{id:'demo-j4',user_id:'demo',org_name:'জামিয়া ইসলামিয়া মহিলা মাদরাসা',org_type:'মহিলা মাদ্রাসা',post_title:'মাদরাসা শিক্ষক',district:'চট্টগ্রাম',upazila:'হাটহাজারী',hadiya:'১৩,০০০ টাকা',facilities:'থাকা ও খাওয়ার ব্যবস্থা আছে',qualification:'আলেমা (দাওরা সম্পন্না)',description:'মহিলা মাদরাসার জন্য একজন আলেমা শিক্ষিকা প্রয়োজন। কিতাব বিভাগে পড়াতে হবে।',mobile:'01612345678',status:'active',created_at:hoursAgo(26)},
+{id:'demo-j5',user_id:'demo',org_name:'রেলওয়ে কলোনি জামে মসজিদ',org_type:'মসজিদ',post_title:'মুয়াজ্জিন',district:'রাজশাহী',upazila:'রাজশাহী সদর',hadiya:'৮,০০০ টাকা',facilities:'মসজিদ সংলগ্ন থাকার রুম আছে',qualification:'সুমধুর কণ্ঠ, সহীহ তিলাওয়াত',description:'পাঁচ ওয়াক্ত আজান ও মসজিদের দেখাশোনার জন্য মুয়াজ্জিন প্রয়োজন।',mobile:'01512345678',status:'active',created_at:hoursAgo(50)},
+{id:'demo-j6',user_id:'demo',org_name:'মারকাজুল হিদায়া মাদরাসা',org_type:'পুরুষ মাদ্রাসা',post_title:'খতিব',district:'খুলনা',upazila:'খুলনা সদর',hadiya:'আলোচনা সাপেক্ষ',facilities:'থাকা-খাওয়া ফ্রি',qualification:'দাওরা হাদিস, খুতবায় দক্ষ',description:'জামে মসজিদে জুমার খুতবার জন্য খতিব প্রয়োজন। সাথে মাদরাসায় কিছু ক্লাস নেওয়ার সুযোগ আছে।',mobile:'01312345678',status:'active',created_at:hoursAgo(74)}];
+var DEMO_CANDS=[
+{id:'demo-c1',user_id:'demo',name:'হাফেজ মোঃ আব্দুল্লাহ',photo_url:'',post_wanted:'ইমাম',qualification:'দাওরা হাদিস (কামিল), হাফেজ',district:'ঢাকা',upazila:'ডেমরা',expected_hadiya:'১৫,০০০ টাকা',experience:'৩ বছর ইমামতির অভিজ্ঞতা',about:'সহীহ-শুদ্ধ তিলাওয়াত ও জুমার খুতবায় অভিজ্ঞ। যেকোনো এলাকায় যেতে রাজি আছি।',mobile:'01798765432',status:'active',created_at:hoursAgo(3)},
+{id:'demo-c2',user_id:'demo',name:'মাওলানা মোঃ ইউসুফ আলী',photo_url:'',post_wanted:'নূরানী শিক্ষক',qualification:'নূরানী মুয়াল্লিম প্রশিক্ষণ, প্রথম বিভাগ',district:'ময়মনসিংহ',upazila:'গফরগাঁও',expected_hadiya:'১১,০০০ টাকা',experience:'৪ বছর নূরানী বিভাগে শিক্ষকতা',about:'শিশুদের পড়াতে ভালোবাসি। ময়মনসিংহ বিভাগের মধ্যে হলে ভালো হয়।',mobile:'01898765432',status:'active',created_at:hoursAgo(9)},
+{id:'demo-c3',user_id:'demo',name:'হাফেজ কারী মোঃ সাইফুল ইসলাম',photo_url:'',post_wanted:'হাফেজ',qualification:'হিফজ সম্পন্ন, কারী (কিরাত প্রশিক্ষণ)',district:'সিলেট',upazila:'সিলেট সদর',expected_hadiya:'১২,০০০ টাকা',experience:'২ বছর হিফজ বিভাগে শিক্ষকতা',about:'তারাবির নামাজ পড়ানোর অভিজ্ঞতা আছে।',mobile:'01998765432',status:'active',created_at:hoursAgo(30)},
+{id:'demo-c4',user_id:'demo',name:'মুফতি মোঃ রফিকুল ইসলাম',photo_url:'',post_wanted:'মাদরাসা শিক্ষক',qualification:'দাওরা হাদিস, ইফতা সম্পন্ন',district:'বরিশাল',upazila:'বরিশাল সদর',expected_hadiya:'আলোচনা সাপেক্ষ',experience:'৬ বছর কিতাব বিভাগে শিক্ষকতা',about:'ফিকহ ও উসুলে ফিকহ পড়াতে পারদর্শী।',mobile:'01698765432',status:'active',created_at:hoursAgo(55)}];
+
+/* ---------- অবস্থা (state) ---------- */
+var DEMO=false;
+var JOBS=[],CANDS=[];
+var USER=null,UNAME='';
+var F={q:'',org:'',post:'',district:''};
+var CF={q:'',division:''};
+var POST_TAB='job',EDIT_ID=null,EDIT_KIND=null;
+try{UNAME=localStorage.getItem('kg_name')||'';}catch(e){}
+try{F.district=localStorage.getItem('kg_district')||'';}catch(e){}
+
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var BN_D=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN_D[+d];});}
+function ago(iso){var s=(Date.now()-new Date(iso).getTime())/1000;if(s<60)return 'এইমাত্র';var m=Math.floor(s/60);if(m<60)return bn(m)+' মিনিট আগে';var h=Math.floor(m/60);if(h<24)return bn(h)+' ঘণ্টা আগে';var d=Math.floor(h/24);if(d<30)return bn(d)+' দিন আগে';var mo=Math.floor(d/30);if(mo<12)return bn(mo)+' মাস আগে';return bn(Math.floor(mo/12))+' বছর আগে';}
+/* ---------- ক্লাসিক SVG আইকন (Sadai Khata স্টাইল) ---------- */
+var ICONS={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6h5v6"/>',
+mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+grad:'<path d="M2 9.3 12 4.5l10 4.8L12 14z"/><path d="M6 11.3V16c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.7"/><path d="M22 9.3V15"/>',
+user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 19.6c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>',
+pin:'<path d="M12 21.5s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10.3" r="2.6"/>',
+money:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.7"/><path d="M6 9.6h.01M18 14.4h.01"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+chat:'<path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 16v-4.5"/><path d="M12 8h.01"/>',
+edit:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/>',
+bookmark:'<path d="M19 21l-7-4.6L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+xc:'<circle cx="12" cy="12" r="8.5"/><path d="m15 9-6 6M9 9l6 6"/>',
+briefcase:'<rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M2.5 12.5h19"/>',
+mobile:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18.2h.01"/>',
+refresh:'<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>',
+back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+dome:'<circle cx="12" cy="2.7" r="1"/><path d="M12 4.6c.8 2.1 4.5 3.3 4.5 6.9v5.5h-9V11.5c0-3.6 3.7-4.8 4.5-6.9z"/><path d="M3.5 20.5h17"/><path d="M4.5 20.5v-6.5"/><path d="M19.5 20.5v-6.5"/><path d="M10 20.5v-2.8a2 2 0 0 1 4 0v2.8"/><path d="M2.8 14h3.4M17.8 14h3.4"/>'
+};
+function ic(n,sz){sz=sz||17;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;flex:none">'+(ICONS[n]||'')+'</svg>';}
+function isNew(iso){return (Date.now()-new Date(iso).getTime())<24*3600*1000;}
+function isOld(iso){return (Date.now()-new Date(iso).getTime())>7*24*3600*1000;}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2600);}
+function waNum(m){var d=String(m||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='880'+d.slice(1);return d;}
+function savedIds(){try{return JSON.parse(localStorage.getItem('kg_saved')||'[]');}catch(e){return[];}}
+function isSaved(id){return savedIds().indexOf(id)>=0;}
+function toggleSave(id){var a=savedIds(),i=a.indexOf(id);if(i>=0){a.splice(i,1);toast('সেভ সরিয়ে দেওয়া হয়েছে');}else{a.push(id);toast('পোস্ট সেভ করা হয়েছে');}try{localStorage.setItem('kg_saved',JSON.stringify(a));}catch(e){}render();}
+</script>
+<script>
+/* ---------- ডেটা লোড ---------- */
+async function loadData(){
+  if(!SB){DEMO=true;JOBS=DEMO_JOBS.slice();CANDS=DEMO_CANDS.slice();return;}
+  try{
+    var r1=await SB.from('khedmot_jobs').select('*').eq('status','active').order('created_at',{ascending:false}).limit(200);
+    if(r1.error)throw r1.error;
+    var r2=await SB.from('khedmot_candidates').select('*').eq('status','active').order('created_at',{ascending:false}).limit(200);
+    if(r2.error)throw r2.error;
+    JOBS=r1.data||[];CANDS=r2.data||[];DEMO=false;
+  }catch(e){DEMO=true;JOBS=DEMO_JOBS.slice();CANDS=DEMO_CANDS.slice();}
+}
+async function loadMine(){
+  if(DEMO||!USER)return{jobs:[],cands:[]};
+  var r1=await SB.from('khedmot_jobs').select('*').eq('user_id',USER.id).order('created_at',{ascending:false});
+  var r2=await SB.from('khedmot_candidates').select('*').eq('user_id',USER.id).order('created_at',{ascending:false});
+  return{jobs:r1.data||[],cands:r2.data||[]};
+}
+
+/* ---------- লগইন (নাম + মোবাইল — Sadai Khata মডেল) ---------- */
+async function authRestore(){
+  if(!SB)return;
+  try{var s=await SB.auth.getSession();if(s.data&&s.data.session)USER=s.data.session.user;}catch(e){}
+}
+async function doLogin(name,mob){
+  mob=String(mob||'').replace(/\D/g,'');
+  if(!/^01[3-9]\d{8}$/.test(mob))return{ok:false,msg:'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।'};
+  if(!SB||DEMO)return{ok:false,msg:'সার্ভার এখনো চালু হয়নি — শীঘ্রই আসছে।'};
+  var email=mob+'@khedmot.app',pw='KHEDMOT-'+mob+'-sync-2026';
+  try{
+    var r=await SB.auth.signInWithPassword({email:email,password:pw});
+    if(!r.error&&r.data&&r.data.user){USER=r.data.user;if(name){UNAME=name;try{localStorage.setItem('kg_name',name);}catch(e){}}return{ok:true};}
+    var su=await SB.auth.signUp({email:email,password:pw,options:{data:{display_name:name||''}}});
+    if(su.error)return{ok:false,msg:'লগইন করা যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।'};
+    if(su.data&&su.data.user){USER=su.data.user;}
+    else{var r2=await SB.auth.signInWithPassword({email:email,password:pw});if(r2.error||!(r2.data&&r2.data.user))return{ok:false,msg:'এখন লগইন করা যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।'};USER=r2.data.user;}
+    if(name){UNAME=name;try{localStorage.setItem('kg_name',name);}catch(e){}}
+    return{ok:true};
+  }catch(e){return{ok:false,msg:'লগইন করা যাচ্ছে না — ইন্টারনেট সংযোগ দেখুন।'};}
+}
+async function doLogout(){try{if(SB)await SB.auth.signOut();}catch(e){}USER=null;toast('লগআউট হয়েছে');location.hash='#/';render();}
+
+/* ---------- কার্ড রেন্ডার ---------- */
+function jobCard(j){
+  var sv=isSaved(j.id);
+  var h='<div class="card"><div class="jhead"><div><div class="jtitle">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+'</div></div>'
+    +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')" title="সেভ করুন">'+ic('bookmark',19)+'</button></div>'
+    +'<div style="margin-top:7px"><span class="badge type">'+esc(j.org_type)+'</span> <span class="badge">'+esc(j.post_title)+'</span>'
+    +(j.status==='filled'?' <span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':'')+(j.status==='hidden'?' <span class="badge hiddenb">লুকানো</span>':'')+(isNew(j.created_at)?' <span class="badge newb">নতুন</span>':'')+'</div>'
+    +'<div class="meta"><span>'+ic('pin',14)+' <b>'+esc(j.district)+'</b>'+(j.upazila?', '+esc(j.upazila):'')+'</span>'
+    +(j.hadiya?'<span>'+ic('money',14)+' <b>'+esc(j.hadiya)+'</b></span>':'')
+    +(j.facilities?'<span>'+ic('home',14)+' '+esc(j.facilities)+'</span>':'')+'</div>'
+    +'<div class="cardfoot"><span class="ago">'+ic('clock',13)+' '+ago(j.created_at)+'</span>'
+    +'<button class="btn sm" onclick="location.hash=\'#/job/'+j.id+'\'">বিস্তারিত →</button></div></div>';
+  return h;
+}
+function candCard(c){
+  var av=c.photo_url?'<img src="'+esc(c.photo_url)+'" alt="">':esc((c.name||'প').trim().charAt(0));
+  return '<div class="ccard" onclick="location.hash=\'#/cand/'+c.id+'\'"><div class="avatar">'+av+'</div>'+(isNew(c.created_at)?'<div style="margin-bottom:4px"><span class="badge newb">নতুন</span></div>':'')
+    +'<div class="nm">'+esc(c.name)+'</div><div class="sub"><b style="color:var(--pink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div></div>';
+}
+function matchJob(j){
+  if(F.org&&j.org_type!==F.org)return false;
+  if(F.post&&j.post_title!==F.post)return false;
+  if(F.district&&j.district!==F.district)return false;
+  if(F.q){var t=(j.post_title+' '+j.org_name+' '+j.district+' '+(j.upazila||'')+' '+(j.description||'')+' '+(j.qualification||''));if(t.indexOf(F.q)<0)return false;}
+  return true;
+}
+function chipsHTML(){
+  var h='<div class="chips">';
+  h+='<button class="chip'+(F.org===''?' on':'')+'" onclick="setF(\'org\',\'\')">সব</button>';
+  ORG_TYPES.forEach(function(t){h+='<button class="chip'+(F.org===t?' on':'')+'" onclick="setF(\'org\',\''+t+'\')">'+t+'</button>';});
+  h+='</div><div class="chips lbl">';
+  h+='<button class="chip'+(F.post===''?' on':'')+'" onclick="setF(\'post\',\'\')">সব পদ</button>';
+  POSTS.forEach(function(p){h+='<button class="chip'+(F.post===p?' on':'')+'" onclick="setF(\'post\',\''+p+'\')">'+p+'</button>';});
+  h+='</div>';
+  return h;
+}
+function setF(k,v){F[k]=v;if(k==='district'){try{localStorage.setItem('kg_district',v);}catch(e){}}render();}
+function myDistrict(){try{return localStorage.getItem('kg_district')||'';}catch(e){return '';}}
+function toggleMyDistrict(){var d=myDistrict();F.district=(F.district===d)?'':d;render();}
+function myDistrictChip(){var d=myDistrict();if(!d)return '';var on=F.district===d;return '<div class="chips"><button class="chip'+(on?' on':'')+'" onclick="toggleMyDistrict()">'+ic('pin',14)+' শুধু আমার জেলা: '+esc(d)+'</button></div>';}
+function setCF(k,v){CF[k]=v;render();}
+</script>
+<script>
+/* ---------- ভিউসমূহ ---------- */
+function viewHome(){
+  var list=JOBS.filter(matchJob);
+  var h='<div class="hero"><h2>'+ic('dome',24)+' খেদমত নিয়ে আর নয় হতাশা</h2>'
+    +'<p>মসজিদ–মাদ্রাসার সব নিয়োগ বিজ্ঞপ্তি এক জায়গায় — <b>সম্পূর্ণ ফ্রি</b>, নম্বর দেখতে কোনো টাকা লাগে না।</p>'
+    +'<div class="stats"><div class="stat"><b>'+bn(JOBS.length)+'+</b><span>নিয়োগ বিজ্ঞপ্তি</span></div>'
+    +'<div class="stat"><b>'+bn(CANDS.length)+'+</b><span>খেদমত প্রার্থী</span></div>'
+    +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
+    +'<div class="searchbar"><input id="hq" type="search" placeholder="জেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;refreshFeed()">'
+    +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
+    +chipsHTML()
+    +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'+myDistrictChip()
+    +(DEMO?'<div class="notice">'+ic('info',14)+' এটি এখন প্রিভিউ মোডে আছে — নমুনা পোস্ট দেখানো হচ্ছে। আসল সার্ভার চালু হলেই সবার পোস্ট এখানে দেখা যাবে।</div>':'')
+    +'<h2 class="sec">সর্বশেষ নিয়োগ বিজ্ঞপ্তি</h2><div id="feed">'
+    +(list.length?list.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('search',40)+'</span>এই ফিল্টারে কোনো পোস্ট পাওয়া যায়নি।<br>ফিল্টার বদলে আবার দেখুন।</div>')
+    +'</div>'
+    +'<h2 class="sec">খেদমত প্রার্থীরা</h2><div class="cgrid">'
+    +(CANDS.length?CANDS.slice(0,4).map(candCard).join(''):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এখনো কোনো প্রার্থীর প্রোফাইল নেই।</div>')
+    +'</div><button class="btn ghost block" style="margin-top:12px" onclick="location.hash=\'#/cands\'">সব প্রার্থী দেখুন →</button>';
+  $('#app').innerHTML=h;
+}
+function refreshFeed(){var list=JOBS.filter(matchJob);var f=$('#feed');if(f)f.innerHTML=list.length?list.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('search',40)+'</span>কোনো পোস্ট পাওয়া যায়নি।</div>';}
+function viewJobs(){
+  var list=JOBS.filter(matchJob);
+  var h='<h2 class="sec">'+ic('mega',18)+' সকল নিয়োগ বিজ্ঞপ্তি ('+bn(list.length)+')</h2>'
+    +'<div class="searchbar"><input type="search" placeholder="জেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;render()">'
+    +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' দিন</button></div>'
+    +chipsHTML()
+    +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'+myDistrictChip()
+    +(list.length?list.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('inbox',40)+'</span>এই ফিল্টারে কোনো নিয়োগ বিজ্ঞপ্তি নেই।</div>');
+  $('#app').innerHTML=h;
+}
+function findJob(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id===id)return JOBS[i];for(var i=0;i<DEMO_JOBS.length;i++)if(DEMO_JOBS[i].id===id)return DEMO_JOBS[i];return null;}
+function findCand(id){for(var i=0;i<CANDS.length;i++)if(CANDS[i].id===id)return CANDS[i];for(var i=0;i<DEMO_CANDS.length;i++)if(DEMO_CANDS[i].id===id)return DEMO_CANDS[i];return null;}
+function dRow(k,v){if(!v)return '';return '<div class="detailrow"><div class="k">'+k+'</div><div class="v">'+esc(v)+'</div></div>';}
+function viewJobDetail(id){
+  var j=findJob(id);
+  if(!j){$('#app').innerHTML='<div class="empty"><span class="big">'+ic('xc',40)+'</span>পোস্টটি পাওয়া যায়নি।</div>';return;}
+  var sv=isSaved(j.id);
+  var h='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
+    +'<div class="card"><div class="jhead"><div><div class="jtitle" style="font-size:1.12rem">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+'</div></div>'
+    +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')">'+ic('bookmark',19)+'</button></div>'
+    +'<div style="margin-top:7px"><span class="badge type">'+esc(j.org_type)+'</span> <span class="badge">'+esc(j.post_title)+'</span></div>'
+    +dRow(ic('pin',15)+' এলাকা',j.district+(j.upazila?', '+j.upazila:''))
+    +dRow(ic('money',15)+' হাদিয়া/বেতন',j.hadiya)
+    +dRow(ic('home',15)+' থাকা-খাওয়া',j.facilities)
+    +dRow(ic('grad',15)+' যোগ্যতা',j.qualification)
+    +(j.description?'<div style="margin-top:12px;line-height:1.55">'+esc(j.description)+'</div>':'')
+    +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(j.created_at)+'</div></div>'
+    +'<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+bn(j.mobile)+'</div></div>'
+    +'<div class="callrow"><a class="btn green" href="tel:+88'+esc(j.mobile)+'">'+ic('phone',16)+' কল করুন</a>'
+    +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/'+waNum(j.mobile)+'?text='+encodeURIComponent('আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার \''+j.post_title+'\' পদের পোস্টটি দেখে যোগাযোগ করছি। আমি এই খেদমতে আগ্রহী।')+'">'+ic('chat',16)+' WhatsApp</a></div>'
+    +'<div class="minirow"><button class="btn ghost sm" onclick="sharePost(\''+j.id+'\',\''+esc(j.post_title)+'\')">'+ic('link',15)+' শেয়ার করুন</button>'
+    +'<button class="btn ghost sm" onclick="reportPost(\''+j.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div>'
+    +'<p style="color:var(--muted);font-size:.78rem;margin-top:10px;line-height:1.5">'+ic('check',14)+' খেদমত পয়েন্টে নম্বর দেখতে কোনো টাকা লাগে না — সরাসরি প্রতিষ্ঠানে যোগাযোগ করুন। যাওয়ার আগে ফোনে কথা বলে নিশ্চিত হয়ে নিন।</p></div>';
+  $('#app').innerHTML=h;
+}
+function viewCands(){
+  var list=CANDS.filter(function(c){
+    if(CF.division&&districtDivision(c.district)!==CF.division)return false;
+    if(CF.q){var t=c.name+' '+c.post_wanted+' '+c.district+' '+(c.qualification||'');if(t.indexOf(CF.q)<0)return false;}
+    return true;});
+  var h='<h2 class="sec">'+ic('grad',18)+' খেদমত প্রার্থী ('+bn(list.length)+')</h2>'
+    +'<div class="searchbar"><input type="search" placeholder="জেলা অথবা নাম লিখে খুঁজুন…" value="'+esc(CF.q)+'" oninput="CF.q=this.value;render()"></div>'
+    +'<div class="chips"><button class="chip'+(CF.division===''?' on':'')+'" onclick="setCF(\'division\',\'\')">সব বিভাগ</button>';
+  DIVISIONS.forEach(function(d){h+='<button class="chip'+(CF.division===d?' on':'')+'" onclick="setCF(\'division\',\''+d+'\')">'+d+'</button>';});
+  h+='</div>'
+    +(list.length?'<div class="cgrid">'+list.map(candCard).join('')+'</div>':'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এই ফিল্টারে কোনো প্রার্থী পাওয়া যায়নি।</div>')
+    +'<button class="btn block" style="margin-top:14px" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' আপনার প্রোফাইল পোস্ট করুন</button>';
+  $('#app').innerHTML=h;
+}
+function viewCandDetail(id){
+  var c=findCand(id);
+  if(!c){$('#app').innerHTML='<div class="empty"><span class="big">'+ic('xc',40)+'</span>প্রোফাইলটি পাওয়া যায়নি।</div>';return;}
+  var av=c.photo_url?'<img src="'+esc(c.photo_url)+'" alt="">':esc((c.name||'প').trim().charAt(0));
+  var h='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
+    +'<div class="card"><div style="text-align:center;padding:6px 0 4px"><div class="avatar" style="width:72px;height:72px;font-size:1.7rem">'+av+'</div>'
+    +'<div class="jtitle" style="font-size:1.08rem">'+esc(c.name)+'</div><div class="jorg">'+esc(c.post_wanted)+' পদে খেদমত চান</div></div>'
+    +dRow(ic('grad',15)+' যোগ্যতা',c.qualification)
+    +dRow(ic('pin',15)+' এলাকা',c.district+(c.upazila?', '+c.upazila:''))
+    +dRow(ic('money',15)+' প্রত্যাশিত হাদিয়া',c.expected_hadiya)
+    +dRow(ic('briefcase',15)+' অভিজ্ঞতা',c.experience)
+    +(c.about?'<div style="margin-top:12px;line-height:1.55">'+esc(c.about)+'</div>':'')
+    +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(c.created_at)+'</div></div>'
+    +'<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+bn(c.mobile)+'</div></div>'
+    +'<div class="callrow"><a class="btn green" href="tel:+88'+esc(c.mobile)+'">'+ic('phone',16)+' কল করুন</a>'
+    +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/'+waNum(c.mobile)+'?text='+encodeURIComponent('আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার প্রোফাইল দেখে যোগাযোগ করছি। আমাদের প্রতিষ্ঠানে \''+c.post_wanted+'\' পদের জন্য আপনাকে প্রস্তাব করতে চাই।')+'">'+ic('chat',16)+' WhatsApp</a></div>'
+    +'<div class="minirow"><button class="btn ghost sm" onclick="reportPost(\''+c.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div></div>';
+  $('#app').innerHTML=h;
+}
+function sharePost(id,title){
+  var url=location.origin+location.pathname+'#/job/'+id;
+  var j=findJob(id);
+  var txt=j?(j.post_title+' প্রয়োজন — '+j.org_name+', '+j.district+'। বিস্তারিত: '+url):((title||'খেদমত')+' — খেদমত পয়েন্ট। বিস্তারিত: '+url);
+  if(navigator.share){navigator.share({title:'খেদমত পয়েন্ট',text:txt,url:url}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('শেয়ার লেখা কপি হয়েছে');},function(){toast('লিংক: '+url);});}
+  else toast('লিংক: '+url);
+}
+function reportPost(id){
+  try{var r=JSON.parse(localStorage.getItem('kg_reports')||'{}');r[id]=(r[id]||0)+1;localStorage.setItem('kg_reports',JSON.stringify(r));}catch(e){}
+  toast('রিপোর্ট করা হয়েছে — আমরা যাচাই করব, ধন্যবাদ।');
+}
+</script>
+<script>
+/* ---------- পোস্ট করুন ---------- */
+function fld(label,id,val,ph,extra){return '<label class="lbl" for="'+id+'">'+label+'</label><input class="inp" id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" '+(extra||'')+'>';}
+function selFld(label,id,opts,val){var h='<label class="lbl" for="'+id+'">'+label+'</label><select class="sel" id="'+id+'">';opts.forEach(function(o){h+='<option value="'+esc(o)+'"'+(o===val?' selected':'')+'>'+o+'</option>';});return h+'</select>';}
+function districtSel(id,val){var h='<label class="lbl" for="'+id+'">জেলা *</label><select class="sel" id="'+id+'"><option value="">— জেলা বেছে নিন —</option>';DIVISIONS.forEach(function(dv){h+='<optgroup label="'+dv+' বিভাগ">';DISTRICTS[dv].forEach(function(d){h+='<option value="'+d+'"'+(d===val?' selected':'')+'>'+d+'</option>';});h+='</optgroup>';});return h+'</select>';}
+
+function viewPost(edit){
+  if(!USER){location.hash='#/login';return;}
+  var j=null,c=null;
+  if(edit&&EDIT_KIND==='job')j=findJob(EDIT_ID)||{};
+  if(edit&&EDIT_KIND==='cand')c=findCand(EDIT_ID)||{};
+  var tab=edit?EDIT_KIND:POST_TAB;
+  var h='<h2 class="sec">'+(edit?ic('edit',17)+' পোস্ট সম্পাদনা':ic('edit',17)+' পোস্ট করুন')+'</h2>';
+  if(DEMO)h+='<div class="notice">'+ic('info',14)+' প্রিভিউ মোড: সার্ভার (ডাটাবেস) এখনো চালু হয়নি, তাই এখন পোস্ট প্রকাশ করা যাবে না — শীঘ্রই চালু হচ্ছে, ইনশাআল্লাহ।</div>';
+  if(!edit)h+='<div class="tabs"><button class="'+(tab==='job'?'on':'')+'" onclick="POST_TAB=\'job\';render()">'+ic('mega',16)+' নিয়োগ বিজ্ঞপ্তি</button><button class="'+(tab==='cand'?'on':'')+'" onclick="POST_TAB=\'cand\';render()">'+ic('grad',16)+' প্রার্থীর প্রোফাইল</button></div>';
+  if(tab==='job'){
+    j=j||{};
+    h+='<div class="card" style="margin-top:6px">'
+      +fld('প্রতিষ্ঠানের নাম *','f_org',j.org_name,'যেমন: বায়তুল আমান জামে মসজিদ')
+      +selFld('প্রতিষ্ঠানের ধরন','f_type',ORG_TYPES,j.org_type||'মসজিদ')
+      +selFld('পদ *','f_title',POSTS,j.post_title||'ইমাম')
+      +districtSel('f_district',j.district||'')
+      +fld('উপজেলা','f_upazila',j.upazila,'যেমন: গফরগাঁও')
+      +fld('হাদিয়া / বেতন','f_hadiya',j.hadiya,'যেমন: ১৫,০০০ টাকা')
+      +fld('থাকা-খাওয়ার ব্যবস্থা','f_fac',j.facilities,'যেমন: থাকা ও খাওয়া ফ্রি')
+      +fld('যোগ্যতা','f_qual',j.qualification,'যেমন: দাওরা হাদিস, হাফেজ')
+      +'<label class="lbl" for="f_desc">বিস্তারিত বিবরণ</label><textarea class="inp" id="f_desc" placeholder="কাজের বিবরণ, শর্ত ইত্যাদি লিখুন…">'+esc(j.description||'')+'</textarea>'
+      +fld('মোবাইল নম্বর * (সবার জন্য প্রকাশিত হবে)','f_mobile',j.mobile,'01XXXXXXXXX','inputmode="numeric" maxlength="11"')
+      +'<button class="btn block" style="margin-top:16px" onclick="submitJob('+(edit?'true':'false')+')">'+(edit?ic('save',16)+' সংরক্ষণ করুন':ic('upload',16)+' বিজ্ঞপ্তি প্রকাশ করুন')+'</button>'
+      +'<p style="color:var(--muted);font-size:.78rem;margin-top:9px;line-height:1.55">পোস্ট সম্পূর্ণ ফ্রি। আপনার মোবাইল নম্বরটি পোস্টে সবার জন্য দেখানো হবে, যাতে প্রার্থীরা সরাসরি যোগাযোগ করতে পারে।</p></div>';
+  }else{
+    c=c||{};
+    h+='<div class="card" style="margin-top:6px">'
+      +fld('আপনার নাম *','c_name',c.name||UNAME,'যেমন: হাফেজ মোঃ আব্দুল্লাহ')
+      +selFld('যে পদে খেদমত চান *','c_post',POSTS,c.post_wanted||'ইমাম')
+      +fld('যোগ্যতা','c_qual',c.qualification,'যেমন: দাওরা হাদিস (কামিল), হাফেজ')
+      +districtSel('c_district',c.district||'')
+      +fld('উপজেলা','c_upazila',c.upazila,'যেমন: ডেমরা')
+      +fld('প্রত্যাশিত হাদিয়া','c_hadiya',c.expected_hadiya,'যেমন: ১৫,০০০ টাকা')
+      +fld('অভিজ্ঞতা','c_exp',c.experience,'যেমন: ৩ বছর ইমামতির অভিজ্ঞতা')
+      +fld('ছবির লিংক (ঐচ্ছিক)','c_photo',c.photo_url,'https://…')
+      +'<label class="lbl" for="c_about">নিজের সম্পর্কে</label><textarea class="inp" id="c_about" placeholder="নিজের দক্ষতা ও পছন্দের এলাকা সম্পর্কে লিখুন…">'+esc(c.about||'')+'</textarea>'
+      +fld('মোবাইল নম্বর * (সবার জন্য প্রকাশিত হবে)','c_mobile',c.mobile,'01XXXXXXXXX','inputmode="numeric" maxlength="11"')
+      +'<button class="btn block" style="margin-top:16px" onclick="submitCand('+(edit?'true':'false')+')">'+(edit?ic('save',16)+' সংরক্ষণ করুন':ic('upload',16)+' প্রোফাইল প্রকাশ করুন')+'</button>'
+      +'<p style="color:var(--muted);font-size:.78rem;margin-top:9px;line-height:1.55">প্রোফাইল পোস্ট সম্পূর্ণ ফ্রি। মোবাইল নম্বর সবার জন্য দেখানো হবে।</p></div>';
+  }
+  $('#app').innerHTML=h;
+}
+function v(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function validMobile(m){return /^01[3-9]\d{8}$/.test(m);}
+async function submitJob(edit){
+  var data={org_name:v('f_org'),org_type:v('f_type'),post_title:v('f_title'),district:v('f_district'),upazila:v('f_upazila'),hadiya:v('f_hadiya'),facilities:v('f_fac'),qualification:v('f_qual'),description:v('f_desc'),mobile:v('f_mobile')};
+  if(!data.org_name||!data.district){toast('প্রতিষ্ঠানের নাম ও জেলা আবশ্যক।');return;}
+  if(!validMobile(data.mobile)){toast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return;}
+  if(DEMO||!SB){toast('শীঘ্রই চালু হচ্ছে — সার্ভার প্রস্তুত হলে পোস্ট করা যাবে।');return;}
+  try{
+    if(edit){var r=await SB.from('khedmot_jobs').update(data).eq('id',EDIT_ID).eq('user_id',USER.id);if(r.error)throw r.error;toast('পোস্ট আপডেট হয়েছে');}
+    else{data.user_id=USER.id;data.status='active';var r2=await SB.from('khedmot_jobs').insert(data);if(r2.error)throw r2.error;toast('বিজ্ঞপ্তি প্রকাশ হয়েছে');}
+    EDIT_ID=null;EDIT_KIND=null;await loadData();location.hash='#/me';
+  }catch(e){toast('দুঃখিত, আবার চেষ্টা করুন।');}
+}
+async function submitCand(edit){
+  var data={name:v('c_name'),post_wanted:v('c_post'),qualification:v('c_qual'),district:v('c_district'),upazila:v('c_upazila'),expected_hadiya:v('c_hadiya'),experience:v('c_exp'),photo_url:v('c_photo'),about:v('c_about'),mobile:v('c_mobile')};
+  if(!data.name||!data.district){toast('নাম ও জেলা আবশ্যক।');return;}
+  if(!validMobile(data.mobile)){toast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return;}
+  if(DEMO||!SB){toast('শীঘ্রই চালু হচ্ছে — সার্ভার প্রস্তুত হলে পোস্ট করা যাবে।');return;}
+  try{
+    if(edit){var r=await SB.from('khedmot_candidates').update(data).eq('id',EDIT_ID).eq('user_id',USER.id);if(r.error)throw r.error;toast('প্রোফাইল আপডেট হয়েছে');}
+    else{data.user_id=USER.id;data.status='active';var r2=await SB.from('khedmot_candidates').insert(data);if(r2.error)throw r2.error;toast('প্রোফাইল প্রকাশ হয়েছে');}
+    EDIT_ID=null;EDIT_KIND=null;await loadData();location.hash='#/me';
+  }catch(e){toast('দুঃখিত, আবার চেষ্টা করুন।');}
+}
+
+/* ---------- লগইন ভিউ ---------- */
+function viewLogin(){
+  if(USER){location.hash='#/me';return;}
+  var h='<h2 class="sec">'+ic('user',18)+' লগইন / অ্যাকাউন্ট খুলুন</h2><div class="card">'
+    +'<p style="line-height:1.6;color:#5c4c44">পোস্ট করতে হলে লগইন করুন। নতুন হলে নাম ও মোবাইল নম্বর দিলেই অ্যাকাউন্ট তৈরি হয়ে যাবে — কোনো পাসওয়ার্ড মনে রাখতে হবে না।</p>'
+    +fld('আপনার নাম (নতুন অ্যাকাউন্টের জন্য)','l_name',UNAME,'যেমন: মোঃ আব্দুল্লাহ')
+    +fld('মোবাইল নম্বর *','l_mob','','01XXXXXXXXX','inputmode="numeric" maxlength="11"')
+    +'<button class="btn block" style="margin-top:16px" onclick="doLoginUI()">লগইন করুন →</button>'
+    +(DEMO?'<div class="notice">'+ic('info',14)+' প্রিভিউ মোডে লগইন বন্ধ আছে — সার্ভার চালু হলেই কাজ করবে।</div>':'')
+    +'</div>';
+  $('#app').innerHTML=h;
+}
+async function doLoginUI(){
+  var btn=event.target;btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
+  var r=await doLogin(v('l_name'),v('l_mob'));
+  if(r.ok){toast('স্বাগতম! লগইন হয়েছে');location.hash='#/me';render();}
+  else{toast(r.msg);btn.disabled=false;btn.textContent='লগইন করুন →';}
+}
+
+/* ---------- আমার (প্রোফাইল / আমার পোস্ট / সেভ করা) ---------- */
+async function viewMe(){
+  if(!USER){location.hash='#/login';return;}
+  var app=$('#app');
+  app.innerHTML='<div class="profilehead"><div class="avatar" style="width:60px;height:60px;font-size:1.45rem">'+esc((UNAME||'ব').trim().charAt(0)||'ব')+'</div>'
+    +'<div style="font-size:1.05rem;font-weight:bold">'+esc(UNAME||'ব্যবহারকারী')+'</div>'
+    +'<div style="color:var(--muted);font-size:.8rem">খেদমত পয়েন্টের সদস্য</div>'
+    +'<div class="minirow"><button class="btn sm" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' নতুন পোস্ট</button><button class="btn ghost sm" onclick="doLogout()">লগআউট</button></div></div>'
+    +'<h2 class="sec">'+ic('mega',18)+' আমার নিয়োগ বিজ্ঞপ্তি</h2><div id="mine"><div class="skel"></div></div>'
+    +'<h2 class="sec">'+ic('grad',18)+' আমার প্রার্থী প্রোফাইল</h2><div id="minec"><div class="skel"></div></div>'
+    +'<h2 class="sec">'+ic('bookmark',18)+' সেভ করা পোস্ট</h2><div id="saved"></div>';
+  var mine=await loadMine();
+  var mj=$('#mine'),mc=$('#minec'),sv=$('#saved');if(!mj)return;
+  mj.innerHTML=mine.jobs.length?mine.jobs.map(myJobRow).join(''):'<div class="empty">এখনো কোনো বিজ্ঞপ্তি দেননি।</div>';
+  mc.innerHTML=mine.cands.length?mine.cands.map(myCandRow).join(''):'<div class="empty">এখনো কোনো প্রোফাইল পোস্ট করেননি।</div>';
+  var sList=JOBS.filter(function(j){return isSaved(j.id);});
+  sv.innerHTML=sList.length?sList.map(jobCard).join(''):'<div class="empty">কোনো পোস্ট সেভ করা নেই। পোস্টের সেভ বোতামে চাপ দিয়ে সেভ করুন।</div>';
+}
+function myJobRow(j){
+  return '<div class="card"><div class="jtitle">'+esc(j.post_title)+' — '+esc(j.org_name)+'</div>'
+    +'<div class="meta"><span>'+ic('pin',13)+' '+esc(j.district)+'</span><span>'+ic('clock',13)+' '+ago(j.created_at)+'</span>'
+    +(j.status==='filled'?'<span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':j.status==='hidden'?'<span class="badge hiddenb">লুকানো</span>':'<span class="badge">সক্রিয়</span>')+'</div>'
+    +'<div class="minirow"><button class="btn ghost sm" onclick="editPost(\'job\',\''+j.id+'\')">'+ic('edit',14)+' এডিট</button>'
+    +(j.status!=='filled'?'<button class="btn green sm" onclick="markFilled(\'job\',\''+j.id+'\')">'+ic('check',14)+' খেদমত পূর্ণ হয়েছে</button>':'<button class="btn ghost sm" onclick="markActive(\'job\',\''+j.id+'\')">'+ic('back',14)+' আবার সক্রিয়</button>')
+    +(isOld(j.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'job\',\''+j.id+'\')">'+ic('refresh',14)+' রিনিউ করুন</button>':'')
+    +'<button class="btn ghost sm" style="color:var(--red);border-color:#F3C1BA" onclick="delPost(\'job\',\''+j.id+'\')">'+ic('trash',14)+' মুছুন</button></div></div>';
+}
+function myCandRow(c){
+  return '<div class="card"><div class="jtitle">'+esc(c.name)+' — '+esc(c.post_wanted)+'</div>'
+    +'<div class="meta"><span>'+ic('pin',13)+' '+esc(c.district)+'</span><span>'+ic('clock',13)+' '+ago(c.created_at)+'</span>'
+    +(c.status==='filled'?'<span class="badge filled">'+ic('check',12)+' খেদমত পেয়েছেন</span>':c.status==='hidden'?'<span class="badge hiddenb">লুকানো</span>':'<span class="badge">সক্রিয়</span>')+'</div>'
+    +'<div class="minirow"><button class="btn ghost sm" onclick="editPost(\'cand\',\''+c.id+'\')">'+ic('edit',14)+' এডিট</button>'
+    +(c.status!=='filled'?'<button class="btn green sm" onclick="markFilled(\'cand\',\''+c.id+'\')">'+ic('check',14)+' খেদমত পেয়েছি</button>':'<button class="btn ghost sm" onclick="markActive(\'cand\',\''+c.id+'\')">'+ic('back',14)+' আবার সক্রিয়</button>')
+    +(isOld(c.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'cand\',\''+c.id+'\')">'+ic('refresh',14)+' রিনিউ করুন</button>':'')
+    +'<button class="btn ghost sm" style="color:var(--red);border-color:#F3C1BA" onclick="delPost(\'cand\',\''+c.id+'\')">'+ic('trash',14)+' মুছুন</button></div></div>';
+}
+function editPost(kind,id){EDIT_KIND=kind;EDIT_ID=id;location.hash='#/edit';}
+async function markFilled(kind,id){await setStatus(kind,id,'filled');}
+async function markActive(kind,id){await setStatus(kind,id,'active');}
+async function setStatus(kind,id,st){
+  if(DEMO||!SB){toast('প্রিভিউ মোডে এটি কাজ করবে না।');return;}
+  var tbl=kind==='job'?'khedmot_jobs':'khedmot_candidates';
+  var r=await SB.from(tbl).update({status:st}).eq('id',id).eq('user_id',USER.id);
+  if(r.error){toast('দুঃখিত, আবার চেষ্টা করুন।');return;}
+  toast(st==='filled'?'আলহামদুলিল্লাহ! পোস্টটি "পূর্ণ" হিসেবে চিহ্নিত হয়েছে':'পোস্ট আবার সক্রিয় হয়েছে।');
+  await loadData();render();
+}
+async function delPost(kind,id){
+  if(!confirm('পোস্টটি মুছে ফেলতে চান? এটি আর ফেরানো যাবে না।'))return;
+  if(DEMO||!SB){toast('প্রিভিউ মোডে এটি কাজ করবে না।');return;}
+  var tbl=kind==='job'?'khedmot_jobs':'khedmot_candidates';
+  var r=await SB.from(tbl).delete().eq('id',id).eq('user_id',USER.id);
+  if(r.error){toast('দুঃখিত, আবার চেষ্টা করুন।');return;}
+  toast('পোস্ট মুছে ফেলা হয়েছে।');await loadData();render();
+}
+async function renewPost(kind,id){
+  if(DEMO||!SB){toast('প্রিভিউ মোডে এটি কাজ করবে না।');return;}
+  var tbl=kind==='job'?'khedmot_jobs':'khedmot_candidates';
+  var r=await SB.from(tbl).update({created_at:new Date().toISOString()}).eq('id',id).eq('user_id',USER.id);
+  if(r.error){toast('দুঃখিত, আবার চেষ্টা করুন।');return;}
+  toast('পোস্ট রিনিউ হয়েছে — এখন তালিকার ওপরে দেখাবে।');
+  await loadData();render();
+}
+</script>
+<script>
+/* ---------- রাউটার ---------- */
+function currentRoute(){
+  var h=(location.hash||'#/').replace(/^#\/?/,'');
+  var parts=h.split('/');
+  return{page:parts[0]||'home',arg:parts[1]||''};
+}
+function setNav(page){
+  var map={home:'home',jobs:'jobs',cands:'cands',cand:'cands',job:'jobs',post:'post',edit:'post',me:'me',login:'me'};
+  var act=map[page]||'home';
+  document.querySelectorAll('#tabbar button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===act);});
+}
+function render(){
+  var r=currentRoute();setNav(r.page);
+  window.scrollTo(0,0);
+  if(r.page===''||r.page==='home')viewHome();
+  else if(r.page==='jobs')viewJobs();
+  else if(r.page==='job')viewJobDetail(r.arg);
+  else if(r.page==='cands')viewCands();
+  else if(r.page==='cand')viewCandDetail(r.arg);
+  else if(r.page==='post')viewPost(false);
+  else if(r.page==='edit')viewPost(true);
+  else if(r.page==='login')viewLogin();
+  else if(r.page==='me')viewMe();
+  else viewHome();
+}
+document.querySelectorAll('#tabbar button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var n=b.getAttribute('data-nav');
+    location.hash=n==='home'?'#/':('#/'+n);
+  });
+});
+window.addEventListener('hashchange',render);
+(async function init(){
+  await authRestore();
+  await loadData();
+  if(!location.hash)location.hash='#/';
+  render();
+})();
+</script>
+</body>
+</html>
