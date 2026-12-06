@@ -132,6 +132,7 @@ footer b{color:var(--pink)}
 <script>
 /* ================= খেদমত পয়েন্ট — অ্যাপ লজিক ================= */
 'use strict';
+var INAPP=/; wv\)/.test(navigator.userAgent);
 var SB=null;
 try{if(window.supabase&&window.supabase.createClient){SB=window.supabase.createClient('https://diyqsmjrzyczcfkstqpy.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpeXFzbWpyenljemNma3N0cXB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODEwOTksImV4cCI6MjExMTY1NzA5OX0.TCadu2o8P1JRGKVU6aQYvf9X6TtcAvFuLUV_HaQ8udw');}}catch(e){SB=null;}
 
@@ -313,6 +314,7 @@ function viewHome(){
     +'<div class="stats"><div class="stat"><b>'+bn(JOBS.length)+'+</b><span>নিয়োগ বিজ্ঞপ্তি</span></div>'
     +'<div class="stat"><b>'+bn(CANDS.length)+'+</b><span>খেদমত প্রার্থী</span></div>'
     +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
+    +(INAPP?'':'<a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/download/v1.0/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(90,40,20,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a>')
     +'<div class="searchbar"><input id="hq" type="search" placeholder="জেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;refreshFeed()">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
     +chipsHTML()
