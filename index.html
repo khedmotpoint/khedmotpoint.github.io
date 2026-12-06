@@ -10,10 +10,27 @@
 <meta property="og:description" content="সম্পূর্ণ ফ্রি খেদমত প্ল্যাটফর্ম। নম্বর দেখতে কোনো টাকা লাগে না — কোনো প্রিমিয়াম নেই।">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D91668'/%3E%3Cpath d='M32 12c4 5 10 7 10 14v14H22V26c0-7 6-9 10-14z' fill='%23fff'/%3E%3Crect x='29' y='6' width='6' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('kg_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style>
 @font-face{font-family:'SolaimanLipi';src:url('./SolaimanLipi.ttf') format('truetype');font-weight:normal;font-style:normal}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#D91668;--pink-dark:#B30F55;--pink-soft:#FBDCE9;--pink-bg:#FDF0F5;--ink:#2b2320;--muted:#8a7a72;--cream:#FFF9F6;--line:#F3E2D8;--green:#1E9E62;--red:#D93A2B;--gold:#E9A100}
+.badge.oldb{background:#EFE9E4;color:var(--muted)}
+[data-theme="dark"]{--pink-soft:#5C2743;--pink-bg:#2C1B25;--ink:#F3EAE5;--muted:#BCA99F;--cream:#161113;--line:#3B2A32}
+[data-theme="dark"] .card,[data-theme="dark"] .ccard,[data-theme="dark"] .profilehead,[data-theme="dark"] nav,[data-theme="dark"] .chip,[data-theme="dark"] .btn.ghost,[data-theme="dark"] .tabs button.on,[data-theme="dark"] select.sel,[data-theme="dark"] input.inp,[data-theme="dark"] textarea.inp,[data-theme="dark"] .searchbar input{background:#221920;color:var(--ink)}
+[data-theme="dark"] select.sel,[data-theme="dark"] input.inp,[data-theme="dark"] textarea.inp,[data-theme="dark"] .searchbar input,[data-theme="dark"] .chip{border-color:var(--line)}
+[data-theme="dark"] nav button.post .ic{border-color:#221920}
+[data-theme="dark"] .meta{color:#C9B4AB}
+[data-theme="dark"] .tabs button{color:#F0A9C6}
+[data-theme="dark"] .badge.type{background:#2C2350;color:#BCA9F7}
+[data-theme="dark"] .badge.filled{background:#123527;color:#63D69C}
+[data-theme="dark"] .badge.hiddenb{background:#47211D;color:#F0917F}
+[data-theme="dark"] .badge.newb{background:#4A3A0E;color:#F2C14E}
+[data-theme="dark"] .badge.oldb{background:#37312D;color:var(--muted)}
+[data-theme="dark"] .notice{background:#332A10;border-color:#6B5518;color:#F2C14E}
+[data-theme="dark"] .skel{background:linear-gradient(90deg,#291D23 25%,#372730 50%,#291D23 75%);background-size:200% 100%}
+[data-theme="dark"] #toast{background:#F3EAE5;color:#241B20}
+[data-theme="dark"] .savebtn{background:var(--pink-bg)}
 html{font-size:15px}
 body{font-family:'SolaimanLipi','Hind Siliguri','Noto Sans Bengali',sans-serif;background:var(--cream);color:var(--ink);padding-bottom:84px;min-height:100vh;font-size:.9rem;line-height:1.45;overscroll-behavior:none}
 #ptr{position:fixed;top:8px;left:50%;transform:translate(-50%,-70px);opacity:0;transition:transform .18s,opacity .18s;background:var(--pink);color:#fff;padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px;pointer-events:none}
@@ -24,7 +41,8 @@ header{position:sticky;top:0;z-index:40;background:var(--pink);color:#fff;paddin
 header .logo{width:38px;height:38px;flex:none;background:rgba(255,255,255,.16);border-radius:10px;display:flex;align-items:center;justify-content:center}
 header h1{font-size:1.08rem;font-weight:bold;line-height:1.15}
 header p{font-size:.7rem;opacity:.92}
-header .free{margin-left:auto;background:#fff;color:var(--pink);font-weight:bold;font-size:.72rem;border-radius:99px;padding:4px 10px;flex:none}
+header .free{background:#fff;color:var(--pink);font-weight:bold;font-size:.72rem;border-radius:99px;padding:4px 10px;flex:none}
+header .themebtn{margin-left:auto;width:38px;height:38px;flex:none;background:rgba(255,255,255,.16);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
 main{max-width:680px;margin:0 auto;padding:11px 12px 8px}
 .hero{background:var(--pink);color:#fff;border-radius:14px;padding:16px 15px 14px;box-shadow:0 1px 4px rgba(90,40,20,.15);position:relative;overflow:hidden}
 
@@ -113,6 +131,7 @@ footer b{color:var(--pink)}
 <header>
   <div class="logo"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="5.5" r="1.8"/><path d="M32 8v6"/><path d="M32 14c5.5 6.5 12 9 12 18v13H20V32c0-9 6.5-11.5 12-18z"/><path d="M27.5 45v-5.5a4.5 4.5 0 0 1 9 0V45"/><path d="M15 45h34"/><path d="M10 45V25"/><path d="M6.5 25h7"/><path d="M10 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/><path d="M54 45V25"/><path d="M50.5 25h7"/><path d="M54 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/></svg></div>
   <div><h1>খেদমত পয়েন্ট</h1><p>মসজিদ–মাদ্রাসার ফ্রি খেদমত প্ল্যাটফর্ম</p></div>
+  <button class="themebtn" id="themeBtn" onclick="toggleTheme()" title="ডার্ক মোড" aria-label="ডার্ক মোড"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
   <div class="free">সম্পূর্ণ ফ্রি</div>
 </header>
 <main id="app"><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>
@@ -212,7 +231,11 @@ briefcase:'<rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a
 mobile:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18.2h.01"/>',
 refresh:'<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>',
 back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
-dome:'<circle cx="12" cy="2.7" r="1"/><path d="M12 4.6c.8 2.1 4.5 3.3 4.5 6.9v5.5h-9V11.5c0-3.6 3.7-4.8 4.5-6.9z"/><path d="M3.5 20.5h17"/><path d="M4.5 20.5v-6.5"/><path d="M19.5 20.5v-6.5"/><path d="M10 20.5v-2.8a2 2 0 0 1 4 0v2.8"/><path d="M2.8 14h3.4M17.8 14h3.4"/>'
+dome:'<circle cx="12" cy="2.7" r="1"/><path d="M12 4.6c.8 2.1 4.5 3.3 4.5 6.9v5.5h-9V11.5c0-3.6 3.7-4.8 4.5-6.9z"/><path d="M3.5 20.5h17"/><path d="M4.5 20.5v-6.5"/><path d="M19.5 20.5v-6.5"/><path d="M10 20.5v-2.8a2 2 0 0 1 4 0v2.8"/><path d="M2.8 14h3.4M17.8 14h3.4"/>',
+eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'
 };
 function ic(n,sz){sz=sz||17;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;flex:none">'+(ICONS[n]||'')+'</svg>';}
 function isNew(iso){return (Date.now()-new Date(iso).getTime())<24*3600*1000;}
@@ -222,6 +245,30 @@ function waNum(m){var d=String(m||'').replace(/\D/g,'');if(d.indexOf('0')===0)d=
 function savedIds(){try{return JSON.parse(localStorage.getItem('kg_saved')||'[]');}catch(e){return[];}}
 function isSaved(id){return savedIds().indexOf(id)>=0;}
 function toggleSave(id){var a=savedIds(),i=a.indexOf(id);if(i>=0){a.splice(i,1);toast('সেভ সরিয়ে দেওয়া হয়েছে');}else{a.push(id);toast('পোস্ট সেভ করা হয়েছে');}try{localStorage.setItem('kg_saved',JSON.stringify(a));}catch(e){}render();}
+function daysOld(iso,n){return (Date.now()-new Date(iso).getTime())>n*24*3600*1000;}
+/* ---------- যাচাইকৃত ব্যাজ ---------- */
+function vBadge(o){
+  if(!o||o.verified!==true)return '';
+  return ' <span title="যাচাইকৃত" style="display:inline-flex;align-items:center;vertical-align:-3px"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10" fill="#E9A100"/><path d="M8.2 12.4 11 15.2 16.2 9.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+}
+/* ---------- ভিউ কাউন্টার ---------- */
+function viewsHTML(o){
+  if(!o||typeof o.views!=='number')return '';
+  return '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:.8rem">'+ic('eye',15)+' '+bn(o.views)+' জন দেখেছেন</span>';
+}
+function trackView(kind,id){
+  if(!SB||DEMO)return;
+  try{
+    var key='kg_viewed_'+kind+'_'+id;
+    if(sessionStorage.getItem(key))return;
+    sessionStorage.setItem(key,'1');
+    SB.rpc('increment_khedmot_view',{p_kind:kind,p_id:id}).then(function(r){
+      if(r&&r.error)return;
+      var o=kind==='job'?findJob(id):findCand(id);
+      if(o){o.views=(typeof o.views==='number'?o.views:0)+1;var el=document.getElementById('viewcount');if(el)el.innerHTML=viewsHTML(o);}
+    },function(){});
+  }catch(e){}
+}
 </script>
 <script>
 /* ---------- ডেটা লোড ---------- */
@@ -273,21 +320,21 @@ async function doLogout(){try{if(SB)await SB.auth.signOut();}catch(e){}USER=null
 /* ---------- কার্ড রেন্ডার ---------- */
 function jobCard(j){
   var sv=isSaved(j.id);
-  var h='<div class="card"><div class="jhead"><div><div class="jtitle">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+'</div></div>'
+  var h='<div class="card"><div class="jhead"><div><div class="jtitle">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+vBadge(j)+'</div></div>'
     +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')" title="সেভ করুন">'+ic('bookmark',19)+'</button></div>'
     +'<div style="margin-top:7px"><span class="badge type">'+esc(j.org_type)+'</span> <span class="badge">'+esc(j.post_title)+'</span>'
-    +(j.status==='filled'?' <span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':'')+(j.status==='hidden'?' <span class="badge hiddenb">লুকানো</span>':'')+(isNew(j.created_at)?' <span class="badge newb">নতুন</span>':'')+'</div>'
+    +(j.status==='filled'?' <span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':'')+(j.status==='hidden'?' <span class="badge hiddenb">লুকানো</span>':'')+(isNew(j.created_at)?' <span class="badge newb">নতুন</span>':'')+(daysOld(j.created_at,30)?' <span class="badge oldb">পুরনো</span>':'')+'</div>'
     +'<div class="meta"><span>'+ic('pin',14)+' <b>'+esc(j.district)+'</b>'+(j.upazila?', '+esc(j.upazila):'')+'</span>'
     +(j.hadiya?'<span>'+ic('money',14)+' <b>'+esc(j.hadiya)+'</b></span>':'')
     +(j.facilities?'<span>'+ic('home',14)+' '+esc(j.facilities)+'</span>':'')+'</div>'
-    +'<div class="cardfoot"><span class="ago">'+ic('clock',13)+' '+ago(j.created_at)+'</span>'
+    +'<div class="cardfoot"><span class="ago">'+ic('clock',13)+' '+ago(j.created_at)+'</span>'+viewsHTML(j)
     +'<button class="btn sm" onclick="location.hash=\'#/job/'+j.id+'\'">বিস্তারিত →</button></div></div>';
   return h;
 }
 function candCard(c){
   var av=c.photo_url?'<img src="'+esc(c.photo_url)+'" alt="">':esc((c.name||'প').trim().charAt(0));
-  return '<div class="ccard" onclick="location.hash=\'#/cand/'+c.id+'\'"><div class="avatar">'+av+'</div>'+(isNew(c.created_at)?'<div style="margin-bottom:4px"><span class="badge newb">নতুন</span></div>':'')
-    +'<div class="nm">'+esc(c.name)+'</div><div class="sub"><b style="color:var(--pink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div></div>';
+  return '<div class="ccard" onclick="location.hash=\'#/cand/'+c.id+'\'"><div class="avatar">'+av+'</div>'+((isNew(c.created_at)||daysOld(c.created_at,30))?'<div style="margin-bottom:4px">'+(isNew(c.created_at)?'<span class="badge newb">নতুন</span> ':'')+(daysOld(c.created_at,30)?'<span class="badge oldb">পুরনো</span>':'')+'</div>':'')
+    +'<div class="nm">'+esc(c.name)+vBadge(c)+'</div><div class="sub"><b style="color:var(--pink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div>'+(viewsHTML(c)?'<div style="margin-top:5px">'+viewsHTML(c)+'</div>':'')+'</div>';
 }
 function matchJob(j){
   if(F.org&&j.org_type!==F.org)return false;
@@ -354,7 +401,7 @@ function viewJobDetail(id){
   if(!j){$('#app').innerHTML='<div class="empty"><span class="big">'+ic('xc',40)+'</span>পোস্টটি পাওয়া যায়নি।</div>';return;}
   var sv=isSaved(j.id);
   var h='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
-    +'<div class="card"><div class="jhead"><div><div class="jtitle" style="font-size:1.12rem">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+'</div></div>'
+    +'<div class="card"><div class="jhead"><div><div class="jtitle" style="font-size:1.12rem">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+vBadge(j)+'</div></div>'
     +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')">'+ic('bookmark',19)+'</button></div>'
     +'<div style="margin-top:7px"><span class="badge type">'+esc(j.org_type)+'</span> <span class="badge">'+esc(j.post_title)+'</span></div>'
     +dRow(ic('pin',15)+' এলাকা',j.district+(j.upazila?', '+j.upazila:''))
@@ -364,12 +411,15 @@ function viewJobDetail(id){
     +(j.description?'<div style="margin-top:12px;line-height:1.55">'+esc(j.description)+'</div>':'')
     +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(j.created_at)+'</div></div>'
     +'<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+bn(j.mobile)+'</div></div>'
+    +'<div id="viewcount" style="margin-top:9px">'+viewsHTML(j)+'</div>'
     +'<div class="callrow"><a class="btn green" href="tel:+88'+esc(j.mobile)+'">'+ic('phone',16)+' কল করুন</a>'
     +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/'+waNum(j.mobile)+'?text='+encodeURIComponent('আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার \''+j.post_title+'\' পদের পোস্টটি দেখে যোগাযোগ করছি। আমি এই খেদমতে আগ্রহী।')+'">'+ic('chat',16)+' WhatsApp</a></div>'
     +'<div class="minirow"><button class="btn ghost sm" onclick="sharePost(\''+j.id+'\',\''+esc(j.post_title)+'\')">'+ic('link',15)+' শেয়ার করুন</button>'
+    +'<button class="btn ghost sm" onclick="shareCard(\'job\',\''+j.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
     +'<button class="btn ghost sm" onclick="reportPost(\''+j.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div>'
     +'<p style="color:var(--muted);font-size:.78rem;margin-top:10px;line-height:1.5">'+ic('check',14)+' খেদমত পয়েন্টে নম্বর দেখতে কোনো টাকা লাগে না — সরাসরি প্রতিষ্ঠানে যোগাযোগ করুন। যাওয়ার আগে ফোনে কথা বলে নিশ্চিত হয়ে নিন।</p></div>';
   $('#app').innerHTML=h;
+  trackView('job',j.id);
 }
 function viewCands(){
   var list=CANDS.filter(function(c){
@@ -391,7 +441,7 @@ function viewCandDetail(id){
   var av=c.photo_url?'<img src="'+esc(c.photo_url)+'" alt="">':esc((c.name||'প').trim().charAt(0));
   var h='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
     +'<div class="card"><div style="text-align:center;padding:6px 0 4px"><div class="avatar" style="width:72px;height:72px;font-size:1.7rem">'+av+'</div>'
-    +'<div class="jtitle" style="font-size:1.08rem">'+esc(c.name)+'</div><div class="jorg">'+esc(c.post_wanted)+' পদে খেদমত চান</div></div>'
+    +'<div class="jtitle" style="font-size:1.08rem">'+esc(c.name)+vBadge(c)+'</div><div class="jorg">'+esc(c.post_wanted)+' পদে খেদমত চান</div></div>'
     +dRow(ic('grad',15)+' যোগ্যতা',c.qualification)
     +dRow(ic('pin',15)+' এলাকা',c.district+(c.upazila?', '+c.upazila:''))
     +dRow(ic('money',15)+' প্রত্যাশিত হাদিয়া',c.expected_hadiya)
@@ -399,10 +449,13 @@ function viewCandDetail(id){
     +(c.about?'<div style="margin-top:12px;line-height:1.55">'+esc(c.about)+'</div>':'')
     +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(c.created_at)+'</div></div>'
     +'<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+bn(c.mobile)+'</div></div>'
+    +'<div id="viewcount" style="margin-top:9px">'+viewsHTML(c)+'</div>'
     +'<div class="callrow"><a class="btn green" href="tel:+88'+esc(c.mobile)+'">'+ic('phone',16)+' কল করুন</a>'
     +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/'+waNum(c.mobile)+'?text='+encodeURIComponent('আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার প্রোফাইল দেখে যোগাযোগ করছি। আমাদের প্রতিষ্ঠানে \''+c.post_wanted+'\' পদের জন্য আপনাকে প্রস্তাব করতে চাই।')+'">'+ic('chat',16)+' WhatsApp</a></div>'
-    +'<div class="minirow"><button class="btn ghost sm" onclick="reportPost(\''+c.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div></div>';
+    +'<div class="minirow"><button class="btn ghost sm" onclick="shareCard(\'cand\',\''+c.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
+    +'<button class="btn ghost sm" onclick="reportPost(\''+c.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div></div>';
   $('#app').innerHTML=h;
+  trackView('cand',c.id);
 }
 function sharePost(id,title){
   var url=location.origin+location.pathname+'#/job/'+id;
@@ -415,6 +468,74 @@ function sharePost(id,title){
 function reportPost(id){
   try{var r=JSON.parse(localStorage.getItem('kg_reports')||'{}');r[id]=(r[id]||0)+1;localStorage.setItem('kg_reports',JSON.stringify(r));}catch(e){}
   toast('রিপোর্ট করা হয়েছে — আমরা যাচাই করব, ধন্যবাদ।');
+}
+/* ---------- শেয়ার কার্ড (1080×1080 PNG) ---------- */
+function cvWrap(x,text,cx,y,maxW,lh,maxLines){
+  var words=String(text||'').split(/\s+/),lines=[],cur='';
+  for(var i=0;i<words.length;i++){
+    var t=cur?cur+' '+words[i]:words[i];
+    if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i];if(lines.length>=maxLines)break;}
+    else cur=t;
+  }
+  if(cur&&lines.length<maxLines)lines.push(cur);
+  for(var j=0;j<lines.length;j++)x.fillText(lines[j],cx,y+j*lh);
+  return lines.length;
+}
+async function shareCard(kind,id){
+  var isJob=kind==='job';
+  var o=isJob?findJob(id):findCand(id);
+  if(!o){toast('পোস্টটি পাওয়া যায়নি।');return;}
+  toast('শেয়ার কার্ড তৈরি হচ্ছে…');
+  try{await document.fonts.ready;}catch(e){}
+  var cv=document.createElement('canvas');cv.width=1080;cv.height=1080;
+  var x=cv.getContext('2d');
+  x.fillStyle='#FFF9F6';x.fillRect(0,0,1080,1080);
+  /* হেডার — গোলাপি ব্যান্ড, লোগো ও সাইটের নাম */
+  x.fillStyle='#D91668';x.fillRect(0,0,1080,290);
+  x.save();x.translate(58,52);x.scale(2.85,2.85);
+  x.strokeStyle='#fff';x.lineWidth=1.15;x.lineCap='round';x.lineJoin='round';
+  var dp=['M32 8v6','M32 14c5.5 6.5 12 9 12 18v13H20V32c0-9 6.5-11.5 12-18z','M27.5 45v-5.5a4.5 4.5 0 0 1 9 0V45','M15 45h34','M10 45V25','M6.5 25h7','M10 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z','M54 45V25','M50.5 25h7','M54 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z'];
+  for(var i=0;i<dp.length;i++)x.stroke(new Path2D(dp[i]));
+  x.beginPath();x.arc(32,5.5,1.8,0,7);x.stroke();
+  x.restore();
+  x.fillStyle='#fff';x.textAlign='left';
+  x.font='bold 88px SolaimanLipi';x.fillText('খেদমত পয়েন্ট',268,168);
+  x.font='38px SolaimanLipi';x.fillText('মসজিদ–মাদ্রাসার ফ্রি খেদমত প্ল্যাটফর্ম',272,234);
+  /* মূল অংশ */
+  var title=isJob?(o.post_title+' প্রয়োজন'):o.name;
+  var sub=isJob?o.org_name:(o.post_wanted+' পদে খেদমত চান');
+  x.fillStyle='#B30F55';x.font='bold 80px SolaimanLipi';
+  var n=cvWrap(x,title,70,424,940,96,2);
+  var y=424+n*96+24;
+  x.fillStyle='#2b2320';x.font='bold 54px SolaimanLipi';
+  var n2=cvWrap(x,sub,70,y,940,68,2);y+=n2*68+16;
+  x.fillStyle='#D91668';x.fillRect(70,y,120,7);y+=64;
+  x.font='46px SolaimanLipi';x.fillStyle='#5c4c44';
+  var rows=['এলাকা: '+o.district+(o.upazila?', '+o.upazila:'')];
+  if(isJob){if(o.hadiya)rows.push('হাদিয়া/বেতন: '+o.hadiya);if(o.qualification)rows.push('যোগ্যতা: '+o.qualification);}
+  else{if(o.expected_hadiya)rows.push('প্রত্যাশিত হাদিয়া: '+o.expected_hadiya);if(o.qualification)rows.push('যোগ্যতা: '+o.qualification);if(o.experience)rows.push('অভিজ্ঞতা: '+o.experience);}
+  for(var r=0;r<rows.length;r++){var m=cvWrap(x,rows[r],70,y,940,60,2);y+=m*60+8;}
+  /* মোবাইল */
+  x.fillStyle='#2b2320';x.font='bold 62px SolaimanLipi';
+  x.fillText('যোগাযোগ: '+bn(o.mobile),70,930);
+  /* ফুটার */
+  x.fillStyle='#D91668';x.fillRect(0,972,1080,108);
+  x.fillStyle='#fff';x.font='bold 44px SolaimanLipi';x.textAlign='center';
+  x.fillText('khedmotpoint.github.io',540,1036);
+  x.textAlign='left';
+  cv.toBlob(function(blob){
+    if(!blob){toast('দুঃখিত, আবার চেষ্টা করুন।');return;}
+    var fname='khedmot-'+kind+'-'+String(id).slice(0,8)+'.png';
+    var file=null;
+    try{file=new File([blob],fname,{type:'image/png'});}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:'খেদমত পয়েন্ট'}).catch(function(){});
+    }else{
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+      toast('শেয়ার কার্ড ডাউনলোড হয়েছে');
+    }
+  },'image/png');
 }
 </script>
 <script>
@@ -578,6 +699,7 @@ function myJobRow(j){
   return '<div class="card"><div class="jtitle">'+esc(j.post_title)+' — '+esc(j.org_name)+'</div>'
     +'<div class="meta"><span>'+ic('pin',13)+' '+esc(j.district)+'</span><span>'+ic('clock',13)+' '+ago(j.created_at)+'</span>'
     +(j.status==='filled'?'<span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':j.status==='hidden'?'<span class="badge hiddenb">লুকানো</span>':'<span class="badge">সক্রিয়</span>')+'</div>'
+    +(daysOld(j.created_at,25)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি পুরনো হয়ে যাচ্ছে — রিনিউ করুন</div>':'')
     +'<div class="minirow"><button class="btn ghost sm" onclick="editPost(\'job\',\''+j.id+'\')">'+ic('edit',14)+' এডিট</button>'
     +(j.status!=='filled'?'<button class="btn green sm" onclick="markFilled(\'job\',\''+j.id+'\')">'+ic('check',14)+' খেদমত পূর্ণ হয়েছে</button>':'<button class="btn ghost sm" onclick="markActive(\'job\',\''+j.id+'\')">'+ic('back',14)+' আবার সক্রিয়</button>')
     +(isOld(j.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'job\',\''+j.id+'\')">'+ic('refresh',14)+' রিনিউ করুন</button>':'')
@@ -587,6 +709,7 @@ function myCandRow(c){
   return '<div class="card"><div class="jtitle">'+esc(c.name)+' — '+esc(c.post_wanted)+'</div>'
     +'<div class="meta"><span>'+ic('pin',13)+' '+esc(c.district)+'</span><span>'+ic('clock',13)+' '+ago(c.created_at)+'</span>'
     +(c.status==='filled'?'<span class="badge filled">'+ic('check',12)+' খেদমত পেয়েছেন</span>':c.status==='hidden'?'<span class="badge hiddenb">লুকানো</span>':'<span class="badge">সক্রিয়</span>')+'</div>'
+    +(daysOld(c.created_at,25)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি পুরনো হয়ে যাচ্ছে — রিনিউ করুন</div>':'')
     +'<div class="minirow"><button class="btn ghost sm" onclick="editPost(\'cand\',\''+c.id+'\')">'+ic('edit',14)+' এডিট</button>'
     +(c.status!=='filled'?'<button class="btn green sm" onclick="markFilled(\'cand\',\''+c.id+'\')">'+ic('check',14)+' খেদমত পেয়েছি</button>':'<button class="btn ghost sm" onclick="markActive(\'cand\',\''+c.id+'\')">'+ic('back',14)+' আবার সক্রিয়</button>')
     +(isOld(c.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'cand\',\''+c.id+'\')">'+ic('refresh',14)+' রিনিউ করুন</button>':'')
@@ -680,7 +803,20 @@ async function doRefresh(){
   try{await loadData();}catch(e){}
   render();ptrHide();PTR.busy=false;toast('আপডেট হয়েছে');
 }
+/* ---------- ডার্ক মোড ---------- */
+function toggleTheme(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(dark){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('kg_theme','light');}catch(e){}}
+  else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('kg_theme','dark');}catch(e){}}
+  syncThemeBtn();
+}
+function syncThemeBtn(){
+  var b=document.getElementById('themeBtn');if(!b)return;
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  b.innerHTML=ic(dark?'sun':'moon',19);b.title=dark?'লাইট মোড':'ডার্ক মোড';
+}
 (async function init(){
+  syncThemeBtn();
   await authRestore();
   await loadData();
   if(!location.hash)location.hash='#/';
