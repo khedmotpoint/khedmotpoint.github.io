@@ -10,6 +10,8 @@
 <meta property="og:description" content="সম্পূর্ণ ফ্রি খেদমত প্ল্যাটফর্ম। নম্বর দেখতে কোনো টাকা লাগে না — কোনো প্রিমিয়াম নেই।">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D91668'/%3E%3Cpath d='M32 12c4 5 10 7 10 14v14H22V26c0-7 6-9 10-14z' fill='%23fff'/%3E%3Crect x='29' y='6' width='6' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://diyqsmjrzyczcfkstqpy.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>try{if(localStorage.getItem('kg_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style>
 @font-face{font-family:'SolaimanLipi';src:url('./SolaimanLipi.ttf') format('truetype');font-weight:normal;font-style:normal}
@@ -139,6 +141,7 @@ footer b{color:var(--pink)}
   <div><b>খেদমত পয়েন্ট</b> — মসজিদ ও মাদ্রাসার খেদমতের সম্পূর্ণ ফ্রি প্ল্যাটফর্ম।</div>
   <div>আমাদের প্রতিশ্রুতি: <b>সম্পূর্ণ ফ্রি — কোনো প্রিমিয়াম নেই</b>, নম্বর দেখতে কখনো টাকা লাগবে না।</div>
   <div>গোপনীয়তা: আপনার দেওয়া মোবাইল নম্বর শুধু খেদমতের যোগাযোগের জন্যই পোস্টে প্রকাশিত হয়। ভুল বা ভুয়া পোস্ট দেখলে রিপোর্ট করুন।</div>
+  <div style="margin-top:8px"><a href="#/about">আমাদের সম্পর্কে</a> · <a href="#/contact">যোগাযোগ</a> · <a href="#/terms">ব্যবহারের শর্ত</a> · <a href="#/privacy">গোপনীয়তা নীতি</a></div>
 </footer>
 <nav id="tabbar">
   <button data-nav="home"><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6h5v6"/></svg></span>হোম</button>
@@ -175,18 +178,8 @@ function districtOptions(sel){var h='<option value="">সব জেলা</optio
 
 /* ---------- ডেমো ডেটা (টেবিল তৈরি না হলে প্রিভিউয়ের জন্য) ---------- */
 function hoursAgo(h){return new Date(Date.now()-h*3600*1000).toISOString();}
-var DEMO_JOBS=[
-{id:'demo-j1',user_id:'demo',org_name:'বায়তুল আমান জামে মসজিদ',org_type:'মসজিদ',post_title:'ইমাম',district:'ময়মনসিংহ',upazila:'গফরগাঁও',hadiya:'১৫,০০০ টাকা (আলোচনা সাপেক্ষ)',facilities:'থাকা ও খাওয়ার ব্যবস্থা আছে',qualification:'দাওরা হাদিস (কামিল), হাফেজ হলে অগ্রাধিকার',description:'জুমার খুতবা ও পাঁচ ওয়াক্ত নামাজের ইমামতি করতে হবে। স্থানীয় প্রার্থীদের অগ্রাধিকার দেওয়া হবে।',mobile:'01712345678',status:'active',created_at:hoursAgo(2)},
-{id:'demo-j2',user_id:'demo',org_name:'দারুল উলুম হাফিজিয়া মাদরাসা',org_type:'পুরুষ মাদ্রাসা',post_title:'হাফেজ',district:'ঢাকা',upazila:'যাত্রাবাড়ী',hadiya:'১২,০০০ টাকা',facilities:'থাকা ফ্রি, খাওয়া মাদরাসায়',qualification:'হিফজ সম্পন্ন, নূরানী প্রশিক্ষণ থাকলে ভালো',description:'হিফজ বিভাগে শিক্ষক প্রয়োজন। অভিজ্ঞতা কমপক্ষে ২ বছর হলে ভালো হয়।',mobile:'01812345678',status:'active',created_at:hoursAgo(5)},
-{id:'demo-j3',user_id:'demo',org_name:'নূরানী তালিমুল কুরআন মাদরাসা',org_type:'পুরুষ মাদ্রাসা',post_title:'নূরানী শিক্ষক',district:'কুমিল্লা',upazila:'লাকসাম',hadiya:'১০,০০০–১২,০০০ টাকা',facilities:'থাকার ব্যবস্থা আছে',qualification:'নূরানী মুয়াল্লিম প্রশিক্ষণপ্রাপ্ত, প্রথম বিভাগ',description:'নূরানী বিভাগে ২ জন শিক্ষক নিয়োগ দেওয়া হবে। আবেদনের সময় সনদের কপি আনতে হবে।',mobile:'01912345678',status:'active',created_at:hoursAgo(11)},
-{id:'demo-j4',user_id:'demo',org_name:'জামিয়া ইসলামিয়া মহিলা মাদরাসা',org_type:'মহিলা মাদ্রাসা',post_title:'মাদরাসা শিক্ষক',district:'চট্টগ্রাম',upazila:'হাটহাজারী',hadiya:'১৩,০০০ টাকা',facilities:'থাকা ও খাওয়ার ব্যবস্থা আছে',qualification:'আলেমা (দাওরা সম্পন্না)',description:'মহিলা মাদরাসার জন্য একজন আলেমা শিক্ষিকা প্রয়োজন। কিতাব বিভাগে পড়াতে হবে।',mobile:'01612345678',status:'active',created_at:hoursAgo(26)},
-{id:'demo-j5',user_id:'demo',org_name:'রেলওয়ে কলোনি জামে মসজিদ',org_type:'মসজিদ',post_title:'মুয়াজ্জিন',district:'রাজশাহী',upazila:'রাজশাহী সদর',hadiya:'৮,০০০ টাকা',facilities:'মসজিদ সংলগ্ন থাকার রুম আছে',qualification:'সুমধুর কণ্ঠ, সহীহ তিলাওয়াত',description:'পাঁচ ওয়াক্ত আজান ও মসজিদের দেখাশোনার জন্য মুয়াজ্জিন প্রয়োজন।',mobile:'01512345678',status:'active',created_at:hoursAgo(50)},
-{id:'demo-j6',user_id:'demo',org_name:'মারকাজুল হিদায়া মাদরাসা',org_type:'পুরুষ মাদ্রাসা',post_title:'খতিব',district:'খুলনা',upazila:'খুলনা সদর',hadiya:'আলোচনা সাপেক্ষ',facilities:'থাকা-খাওয়া ফ্রি',qualification:'দাওরা হাদিস, খুতবায় দক্ষ',description:'জামে মসজিদে জুমার খুতবার জন্য খতিব প্রয়োজন। সাথে মাদরাসায় কিছু ক্লাস নেওয়ার সুযোগ আছে।',mobile:'01312345678',status:'active',created_at:hoursAgo(74)}];
-var DEMO_CANDS=[
-{id:'demo-c1',user_id:'demo',name:'হাফেজ মোঃ আব্দুল্লাহ',photo_url:'',post_wanted:'ইমাম',qualification:'দাওরা হাদিস (কামিল), হাফেজ',district:'ঢাকা',upazila:'ডেমরা',expected_hadiya:'১৫,০০০ টাকা',experience:'৩ বছর ইমামতির অভিজ্ঞতা',about:'সহীহ-শুদ্ধ তিলাওয়াত ও জুমার খুতবায় অভিজ্ঞ। যেকোনো এলাকায় যেতে রাজি আছি।',mobile:'01798765432',status:'active',created_at:hoursAgo(3)},
-{id:'demo-c2',user_id:'demo',name:'মাওলানা মোঃ ইউসুফ আলী',photo_url:'',post_wanted:'নূরানী শিক্ষক',qualification:'নূরানী মুয়াল্লিম প্রশিক্ষণ, প্রথম বিভাগ',district:'ময়মনসিংহ',upazila:'গফরগাঁও',expected_hadiya:'১১,০০০ টাকা',experience:'৪ বছর নূরানী বিভাগে শিক্ষকতা',about:'শিশুদের পড়াতে ভালোবাসি। ময়মনসিংহ বিভাগের মধ্যে হলে ভালো হয়।',mobile:'01898765432',status:'active',created_at:hoursAgo(9)},
-{id:'demo-c3',user_id:'demo',name:'হাফেজ কারী মোঃ সাইফুল ইসলাম',photo_url:'',post_wanted:'হাফেজ',qualification:'হিফজ সম্পন্ন, কারী (কিরাত প্রশিক্ষণ)',district:'সিলেট',upazila:'সিলেট সদর',expected_hadiya:'১২,০০০ টাকা',experience:'২ বছর হিফজ বিভাগে শিক্ষকতা',about:'তারাবির নামাজ পড়ানোর অভিজ্ঞতা আছে।',mobile:'01998765432',status:'active',created_at:hoursAgo(30)},
-{id:'demo-c4',user_id:'demo',name:'মুফতি মোঃ রফিকুল ইসলাম',photo_url:'',post_wanted:'মাদরাসা শিক্ষক',qualification:'দাওরা হাদিস, ইফতা সম্পন্ন',district:'বরিশাল',upazila:'বরিশাল সদর',expected_hadiya:'আলোচনা সাপেক্ষ',experience:'৬ বছর কিতাব বিভাগে শিক্ষকতা',about:'ফিকহ ও উসুলে ফিকহ পড়াতে পারদর্শী।',mobile:'01698765432',status:'active',created_at:hoursAgo(55)}];
+var DEMO_JOBS=[];
+var DEMO_CANDS=[];
 
 /* ---------- অবস্থা (state) ---------- */
 var DEMO=false;
@@ -245,6 +238,33 @@ function waNum(m){var d=String(m||'').replace(/\D/g,'');if(d.indexOf('0')===0)d=
 function savedIds(){try{return JSON.parse(localStorage.getItem('kg_saved')||'[]');}catch(e){return[];}}
 function isSaved(id){return savedIds().indexOf(id)>=0;}
 function toggleSave(id){var a=savedIds(),i=a.indexOf(id);if(i>=0){a.splice(i,1);toast('সেভ সরিয়ে দেওয়া হয়েছে');}else{a.push(id);toast('পোস্ট সেভ করা হয়েছে');}try{localStorage.setItem('kg_saved',JSON.stringify(a));}catch(e){}render();}
+/* ---------- নম্বর ট্যাপ-করে-দেখা (তালিকা থেকে পাইকারি কপি ঠেকাতে) ---------- */
+var REVEALED={};
+function isRevealed(kind,id){return !!REVEALED[kind+':'+id];}
+function revealNum(kind,id){REVEALED[kind+':'+id]=true;render();}
+function maskMobile(m){
+  var d=String(m||'');
+  if(d.length<6)return bn(d);
+  return bn(d.slice(0,3))+'••••••'+bn(d.slice(-2));
+}
+function contactHTML(kind,o,waText){
+  if(!isRevealed(kind,o.id)){
+    return '<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+maskMobile(o.mobile)+'</div></div>'
+      +'<div class="callrow"><button class="btn block" style="flex:1" onclick="revealNum(\''+kind+'\',\''+o.id+'\')">'+ic('eye',16)+' নম্বর দেখুন</button></div>'
+      +'<p style="color:var(--muted);font-size:.78rem;margin-top:8px;line-height:1.5">'+ic('info',14)+' নম্বর দেখতে কোনো টাকা লাগে না — শুধু বোতামে চাপ দিলেই পুরো নম্বর ও কল করার বোতাম দেখা যাবে।</p>';
+  }
+  return '<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+bn(o.mobile)+'</div></div>'
+    +'<div class="callrow"><a class="btn green" href="tel:+88'+esc(o.mobile)+'">'+ic('phone',16)+' কল করুন</a>'
+    +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/'+waNum(o.mobile)+'?text='+encodeURIComponent(waText)+'">'+ic('chat',16)+' WhatsApp</a></div>';
+}
+/* ---------- অ্যাপ ডাউনলোড বোতাম ---------- */
+function dlAppClick(){
+  toast('ডাউনলোড শুরু হচ্ছে…');
+  setTimeout(function(){
+    if(document.hidden)return;
+    var f=document.getElementById('dlFallback');if(f)f.style.display='block';
+  },2500);
+}
 function daysOld(iso,n){return (Date.now()-new Date(iso).getTime())>n*24*3600*1000;}
 /* ---------- যাচাইকৃত ব্যাজ ---------- */
 function vBadge(o){
@@ -326,7 +346,8 @@ function jobCard(j){
     +(j.status==='filled'?' <span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':'')+(j.status==='hidden'?' <span class="badge hiddenb">লুকানো</span>':'')+(isNew(j.created_at)?' <span class="badge newb">নতুন</span>':'')+(daysOld(j.created_at,30)?' <span class="badge oldb">পুরনো</span>':'')+'</div>'
     +'<div class="meta"><span>'+ic('pin',14)+' <b>'+esc(j.district)+'</b>'+(j.upazila?', '+esc(j.upazila):'')+'</span>'
     +(j.hadiya?'<span>'+ic('money',14)+' <b>'+esc(j.hadiya)+'</b></span>':'')
-    +(j.facilities?'<span>'+ic('home',14)+' '+esc(j.facilities)+'</span>':'')+'</div>'
+    +(j.facilities?'<span>'+ic('home',14)+' '+esc(j.facilities)+'</span>':'')
+    +'<span>'+ic('phone',14)+' '+maskMobile(j.mobile)+'</span></div>'
     +'<div class="cardfoot"><span class="ago">'+ic('clock',13)+' '+ago(j.created_at)+'</span>'+viewsHTML(j)
     +'<button class="btn sm" onclick="location.hash=\'#/job/'+j.id+'\'">বিস্তারিত →</button></div></div>';
   return h;
@@ -334,7 +355,7 @@ function jobCard(j){
 function candCard(c){
   var av=c.photo_url?'<img src="'+esc(c.photo_url)+'" alt="">':esc((c.name||'প').trim().charAt(0));
   return '<div class="ccard" onclick="location.hash=\'#/cand/'+c.id+'\'"><div class="avatar">'+av+'</div>'+((isNew(c.created_at)||daysOld(c.created_at,30))?'<div style="margin-bottom:4px">'+(isNew(c.created_at)?'<span class="badge newb">নতুন</span> ':'')+(daysOld(c.created_at,30)?'<span class="badge oldb">পুরনো</span>':'')+'</div>':'')
-    +'<div class="nm">'+esc(c.name)+vBadge(c)+'</div><div class="sub"><b style="color:var(--pink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div>'+(viewsHTML(c)?'<div style="margin-top:5px">'+viewsHTML(c)+'</div>':'')+'</div>';
+    +'<div class="nm">'+esc(c.name)+vBadge(c)+'</div><div class="sub"><b style="color:var(--pink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+'<br>'+ic('phone',13)+' '+maskMobile(c.mobile)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div>'+(viewsHTML(c)?'<div style="margin-top:5px">'+viewsHTML(c)+'</div>':'')+'</div>';
 }
 function matchJob(j){
   if(F.org&&j.org_type!==F.org)return false;
@@ -358,6 +379,9 @@ function myDistrict(){try{return localStorage.getItem('kg_district')||'';}catch(
 function toggleMyDistrict(){var d=myDistrict();F.district=(F.district===d)?'':d;render();}
 function myDistrictChip(){var d=myDistrict();if(!d)return '';var on=F.district===d;return '<div class="chips"><button class="chip'+(on?' on':'')+'" onclick="toggleMyDistrict()">'+ic('pin',14)+' শুধু আমার জেলা: '+esc(d)+'</button></div>';}
 function setCF(k,v){CF[k]=v;render();}
+function filtersActive(){return !!(F.q||F.org||F.post||F.district);}
+function clearFilters(){F.q='';F.org='';F.post='';F.district='';render();}
+function resetChipHTML(){return filtersActive()?'<div class="chips"><button class="chip" onclick="clearFilters()">'+ic('xc',14)+' ফিল্টার মুছুন</button></div>':'';}
 </script>
 <script>
 /* ---------- ভিউসমূহ ---------- */
@@ -368,11 +392,12 @@ function viewHome(){
     +'<div class="stats"><div class="stat"><b>'+bn(JOBS.length)+'+</b><span>নিয়োগ বিজ্ঞপ্তি</span></div>'
     +'<div class="stat"><b>'+bn(CANDS.length)+'+</b><span>খেদমত প্রার্থী</span></div>'
     +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
-    +(INAPP?'':'<a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(90,40,20,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a>')
+    +(INAPP?'':'<a id="dlAppBtn" onclick="dlAppClick()" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(90,40,20,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a><div id="dlFallback" style="display:none;text-align:center;margin-top:8px;font-size:.86rem"><a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest" target="_blank" rel="noopener" style="font-weight:bold;text-decoration:underline">ডাউনলোড শুরু না হলে এখানে চাপুন</a></div>')
     +'<div class="searchbar"><input id="hq" type="search" placeholder="জেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;refreshFeed()">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
     +chipsHTML()
     +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'+myDistrictChip()
+    +'<span id="resetchip">'+resetChipHTML()+'</span>'
     +(DEMO?'<div class="notice">'+ic('info',14)+' এটি এখন প্রিভিউ মোডে আছে — নমুনা পোস্ট দেখানো হচ্ছে। আসল সার্ভার চালু হলেই সবার পোস্ট এখানে দেখা যাবে।</div>':'')
     +'<h2 class="sec">সর্বশেষ নিয়োগ বিজ্ঞপ্তি</h2><div id="feed">'
     +(list.length?list.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('search',40)+'</span>এই ফিল্টারে কোনো পোস্ট পাওয়া যায়নি।<br>ফিল্টার বদলে আবার দেখুন।</div>')
@@ -382,7 +407,7 @@ function viewHome(){
     +'</div><button class="btn ghost block" style="margin-top:12px" onclick="location.hash=\'#/cands\'">সব প্রার্থী দেখুন →</button>';
   $('#app').innerHTML=h;
 }
-function refreshFeed(){var list=JOBS.filter(matchJob);var f=$('#feed');if(f)f.innerHTML=list.length?list.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('search',40)+'</span>কোনো পোস্ট পাওয়া যায়নি।</div>';}
+function refreshFeed(){var list=JOBS.filter(matchJob);var f=$('#feed');if(f)f.innerHTML=list.length?list.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('search',40)+'</span>কোনো পোস্ট পাওয়া যায়নি।</div>';var rc=document.getElementById('resetchip');if(rc)rc.innerHTML=resetChipHTML();}
 function viewJobs(){
   var list=JOBS.filter(matchJob);
   var h='<h2 class="sec">'+ic('mega',18)+' সকল নিয়োগ বিজ্ঞপ্তি ('+bn(list.length)+')</h2>'
@@ -390,6 +415,7 @@ function viewJobs(){
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' দিন</button></div>'
     +chipsHTML()
     +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'+myDistrictChip()
+    +resetChipHTML()
     +(list.length?list.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('inbox',40)+'</span>এই ফিল্টারে কোনো নিয়োগ বিজ্ঞপ্তি নেই।</div>');
   $('#app').innerHTML=h;
 }
@@ -410,10 +436,8 @@ function viewJobDetail(id){
     +dRow(ic('grad',15)+' যোগ্যতা',j.qualification)
     +(j.description?'<div style="margin-top:12px;line-height:1.55">'+esc(j.description)+'</div>':'')
     +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(j.created_at)+'</div></div>'
-    +'<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+bn(j.mobile)+'</div></div>'
     +'<div id="viewcount" style="margin-top:9px">'+viewsHTML(j)+'</div>'
-    +'<div class="callrow"><a class="btn green" href="tel:+88'+esc(j.mobile)+'">'+ic('phone',16)+' কল করুন</a>'
-    +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/'+waNum(j.mobile)+'?text='+encodeURIComponent('আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার \''+j.post_title+'\' পদের পোস্টটি দেখে যোগাযোগ করছি। আমি এই খেদমতে আগ্রহী।')+'">'+ic('chat',16)+' WhatsApp</a></div>'
+    +contactHTML('job',j,'আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার \''+j.post_title+'\' পদের পোস্টটি দেখে যোগাযোগ করছি। আমি এই খেদমতে আগ্রহী।')
     +'<div class="minirow"><button class="btn ghost sm" onclick="sharePost(\''+j.id+'\',\''+esc(j.post_title)+'\')">'+ic('link',15)+' শেয়ার করুন</button>'
     +'<button class="btn ghost sm" onclick="shareCard(\'job\',\''+j.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
     +'<button class="btn ghost sm" onclick="reportPost(\''+j.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div>'
@@ -448,14 +472,52 @@ function viewCandDetail(id){
     +dRow(ic('briefcase',15)+' অভিজ্ঞতা',c.experience)
     +(c.about?'<div style="margin-top:12px;line-height:1.55">'+esc(c.about)+'</div>':'')
     +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(c.created_at)+'</div></div>'
-    +'<div class="detailrow"><div class="k">'+ic('mobile',15)+' মোবাইল</div><div class="v">'+bn(c.mobile)+'</div></div>'
     +'<div id="viewcount" style="margin-top:9px">'+viewsHTML(c)+'</div>'
-    +'<div class="callrow"><a class="btn green" href="tel:+88'+esc(c.mobile)+'">'+ic('phone',16)+' কল করুন</a>'
-    +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/'+waNum(c.mobile)+'?text='+encodeURIComponent('আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার প্রোফাইল দেখে যোগাযোগ করছি। আমাদের প্রতিষ্ঠানে \''+c.post_wanted+'\' পদের জন্য আপনাকে প্রস্তাব করতে চাই।')+'">'+ic('chat',16)+' WhatsApp</a></div>'
+    +contactHTML('cand',c,'আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার প্রোফাইল দেখে যোগাযোগ করছি। আমাদের প্রতিষ্ঠানে \''+c.post_wanted+'\' পদের জন্য আপনাকে প্রস্তাব করতে চাই।')
     +'<div class="minirow"><button class="btn ghost sm" onclick="shareCard(\'cand\',\''+c.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
     +'<button class="btn ghost sm" onclick="reportPost(\''+c.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div></div>';
   $('#app').innerHTML=h;
   trackView('cand',c.id);
+}
+/* ---------- তথ্য পেজসমূহ ---------- */
+function infoPage(title,bodyHTML){
+  return '<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
+    +'<div class="card"><div class="jtitle" style="font-size:1.12rem;margin-bottom:9px">'+title+'</div>'
+    +'<div style="line-height:1.65">'+bodyHTML+'</div></div>';
+}
+function ip(t){return '<p style="margin-bottom:9px">'+t+'</p>';}
+function viewAbout(){
+  $('#app').innerHTML=infoPage('আমাদের সম্পর্কে',
+    ip('<b>খেদমত পয়েন্ট</b> মসজিদ ও মাদরাসার খেদমতের জন্য তৈরি একটি সম্পূর্ণ ফ্রি প্ল্যাটফর্ম। এখানে মসজিদ ও মাদরাসা কর্তৃপক্ষ ইমাম, খতিব, মুয়াজ্জিন, হাফেজ, নূরানী শিক্ষক ও মাদরাসা শিক্ষকের জন্য নিয়োগ বিজ্ঞপ্তি দিতে পারেন, আর খেদমতপ্রত্যাশীরা নিজের প্রোফাইল পোস্ট করে সরাসরি প্রতিষ্ঠানের সাথে যোগাযোগ করতে পারেন।')
+    +ip('আমাদের চারপাশে অনেক যোগ্য ইমাম, হাফেজ ও শিক্ষক আছেন যারা উপযুক্ত খেদমত খুঁজে পান না; আবার অনেক মসজিদ-মাদরাসাও মনের মতো মানুষ খুঁজে পায় না। এই দূরত্বটুকু ঘোচাতেই খেদমত পয়েন্টের যাত্রা।')
+    +ip('<b>সম্পূর্ণ ফ্রি — কোনো প্রিমিয়াম নেই।</b> পোস্ট করা ফ্রি, নম্বর দেখা ফ্রি, যোগাযোগ করা ফ্রি। নম্বর দেখতে কখনো টাকা লাগবে না — এটাই আমাদের প্রতিশ্রুতি।')
+    +ip('আল্লাহ তায়ালা এই ছোট্ট প্রচেষ্টাকে কবুল করুন এবং সবার জন্য উপকারী করুন — আমীন।'));
+}
+function viewContact(){
+  $('#app').innerHTML=infoPage('যোগাযোগ',
+    ip('কোনো নির্দিষ্ট পোস্ট বা প্রোফাইল সম্পর্কে জানতে চাইলে অনুগ্রহ করে <b>সেই পোস্টে দেওয়া মোবাইল নম্বরে</b> সরাসরি যোগাযোগ করুন — প্রতিষ্ঠান বা প্রার্থী নিজেই সবচেয়ে ভালো উত্তর দিতে পারবেন।')
+    +ip('ওয়েবসাইট সম্পর্কিত যেকোনো প্রয়োজন, মতামত বা অভিযোগের জন্য আমাদের সাথে যোগাযোগ করুন:')
+    +'<div class="callrow"><a class="btn green" href="tel:+8801602221884">'+ic('phone',16)+' কল করুন</a>'
+    +'<a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/8801602221884?text='+encodeURIComponent('আসসালামু আলাইকুম। খেদমত পয়েন্ট সম্পর্কে যোগাযোগ করছি।')+'">'+ic('chat',16)+' WhatsApp</a></div>'
+    +'<div class="detailrow"><div class="k">'+ic('mobile',15)+' নম্বর</div><div class="v">'+bn('01602221884')+'</div></div>'
+    +ip('ভুল বা ভুয়া পোস্ট চোখে পড়লে পোস্টের পেজের <b>রিপোর্ট</b> বোতামে চাপ দিন — আমরা যাচাই করে ব্যবস্থা নেব।'));
+}
+function viewTerms(){
+  $('#app').innerHTML=infoPage('ব্যবহারের শর্ত',
+    ip('১. পোস্ট করার সময় <b>সত্য ও সঠিক তথ্য</b> দিন। ভুল হাদিয়া, ভুল এলাকা বা অতিরঞ্জিত যোগ্যতা লিখবেন না।')
+    +ip('২. <b>ভুয়া বা বিভ্রান্তিকর পোস্ট</b> প্রমাণিত হলে তা সরিয়ে দেওয়া হবে এবং প্রয়োজনে পোস্টদাতার অ্যাকাউন্ট বন্ধ করা হতে পারে।')
+    +ip('৩. পোস্টে প্রকাশিত মোবাইল নম্বর <b>পোস্টদাতার নিজের সম্মতিতেই</b> প্রকাশিত হয়, যাতে আগ্রহীরা সরাসরি যোগাযোগ করতে পারেন।')
+    +ip('৪. কোনো পোস্ট সম্পর্কে <b>রিপোর্ট</b> পেলে আমরা যাচাই করি; শর্ত ভঙ্গ হলে পোস্টটি লুকিয়ে বা সরিয়ে দেওয়া হতে পারে।')
+    +ip('৫. খেদমত পূর্ণ হয়ে গেলে পোস্টদাতা নিজে পোস্টটি <b>"খেদমত পূর্ণ হয়েছে"</b> হিসেবে চিহ্নিত করবেন, যাতে অন্যরা অকারণে যোগাযোগ না করেন।')
+    +ip('৬. খেদমত পয়েন্ট শুধু পরিচয়ের মাধ্যম — নিয়োগের শর্ত, হাদিয়া ও দায়িত্বের বিষয়ে চূড়ান্ত সমঝোতা প্রতিষ্ঠান ও প্রার্থীর নিজেদের মধ্যে হবে। যাওয়ার আগে ফোনে কথা বলে সবকিছু নিশ্চিত হয়ে নিন।'));
+}
+function viewPrivacy(){
+  $('#app').innerHTML=infoPage('গোপনীয়তা নীতি',
+    ip('<b>আমরা যা সংরক্ষণ করি:</b> আপনার নাম, মোবাইল নম্বর এবং আপনার দেওয়া পোস্টের তথ্য (প্রোফাইলে ছবি দিলে সেই ছবি)। অ্যাকাউন্ট খোলার জন্য শুধু নাম ও মোবাইল নম্বরই লাগে।')
+    +ip('<b>মোবাইল নম্বর প্রকাশ:</b> খেদমত পয়েন্টের নকশাই এমন যে পোস্টে মোবাইল নম্বর সবার জন্য প্রকাশিত থাকে — পোস্টদাতার সম্মতিতে, যাতে প্রতিষ্ঠান ও প্রার্থী সরাসরি যোগাযোগ করতে পারেন। তালিকার পেজে নম্বর আংশিক ঢাকা থাকে; পুরো নম্বর দেখতে পোস্ট খুলে বোতামে চাপ দিতে হয়।')
+    +ip('<b>তৃতীয় পক্ষ:</b> আপনার তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রি বা হস্তান্তর করা হয় না।')
+    +ip('<b>তথ্য সরানো:</b> নিজের পোস্ট নিজে যেকোনো সময় এডিট বা মুছে ফেলতে পারবেন। অন্য কোনো তথ্য সরাতে চাইলে পোস্টে রিপোর্ট করুন অথবা যোগাযোগ পেজের নম্বরে জানান — যাচাই করে সরিয়ে দেওয়া হবে।')
+    +ip('<b>সেভ করা পোস্ট ও জেলার পছন্দ</b> আপনার নিজের ফোনেই সংরক্ষিত থাকে, আমাদের সার্ভারে যায় না।'));
 }
 function sharePost(id,title){
   var url=location.origin+location.pathname+'#/job/'+id;
@@ -755,6 +817,9 @@ function setNav(page){
   var act=map[page]||'home';
   document.querySelectorAll('#tabbar button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===act);});
 }
+function view404(){
+  $('#app').innerHTML='<div class="empty" style="padding:52px 14px"><span class="big">'+ic('xc',44)+'</span><div style="font-size:1.15rem;font-weight:bold;color:var(--ink);margin-bottom:6px">পেজটি পাওয়া যায়নি</div>আপনি যে ঠিকানায় এসেছেন তা সঠিক নয়, অথবা পেজটি সরিয়ে ফেলা হয়েছে।<br><button class="btn" style="margin-top:14px" onclick="location.hash=\'#/\'">'+ic('home',16)+' হোমে ফিরুন</button></div>';
+}
 function render(){
   var r=currentRoute();setNav(r.page);
   window.scrollTo(0,0);
@@ -767,12 +832,18 @@ function render(){
   else if(r.page==='edit')viewPost(true);
   else if(r.page==='login')viewLogin();
   else if(r.page==='me')viewMe();
-  else viewHome();
+  else if(r.page==='about')viewAbout();
+  else if(r.page==='contact')viewContact();
+  else if(r.page==='terms')viewTerms();
+  else if(r.page==='privacy')viewPrivacy();
+  else view404();
 }
 document.querySelectorAll('#tabbar button').forEach(function(b){
   b.addEventListener('click',function(){
     var n=b.getAttribute('data-nav');
+    if(n==='home'){F.q='';F.org='';F.post='';}
     location.hash=n==='home'?'#/':('#/'+n);
+    if(n==='home')render();
   });
 });
 window.addEventListener('hashchange',render);
@@ -815,12 +886,20 @@ function syncThemeBtn(){
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
   b.innerHTML=ic(dark?'sun':'moon',19);b.title=dark?'লাইট মোড':'ডার্ক মোড';
 }
-(async function init(){
+(function init(){
   syncThemeBtn();
-  await authRestore();
-  await loadData();
+  /* প্রথম রেন্ডার সাথে সাথে — স্ন্যাপশট থাকলে সেটা, না হলে ডেমো প্লেসহোল্ডার */
+  var snap=null;try{snap=JSON.parse(localStorage.getItem('kg_snapshot')||'null');}catch(e){}
+  if(snap&&snap.j){JOBS=snap.j;CANDS=snap.c||[];DEMO=false;}
+  else{DEMO=true;JOBS=DEMO_JOBS.slice();CANDS=DEMO_CANDS.slice();}
   if(!location.hash)location.hash='#/';
   render();
+  /* ব্যাকগ্রাউন্ডে আসল ডেটা এনে আবার রেন্ডার */
+  (async function(){
+    await authRestore();
+    await loadData();
+    render();
+  })();
 })();
 </script>
 </body>
