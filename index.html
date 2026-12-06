@@ -231,7 +231,12 @@ async function loadData(){
     var r2=await SB.from('khedmot_candidates').select('*').eq('status','active').order('created_at',{ascending:false}).limit(200);
     if(r2.error)throw r2.error;
     JOBS=r1.data||[];CANDS=r2.data||[];DEMO=false;
-  }catch(e){DEMO=true;JOBS=DEMO_JOBS.slice();CANDS=DEMO_CANDS.slice();}
+    try{localStorage.setItem('kg_snapshot',JSON.stringify({j:JOBS,c:CANDS.map(function(c){var x={};for(var k in c)x[k]=c[k];x.photo_url='';return x;}) }));}catch(e){}
+  }catch(e){
+    var snap=null;try{snap=JSON.parse(localStorage.getItem('kg_snapshot')||'null');}catch(e2){}
+    if(snap&&snap.j){JOBS=snap.j;CANDS=snap.c||[];DEMO=false;}
+    else{DEMO=true;JOBS=DEMO_JOBS.slice();CANDS=DEMO_CANDS.slice();}
+  }
 }
 async function loadMine(){
   if(DEMO||!USER)return{jobs:[],cands:[]};
@@ -314,7 +319,7 @@ function viewHome(){
     +'<div class="stats"><div class="stat"><b>'+bn(JOBS.length)+'+</b><span>নিয়োগ বিজ্ঞপ্তি</span></div>'
     +'<div class="stat"><b>'+bn(CANDS.length)+'+</b><span>খেদমত প্রার্থী</span></div>'
     +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
-    +(INAPP?'':'<a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/download/v1.0/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(90,40,20,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a>')
+    +(INAPP?'':'<a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(90,40,20,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a>')
     +'<div class="searchbar"><input id="hq" type="search" placeholder="জেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;refreshFeed()">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
     +chipsHTML()
