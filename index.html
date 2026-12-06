@@ -411,6 +411,19 @@ function reportPost(id){
 <script>
 /* ---------- পোস্ট করুন ---------- */
 function fld(label,id,val,ph,extra){return '<label class="lbl" for="'+id+'">'+label+'</label><input class="inp" id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" '+(extra||'')+'>';}
+function photoFld(val){
+  val=val||'';
+  return '<label class="lbl">আপনার ছবি (ঐচ্ছিক)</label>'
+  +'<div style="display:flex;align-items:flex-start;gap:12px">'
+  +'<img id="c_photo_preview" src="'+esc(val)+'" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid var(--pink-soft);background:var(--pink-soft);'+(val?'':'display:none')+'">'
+  +'<div>'
+  +'<label class="btn" for="c_photo_file" style="min-height:40px;cursor:pointer">'+ic('upload',16)+' ছবি বাছুন</label>'
+  +'<button type="button" id="c_photo_remove" onclick="clearCandPhoto()" style="'+(val?'':'display:none')+';background:none;border:none;color:var(--pink-dark);font-size:.82rem;margin-left:10px;cursor:pointer;text-decoration:underline;padding:4px">ছবি সরান</button>'
+  +'<p style="color:var(--muted);font-size:.76rem;margin-top:6px;line-height:1.5">ফোন থেকে একটি ছবি বেছে দিন — ছবিটি নিজে নিজে ছোট হয়ে সেভ হবে।</p>'
+  +'</div></div>'
+  +'<input type="file" id="c_photo_file" accept="image/*" style="display:none" onchange="onCandPhoto(this)">'
+  +'<input type="hidden" id="c_photo" value="'+esc(val)+'">';
+}
 function selFld(label,id,opts,val){var h='<label class="lbl" for="'+id+'">'+label+'</label><select class="sel" id="'+id+'">';opts.forEach(function(o){h+='<option value="'+esc(o)+'"'+(o===val?' selected':'')+'>'+o+'</option>';});return h+'</select>';}
 function districtSel(id,val){var h='<label class="lbl" for="'+id+'">জেলা *</label><select class="sel" id="'+id+'"><option value="">— জেলা বেছে নিন —</option>';DIVISIONS.forEach(function(dv){h+='<optgroup label="'+dv+' বিভাগ">';DISTRICTS[dv].forEach(function(d){h+='<option value="'+d+'"'+(d===val?' selected':'')+'>'+d+'</option>';});h+='</optgroup>';});return h+'</select>';}
 
@@ -448,7 +461,7 @@ function viewPost(edit){
       +fld('উপজেলা','c_upazila',c.upazila,'যেমন: ডেমরা')
       +fld('প্রত্যাশিত হাদিয়া','c_hadiya',c.expected_hadiya,'যেমন: ১৫,০০০ টাকা')
       +fld('অভিজ্ঞতা','c_exp',c.experience,'যেমন: ৩ বছর ইমামতির অভিজ্ঞতা')
-      +fld('ছবির লিংক (ঐচ্ছিক)','c_photo',c.photo_url,'https://…')
+      +photoFld(c.photo_url||'')
       +'<label class="lbl" for="c_about">নিজের সম্পর্কে</label><textarea class="inp" id="c_about" placeholder="নিজের দক্ষতা ও পছন্দের এলাকা সম্পর্কে লিখুন…">'+esc(c.about||'')+'</textarea>'
       +fld('মোবাইল নম্বর * (সবার জন্য প্রকাশিত হবে)','c_mobile',c.mobile,'01XXXXXXXXX','inputmode="numeric" maxlength="11"')
       +'<button class="btn block" style="margin-top:16px" onclick="submitCand('+(edit?'true':'false')+')">'+(edit?ic('save',16)+' সংরক্ষণ করুন':ic('upload',16)+' প্রোফাইল প্রকাশ করুন')+'</button>'
@@ -457,6 +470,40 @@ function viewPost(edit){
   $('#app').innerHTML=h;
 }
 function v(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function onCandPhoto(inp){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      function make(size,q){
+        var cv=document.createElement('canvas');cv.width=size;cv.height=size;
+        var ctx=cv.getContext('2d');
+        var side=Math.min(img.naturalWidth,img.naturalHeight);
+        var sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;
+        ctx.drawImage(img,sx,sy,side,side,0,0,size,size);
+        return cv.toDataURL('image/jpeg',q);
+      }
+      var d=make(256,0.82);
+      if(d.length>130000)d=make(192,0.75);
+      setCandPhoto(d);
+    };
+    img.onerror=function(){toast('ছবিটি পড়া যায়নি — অন্য একটি ছবি চেষ্টা করুন।');};
+    img.src=rd.result;
+  };
+  rd.readAsDataURL(f);
+}
+function setCandPhoto(d){
+  var h=document.getElementById('c_photo');if(h)h.value=d;
+  var p=document.getElementById('c_photo_preview');if(p){p.src=d;p.style.display='block';}
+  var r=document.getElementById('c_photo_remove');if(r)r.style.display='inline-block';
+}
+function clearCandPhoto(){
+  var h=document.getElementById('c_photo');if(h)h.value='';
+  var p=document.getElementById('c_photo_preview');if(p){p.removeAttribute('src');p.style.display='none';}
+  var r=document.getElementById('c_photo_remove');if(r)r.style.display='none';
+  var fi=document.getElementById('c_photo_file');if(fi)fi.value='';
+}
 function validMobile(m){return /^01[3-9]\d{8}$/.test(m);}
 async function submitJob(edit){
   var data={org_name:v('f_org'),org_type:v('f_type'),post_title:v('f_title'),district:v('f_district'),upazila:v('f_upazila'),hadiya:v('f_hadiya'),facilities:v('f_fac'),qualification:v('f_qual'),description:v('f_desc'),mobile:v('f_mobile')};
