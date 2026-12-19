@@ -193,6 +193,32 @@ try{if(window.supabase&&window.supabase.createClient){SB=window.supabase.createC
 
 var ORG_TYPES=['মসজিদ','পুরুষ মাদ্রাসা','মহিলা মাদ্রাসা'];
 var POSTS=['ইমাম','খতিব','মুয়াজ্জিন','হাফেজ','নূরানী শিক্ষক','মাদরাসা শিক্ষক','অন্যান্য'];
+/* পদের ধরন ফিল্টার: live post_title/post_wanted নানা রকম লেখা থাকে, তাই
+   ক্যাটাগরি মিল খোঁজা হয় মূল শব্দ দিয়ে — এক পোস্ট একাধিক ক্যাটাগরিতে পড়তে পারে
+   (যেমন "হাফেজ ও নূরানী শিক্ষক")। কোনো ক্যাটাগরিতে না পড়লে "অন্যান্য"। */
+var POST_CATS=[
+{id:'nurani',label:'নূরানী শিক্ষক',kw:['নূরানী','নুরানী','মক্তব']},
+{id:'hifz',label:'হিফজ/হাফেজ',kw:['হিফজ','হেফজ','হিফয','হাফেজ','হাফেয','হাফিজ']},
+{id:'nazera',label:'নাজেরা শিক্ষক',kw:['নাজেরা','নাজারা','আমপারা']},
+{id:'alem',label:'আলেম/আলেমা শিক্ষক',kw:['আলেম','মাওলানা','মুহতামিম','কিতাব','মাদানি','আরবি','কারী','কারিয়া']},
+{id:'imam',label:'ইমাম/মুয়াজ্জিন',kw:['ইমাম','খতিব','মুয়াজ্জিন']},
+{id:'baburchi',label:'বাবুর্চি',kw:['বাবুর্চি']},
+{id:'khadem',label:'খাদেম/স্টাফ',kw:['খাদেম','গেটম্যান','দারোয়ান','নাইটগার্ড','পরিচ্ছন্নতা','স্টাফ']},
+{id:'general',label:'জেনারেল শিক্ষক',kw:['জেনারেল','বাংলা','ইংরেজি','গণিত','কিন্ডারগার্টেন','মাস্টার']},
+{id:'other',label:'অন্যান্য',kw:[]}];
+function catKwHit(t,cat){for(var i=0;i<cat.kw.length;i++)if(t.indexOf(cat.kw[i])>=0)return true;return false;}
+function postCatMatch(title,catId){
+  if(!catId)return true;
+  var t=String(title||''),cat=null,i;
+  for(i=0;i<POST_CATS.length;i++)if(POST_CATS[i].id===catId)cat=POST_CATS[i];
+  if(!cat)return true;
+  var specificHit=false;
+  for(i=0;i<POST_CATS.length;i++){var c=POST_CATS[i];if(c.id!=='general'&&c.id!=='other'&&catKwHit(t,c))specificHit=true;}
+  var teacherWord=(t.indexOf('শিক্ষক')>=0||t.indexOf('শিক্ষিকা')>=0||t.indexOf('উস্তাদ')>=0||t.indexOf('ওস্তাদ')>=0);
+  if(catId==='general')return catKwHit(t,cat)||(!specificHit&&teacherWord);
+  if(catId==='other')return !specificHit&&!catKwHit(t,POST_CATS[7])&&!teacherWord;
+  return catKwHit(t,cat);
+}
 var DIVISIONS=['ঢাকা','চট্টগ্রাম','রাজশাহী','খুলনা','বরিশাল','সিলেট','রংপুর','ময়মনসিংহ'];
 var DISTRICTS={
 'ঢাকা':['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','টাঙ্গাইল','নরসিংদী','মুন্সীগঞ্জ','মানিকগঞ্জ','মাদারীপুর','রাজবাড়ী','গোপালগঞ্জ','ফরিদপুর','শরীয়তপুর','কিশোরগঞ্জ'],
@@ -217,7 +243,7 @@ var DEMO=false;
 var JOBS=[],CANDS=[];
 var USER=null,UNAME='';
 var F={q:'',org:'',post:'',district:''};
-var CF={q:'',division:''};
+var CF={q:'',division:'',post:''};
 var POST_TAB='job',EDIT_ID=null,EDIT_KIND=null;
 try{UNAME=localStorage.getItem('kg_name')||'';}catch(e){}
 try{F.district=localStorage.getItem('kg_district')||'';}catch(e){}
@@ -265,6 +291,10 @@ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="1
 function ic(n,sz){sz=sz||17;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;flex:none">'+(ICONS[n]||'')+'</svg>';}
 function isNew(iso){return (Date.now()-new Date(iso).getTime())<24*3600*1000;}
 function isOld(iso){return (Date.now()-new Date(iso).getTime())>7*24*3600*1000;}
+/* মেয়াদ: ৩০ দিনের বেশি পুরনো পোস্ট সাধারণ তালিকা থেকে লুকানো থাকে (DB থেকে মোছা হয় না);
+   সরাসরি লিংকে খুললে সতর্ক নোট দেখায়, আর মালিক "আমার পোস্ট" থেকে নবায়ন করতে পারেন। */
+function isExpired(iso){return (Date.now()-new Date(iso).getTime())>30*24*3600*1000;}
+function freshPost(o){return !isExpired(o.created_at);}
 function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2600);}
 function waNum(m){var d=String(m||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='880'+d.slice(1);return d;}
 function savedIds(){try{return JSON.parse(localStorage.getItem('kg_saved')||'[]');}catch(e){return[];}}
@@ -278,6 +308,10 @@ function maskMobile(m){
   var d=String(m||'');
   if(d.length<6)return bn(d);
   return bn(d.slice(0,3))+'••••••'+bn(d.slice(-2));
+}
+function warnHTML(o){
+  return (isExpired(o.created_at)?'<div class="notice">'+ic('info',14)+' এই পোস্টটি ৩০ দিনের বেশি পুরনো — খেদমতটি পূর্ণ হয়ে যেতে পারে, ফোন করে নিশ্চিত হোন।</div>':'')
+    +'<div class="notice">'+ic('flag',14)+' সতর্কতা: খেদমতের জন্য আগে কাউকে টাকা পাঠাবেন না।</div>';
 }
 function contactHTML(kind,o,waText){
   if(!isRevealed(kind,o.id)){
@@ -327,9 +361,9 @@ function trackView(kind,id){
 async function loadData(){
   if(!SB){DEMO=true;JOBS=DEMO_JOBS.slice();CANDS=DEMO_CANDS.slice();return;}
   try{
-    var r1=await SB.from('khedmot_jobs').select('*').eq('status','active').order('created_at',{ascending:false}).limit(200);
+    var r1=await SB.from('khedmot_jobs').select('*').eq('status','active').order('created_at',{ascending:false}).limit(1000);
     if(r1.error)throw r1.error;
-    var r2=await SB.from('khedmot_candidates').select('*').eq('status','active').order('created_at',{ascending:false}).limit(200);
+    var r2=await SB.from('khedmot_candidates').select('*').eq('status','active').order('created_at',{ascending:false}).limit(1000);
     if(r2.error)throw r2.error;
     JOBS=r1.data||[];CANDS=r2.data||[];DEMO=false;
     try{localStorage.setItem('kg_snapshot',JSON.stringify({j:JOBS,c:CANDS.map(function(c){var x={};for(var k in c)x[k]=c[k];x.photo_url='';return x;}) }));}catch(e){}
@@ -390,8 +424,9 @@ function candCard(c){
     +'<div class="nm">'+esc(c.name)+vBadge(c)+'</div><div class="sub"><b style="color:var(--pink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+'<br>'+ic('phone',13)+' '+maskMobile(c.mobile)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div>'+(viewsHTML(c)?'<div style="margin-top:5px">'+viewsHTML(c)+'</div>':'')+'</div>';
 }
 function matchJob(j){
+  if(isExpired(j.created_at))return false;
   if(F.org&&j.org_type!==F.org)return false;
-  if(F.post&&j.post_title!==F.post)return false;
+  if(F.post&&!postCatMatch(j.post_title,F.post))return false;
   if(F.district&&j.district!==F.district)return false;
   if(F.q){var t=(j.post_title+' '+j.org_name+' '+j.district+' '+(j.upazila||'')+' '+(j.description||'')+' '+(j.qualification||''));if(t.indexOf(F.q)<0)return false;}
   return true;
@@ -402,7 +437,7 @@ function chipsHTML(){
   ORG_TYPES.forEach(function(t){h+='<button class="chip'+(F.org===t?' on':'')+'" onclick="setF(\'org\',\''+t+'\')">'+t+'</button>';});
   h+='</div><div class="chips lbl">';
   h+='<button class="chip'+(F.post===''?' on':'')+'" onclick="setF(\'post\',\'\')">সব পদ</button>';
-  POSTS.forEach(function(p){h+='<button class="chip'+(F.post===p?' on':'')+'" onclick="setF(\'post\',\''+p+'\')">'+p+'</button>';});
+  POST_CATS.forEach(function(c){h+='<button class="chip'+(F.post===c.id?' on':'')+'" onclick="setF(\'post\',\''+c.id+'\')">'+c.label+'</button>';});
   h+='</div>';
   return h;
 }
@@ -411,6 +446,7 @@ function myDistrict(){try{return localStorage.getItem('kg_district')||'';}catch(
 function toggleMyDistrict(){var d=myDistrict();F.district=(F.district===d)?'':d;render();}
 function myDistrictChip(){var d=myDistrict();if(!d)return '';var on=F.district===d;return '<div class="chips"><button class="chip'+(on?' on':'')+'" onclick="toggleMyDistrict()">'+ic('pin',14)+' শুধু আমার জেলা: '+esc(d)+'</button></div>';}
 function setCF(k,v){CF[k]=v;render();}
+function clearCFilters(){CF.q='';CF.division='';CF.post='';render();}
 function filtersActive(){return !!(F.q||F.org||F.post||F.district);}
 function clearFilters(){F.q='';F.org='';F.post='';F.district='';render();}
 function resetChipHTML(){return filtersActive()?'<div class="chips"><button class="chip" onclick="clearFilters()">'+ic('xc',14)+' ফিল্টার মুছুন</button></div>':'';}
@@ -421,13 +457,13 @@ function viewHome(){
   var list=JOBS.filter(matchJob);
   var h='<div class="hero"><h2>'+ic('dome',24)+' খেদমত নিয়ে আর নয় হতাশা</h2>'
     +'<p>মসজিদ–মাদ্রাসার সব নিয়োগ বিজ্ঞপ্তি এক জায়গায় — <b>সম্পূর্ণ ফ্রি</b>, নম্বর দেখতে কোনো টাকা লাগে না।</p>'
-    +'<div class="stats"><div class="stat"><b>'+bn(JOBS.length)+'+</b><span>নিয়োগ বিজ্ঞপ্তি</span></div>'
-    +'<div class="stat"><b>'+bn(CANDS.length)+'+</b><span>খেদমত প্রার্থী</span></div>'
+    +'<div class="stats"><div class="stat"><b>'+bn(JOBS.filter(freshPost).length)+'+</b><span>নিয়োগ বিজ্ঞপ্তি</span></div>'
+    +'<div class="stat"><b>'+bn(CANDS.filter(freshPost).length)+'+</b><span>খেদমত প্রার্থী</span></div>'
     +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
     +notifBannerHTML()+notifEntryHTML()
     +matchSectionHTML()
     +(INAPP?'':'<a id="dlAppBtn" onclick="dlAppClick()" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(90,40,20,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a><div id="dlFallback" style="display:none;text-align:center;margin-top:8px;font-size:.86rem"><a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest" target="_blank" rel="noopener" style="font-weight:bold;text-decoration:underline">ডাউনলোড শুরু না হলে এখানে চাপুন</a></div>')
-    +'<div class="searchbar"><input id="hq" type="search" placeholder="জেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;refreshFeed()">'
+    +'<div class="searchbar"><input id="hq" type="search" placeholder="জেলা, উপজেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;refreshFeed()">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
     +chipsHTML()
     +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'+myDistrictChip()
@@ -438,7 +474,7 @@ function viewHome(){
     +'</div>'
     +weeklyBestHTML()
     +'<h2 class="sec">খেদমত প্রার্থীরা</h2><div class="cgrid">'
-    +(CANDS.length?CANDS.slice(0,4).map(candCard).join(''):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এখনো কোনো প্রার্থীর প্রোফাইল নেই।</div>')
+    +(CANDS.filter(freshPost).length?CANDS.filter(freshPost).slice(0,4).map(candCard).join(''):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এখনো কোনো প্রার্থীর প্রোফাইল নেই।</div>')
     +'</div><button class="btn ghost block" style="margin-top:12px" onclick="location.hash=\'#/cands\'">সব প্রার্থী দেখুন →</button>';
   $('#app').innerHTML=h;
 }
@@ -446,7 +482,7 @@ function refreshFeed(){var list=JOBS.filter(matchJob);var f=$('#feed');if(f)f.in
 function viewJobs(){
   var list=JOBS.filter(matchJob);
   var h='<h2 class="sec">'+ic('mega',18)+' সকল নিয়োগ বিজ্ঞপ্তি ('+bn(list.length)+')</h2>'
-    +'<div class="searchbar"><input type="search" placeholder="জেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;render()">'
+    +'<div class="searchbar"><input type="search" placeholder="জেলা, উপজেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;render()">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' দিন</button></div>'
     +chipsHTML()
     +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'+myDistrictChip()
@@ -472,6 +508,7 @@ function viewJobDetail(id){
     +(j.description?'<div style="margin-top:12px;line-height:1.55">'+esc(j.description)+'</div>':'')
     +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(j.created_at)+'</div></div>'
     +'<div id="viewcount" style="margin-top:9px">'+viewsHTML(j)+'</div>'
+    +warnHTML(j)
     +contactHTML('job',j,'আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার \''+j.post_title+'\' পদের পোস্টটি দেখে যোগাযোগ করছি। আমি এই খেদমতে আগ্রহী।')
     +'<div class="minirow"><button class="btn ghost sm" onclick="sharePost(\''+j.id+'\',\''+esc(j.post_title)+'\')">'+ic('link',15)+' শেয়ার করুন</button>'
     +'<button class="btn ghost sm" onclick="shareCard(\'job\',\''+j.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
@@ -482,14 +519,19 @@ function viewJobDetail(id){
 }
 function viewCands(){
   var list=CANDS.filter(function(c){
+    if(isExpired(c.created_at))return false;
     if(CF.division&&districtDivision(c.district)!==CF.division)return false;
-    if(CF.q){var t=c.name+' '+c.post_wanted+' '+c.district+' '+(c.qualification||'');if(t.indexOf(CF.q)<0)return false;}
+    if(CF.post&&!postCatMatch(c.post_wanted,CF.post))return false;
+    if(CF.q){var t=c.name+' '+c.post_wanted+' '+c.district+' '+(c.upazila||'')+' '+(c.qualification||'');if(t.indexOf(CF.q)<0)return false;}
     return true;});
   var h='<h2 class="sec">'+ic('grad',18)+' খেদমত প্রার্থী ('+bn(list.length)+')</h2>'
-    +'<div class="searchbar"><input type="search" placeholder="জেলা অথবা নাম লিখে খুঁজুন…" value="'+esc(CF.q)+'" oninput="CF.q=this.value;render()"></div>'
+    +'<div class="searchbar"><input type="search" placeholder="জেলা, উপজেলা অথবা নাম লিখে খুঁজুন…" value="'+esc(CF.q)+'" oninput="CF.q=this.value;render()"></div>'
     +'<div class="chips"><button class="chip'+(CF.division===''?' on':'')+'" onclick="setCF(\'division\',\'\')">সব বিভাগ</button>';
   DIVISIONS.forEach(function(d){h+='<button class="chip'+(CF.division===d?' on':'')+'" onclick="setCF(\'division\',\''+d+'\')">'+d+'</button>';});
+  h+='</div><div class="chips lbl"><button class="chip'+(CF.post===''?' on':'')+'" onclick="setCF(\'post\',\'\')">সব পদ</button>';
+  POST_CATS.forEach(function(c){h+='<button class="chip'+(CF.post===c.id?' on':'')+'" onclick="setCF(\'post\',\''+c.id+'\')">'+c.label+'</button>';});
   h+='</div>'
+    +((CF.q||CF.division||CF.post)?'<div class="chips"><button class="chip" onclick="clearCFilters()">'+ic('xc',14)+' ফিল্টার মুছুন</button></div>':'')
     +(list.length?'<div class="cgrid">'+list.map(candCard).join('')+'</div>':'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এই ফিল্টারে কোনো প্রার্থী পাওয়া যায়নি।</div>')
     +'<button class="btn block" style="margin-top:14px" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' আপনার প্রোফাইল পোস্ট করুন</button>';
   $('#app').innerHTML=h;
@@ -508,6 +550,7 @@ function viewCandDetail(id){
     +(c.about?'<div style="margin-top:12px;line-height:1.55">'+esc(c.about)+'</div>':'')
     +'<div class="detailrow"><div class="k">'+ic('clock',15)+' প্রকাশ</div><div class="v">'+ago(c.created_at)+'</div></div>'
     +'<div id="viewcount" style="margin-top:9px">'+viewsHTML(c)+'</div>'
+    +warnHTML(c)
     +contactHTML('cand',c,'আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার প্রোফাইল দেখে যোগাযোগ করছি। আমাদের প্রতিষ্ঠানে \''+c.post_wanted+'\' পদের জন্য আপনাকে প্রস্তাব করতে চাই।')
     +'<div class="minirow"><button class="btn ghost sm" onclick="shareCard(\'cand\',\''+c.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
     +'<button class="btn ghost sm" onclick="reportPost(\''+c.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div></div>';
@@ -698,7 +741,7 @@ function viewPost(edit){
       +fld('যোগ্যতা','f_qual',j.qualification,'যেমন: দাওরা হাদিস, হাফেজ')
       +'<label class="lbl" for="f_desc">বিস্তারিত বিবরণ</label><textarea class="inp" id="f_desc" placeholder="কাজের বিবরণ, শর্ত ইত্যাদি লিখুন…">'+esc(j.description||'')+'</textarea>'
       +fld('মোবাইল নম্বর * (সবার জন্য প্রকাশিত হবে)','f_mobile',j.mobile,'01XXXXXXXXX','inputmode="numeric" maxlength="11"')
-      +'<button class="btn block" style="margin-top:16px" onclick="submitJob('+(edit?'true':'false')+')">'+(edit?ic('save',16)+' সংরক্ষণ করুন':ic('upload',16)+' বিজ্ঞপ্তি প্রকাশ করুন')+'</button>'
+      +'<button class="btn block" style="margin-top:16px" onclick="submitJob('+(edit?'true':'false')+',this)">'+(edit?ic('save',16)+' সংরক্ষণ করুন':ic('upload',16)+' বিজ্ঞপ্তি প্রকাশ করুন')+'</button>'
       +'<p style="color:var(--muted);font-size:.78rem;margin-top:9px;line-height:1.55">পোস্ট সম্পূর্ণ ফ্রি। আপনার মোবাইল নম্বরটি পোস্টে সবার জন্য দেখানো হবে, যাতে প্রার্থীরা সরাসরি যোগাযোগ করতে পারে।</p></div>';
   }else{
     c=c||{};
@@ -713,7 +756,7 @@ function viewPost(edit){
       +photoFld(c.photo_url||'')
       +'<label class="lbl" for="c_about">নিজের সম্পর্কে</label><textarea class="inp" id="c_about" placeholder="নিজের দক্ষতা ও পছন্দের এলাকা সম্পর্কে লিখুন…">'+esc(c.about||'')+'</textarea>'
       +fld('মোবাইল নম্বর * (সবার জন্য প্রকাশিত হবে)','c_mobile',c.mobile,'01XXXXXXXXX','inputmode="numeric" maxlength="11"')
-      +'<button class="btn block" style="margin-top:16px" onclick="submitCand('+(edit?'true':'false')+')">'+(edit?ic('save',16)+' সংরক্ষণ করুন':ic('upload',16)+' প্রোফাইল প্রকাশ করুন')+'</button>'
+      +'<button class="btn block" style="margin-top:16px" onclick="submitCand('+(edit?'true':'false')+',this)">'+(edit?ic('save',16)+' সংরক্ষণ করুন':ic('upload',16)+' প্রোফাইল প্রকাশ করুন')+'</button>'
       +'<p style="color:var(--muted);font-size:.78rem;margin-top:9px;line-height:1.55">প্রোফাইল পোস্ট সম্পূর্ণ ফ্রি। মোবাইল নম্বর সবার জন্য দেখানো হবে।</p></div>';
   }
   $('#app').innerHTML=h;
@@ -754,27 +797,34 @@ function clearCandPhoto(){
   var fi=document.getElementById('c_photo_file');if(fi)fi.value='';
 }
 function validMobile(m){return /^01[3-9]\d{8}$/.test(m);}
-async function submitJob(edit){
+var SUBMITTING=false;
+async function submitJob(edit,btn){
+  if(SUBMITTING)return;
   var data={org_name:v('f_org'),org_type:v('f_type'),post_title:v('f_title'),district:v('f_district'),upazila:v('f_upazila'),hadiya:v('f_hadiya'),facilities:v('f_fac'),qualification:v('f_qual'),description:v('f_desc'),mobile:v('f_mobile')};
   if(!data.org_name||!data.district){toast('প্রতিষ্ঠানের নাম ও জেলা আবশ্যক।');return;}
   if(!validMobile(data.mobile)){toast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return;}
   if(DEMO||!SB){toast('শীঘ্রই চালু হচ্ছে — সার্ভার প্রস্তুত হলে পোস্ট করা যাবে।');return;}
+  SUBMITTING=true;if(btn){btn.disabled=true;btn.textContent=edit?'সংরক্ষণ হচ্ছে…':'প্রকাশ হচ্ছে…';}
   try{
     if(edit){var r=await SB.from('khedmot_jobs').update(data).eq('id',EDIT_ID).eq('user_id',USER.id);if(r.error)throw r.error;toast('পোস্ট আপডেট হয়েছে');}
     else{data.user_id=USER.id;data.status='active';var r2=await SB.from('khedmot_jobs').insert(data);if(r2.error)throw r2.error;toast('বিজ্ঞপ্তি প্রকাশ হয়েছে');}
     EDIT_ID=null;EDIT_KIND=null;await loadData();location.hash='#/me';
   }catch(e){toast('দুঃখিত, আবার চেষ্টা করুন।');}
+  SUBMITTING=false;if(btn)btn.disabled=false;
 }
-async function submitCand(edit){
+async function submitCand(edit,btn){
+  if(SUBMITTING)return;
   var data={name:v('c_name'),post_wanted:v('c_post'),qualification:v('c_qual'),district:v('c_district'),upazila:v('c_upazila'),expected_hadiya:v('c_hadiya'),experience:v('c_exp'),photo_url:v('c_photo'),about:v('c_about'),mobile:v('c_mobile')};
   if(!data.name||!data.district){toast('নাম ও জেলা আবশ্যক।');return;}
   if(!validMobile(data.mobile)){toast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return;}
   if(DEMO||!SB){toast('শীঘ্রই চালু হচ্ছে — সার্ভার প্রস্তুত হলে পোস্ট করা যাবে।');return;}
+  SUBMITTING=true;if(btn){btn.disabled=true;btn.textContent=edit?'সংরক্ষণ হচ্ছে…':'প্রকাশ হচ্ছে…';}
   try{
     if(edit){var r=await SB.from('khedmot_candidates').update(data).eq('id',EDIT_ID).eq('user_id',USER.id);if(r.error)throw r.error;toast('প্রোফাইল আপডেট হয়েছে');}
     else{data.user_id=USER.id;data.status='active';var r2=await SB.from('khedmot_candidates').insert(data);if(r2.error)throw r2.error;toast('প্রোফাইল প্রকাশ হয়েছে');}
     EDIT_ID=null;EDIT_KIND=null;await loadData();location.hash='#/me';
   }catch(e){toast('দুঃখিত, আবার চেষ্টা করুন।');}
+  SUBMITTING=false;if(btn)btn.disabled=false;
 }
 
 /* ---------- লগইন ভিউ ---------- */
@@ -818,20 +868,20 @@ function myJobRow(j){
   return '<div class="card"><div class="jtitle">'+esc(j.post_title)+' — '+esc(j.org_name)+'</div>'
     +'<div class="meta"><span>'+ic('pin',13)+' '+esc(j.district)+'</span><span>'+ic('clock',13)+' '+ago(j.created_at)+'</span>'
     +(j.status==='filled'?'<span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':j.status==='hidden'?'<span class="badge hiddenb">লুকানো</span>':'<span class="badge">সক্রিয়</span>')+'</div>'
-    +(daysOld(j.created_at,25)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি পুরনো হয়ে যাচ্ছে — রিনিউ করুন</div>':'')
+    +(isExpired(j.created_at)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি ৩০ দিনের বেশি পুরনো — সাধারণ তালিকা থেকে লুকানো আছে। নবায়ন করলে আবার তালিকায় দেখাবে।</div>':daysOld(j.created_at,25)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি পুরনো হয়ে যাচ্ছে — নবায়ন করুন</div>':'')
     +'<div class="minirow"><button class="btn ghost sm" onclick="editPost(\'job\',\''+j.id+'\')">'+ic('edit',14)+' এডিট</button>'
     +(j.status!=='filled'?'<button class="btn green sm" onclick="markFilled(\'job\',\''+j.id+'\')">'+ic('check',14)+' খেদমত পূর্ণ হয়েছে</button>':'<button class="btn ghost sm" onclick="markActive(\'job\',\''+j.id+'\')">'+ic('back',14)+' আবার সক্রিয়</button>')
-    +(isOld(j.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'job\',\''+j.id+'\')">'+ic('refresh',14)+' রিনিউ করুন</button>':'')
+    +(isOld(j.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'job\',\''+j.id+'\')">'+ic('refresh',14)+' নবায়ন করুন</button>':'')
     +'<button class="btn ghost sm" style="color:var(--red);border-color:#F3C1BA" onclick="delPost(\'job\',\''+j.id+'\')">'+ic('trash',14)+' মুছুন</button></div></div>';
 }
 function myCandRow(c){
   return '<div class="card"><div class="jtitle">'+esc(c.name)+' — '+esc(c.post_wanted)+'</div>'
     +'<div class="meta"><span>'+ic('pin',13)+' '+esc(c.district)+'</span><span>'+ic('clock',13)+' '+ago(c.created_at)+'</span>'
     +(c.status==='filled'?'<span class="badge filled">'+ic('check',12)+' খেদমত পেয়েছেন</span>':c.status==='hidden'?'<span class="badge hiddenb">লুকানো</span>':'<span class="badge">সক্রিয়</span>')+'</div>'
-    +(daysOld(c.created_at,25)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি পুরনো হয়ে যাচ্ছে — রিনিউ করুন</div>':'')
+    +(isExpired(c.created_at)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি ৩০ দিনের বেশি পুরনো — সাধারণ তালিকা থেকে লুকানো আছে। নবায়ন করলে আবার তালিকায় দেখাবে।</div>':daysOld(c.created_at,25)?'<div style="margin-top:7px;color:#8A5A00;font-size:.8rem">'+ic('info',14)+' পোস্টটি পুরনো হয়ে যাচ্ছে — নবায়ন করুন</div>':'')
     +'<div class="minirow"><button class="btn ghost sm" onclick="editPost(\'cand\',\''+c.id+'\')">'+ic('edit',14)+' এডিট</button>'
     +(c.status!=='filled'?'<button class="btn green sm" onclick="markFilled(\'cand\',\''+c.id+'\')">'+ic('check',14)+' খেদমত পেয়েছি</button>':'<button class="btn ghost sm" onclick="markActive(\'cand\',\''+c.id+'\')">'+ic('back',14)+' আবার সক্রিয়</button>')
-    +(isOld(c.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'cand\',\''+c.id+'\')">'+ic('refresh',14)+' রিনিউ করুন</button>':'')
+    +(isOld(c.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'cand\',\''+c.id+'\')">'+ic('refresh',14)+' নবায়ন করুন</button>':'')
     +'<button class="btn ghost sm" style="color:var(--red);border-color:#F3C1BA" onclick="delPost(\'cand\',\''+c.id+'\')">'+ic('trash',14)+' মুছুন</button></div></div>';
 }
 function editPost(kind,id){EDIT_KIND=kind;EDIT_ID=id;location.hash='#/edit';}
@@ -856,9 +906,9 @@ async function delPost(kind,id){
 async function renewPost(kind,id){
   if(DEMO||!SB){toast('প্রিভিউ মোডে এটি কাজ করবে না।');return;}
   var tbl=kind==='job'?'khedmot_jobs':'khedmot_candidates';
-  var r=await SB.from(tbl).update({created_at:new Date().toISOString()}).eq('id',id).eq('user_id',USER.id);
-  if(r.error){toast('দুঃখিত, আবার চেষ্টা করুন।');return;}
-  toast('পোস্ট রিনিউ হয়েছে — এখন তালিকার ওপরে দেখাবে।');
+  var r=await SB.from(tbl).update({created_at:new Date().toISOString()}).eq('id',id).eq('user_id',USER.id).select('id');
+  if(r.error||!r.data||!r.data.length){toast('নবায়ন করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');return;}
+  toast('পোস্ট নবায়ন হয়েছে — এখন আবার তালিকায় দেখাবে।');
   await loadData();render();
 }
 </script>
@@ -1003,8 +1053,8 @@ function matchSectionHTML(){
   var fol=followDistricts();
   if(!fol.length)return '';
   var aud=myAudience();
-  var jobs=JOBS.filter(function(j){return fol.indexOf(j.district)>=0;});
-  var cands=CANDS.filter(function(c){return fol.indexOf(c.district)>=0;});
+  var jobs=JOBS.filter(function(j){return fol.indexOf(j.district)>=0&&freshPost(j);});
+  var cands=CANDS.filter(function(c){return fol.indexOf(c.district)>=0&&freshPost(c);});
   var h='';
   /* প্রার্থী -> নিয়োগ পোস্ট; নিয়োগদাতা -> প্রার্থী প্রোফাইল; দুটোই -> দুই ধরনই */
   if(aud!=='employer'&&jobs.length){
@@ -1024,7 +1074,7 @@ function weeklyBestHTML(){
   if(!JOBS.length)return '';
   var weekAgo=Date.now()-7*24*3600*1000;
   var recent=JOBS.filter(function(j){return new Date(j.created_at).getTime()>=weekAgo;});
-  var pool=recent.length>=3?recent:JOBS;
+  var pool=recent.length>=3?recent:JOBS.filter(freshPost);
   var sorted=pool.slice().sort(function(a,b){
     var va=(typeof a.views==='number')?a.views:0;
     var vb=(typeof b.views==='number')?b.views:0;
