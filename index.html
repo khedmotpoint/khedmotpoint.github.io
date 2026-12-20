@@ -286,6 +286,7 @@ eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy=
 moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
 bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+chart:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/>',
 share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'
 };
 function ic(n,sz){sz=sz||17;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;flex:none">'+(ICONS[n]||'')+'</svg>';}
@@ -1112,6 +1113,81 @@ async function togglePush(){
   }catch(e){toast('দুঃখিত, আবার চেষ্টা করুন।');}
   render();
 }
+
+/* ---------- গোপন ভিজিটর গণনা (শুধু মালিকের জন্য; প্রকাশ্যে কিছু দেখানো হয় না) ---------- */
+var OWNER_EMAIL='01602221884@khedmot.app';
+var STATS_PIN_HASH='1a00205710d487ae84acb165c289a305fd54d3e75465233eb6fbfbe1f28c9404';
+function dhakaDate(offsetDays){
+  var d=new Date(Date.now()+(offsetDays||0)*86400000);
+  try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}catch(e){return d.toISOString().slice(0,10);}
+}
+async function sha256Hex(txt){
+  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
+  return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+}
+async function countVisit(){
+  try{
+    if(!SB||!crypto||!crypto.subtle)return;
+    var today=dhakaDate(0);
+    if(localStorage.getItem('kg_visit_counted')===today)return;
+    var vid=localStorage.getItem('kg_visitor_id');
+    if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem('kg_visitor_id',vid);}
+    var hash=await sha256Hex('khedmot-visit-'+today+'-'+vid);
+    var dist='';
+    try{var fd=JSON.parse(localStorage.getItem('kg_follow_districts')||'[]');if(fd&&fd.length)dist=fd[0];}catch(e){}
+    if(!dist){try{dist=localStorage.getItem('kg_district')||'';}catch(e){}}
+    var r=await SB.from('khedmot_visits').insert({visit_date:today,visitor_hash:hash,district:dist||null});
+    if(!r.error||(r.error&&String(r.error.code)==='23505')){try{localStorage.setItem('kg_visit_counted',today);}catch(e){}}
+  }catch(e){/* নীরব — গণনা ব্যর্থ হলেও সাইট চলবে */}
+}
+function isOwner(){return !!(USER&&USER.email===OWNER_EMAIL);}
+async function viewStats(){
+  var app=$('#app');
+  if(!USER){
+    app.innerHTML='<h2 class="sec">'+ic('chart',18)+' ভিজিটর হিসাব</h2><div class="card"><p style="line-height:1.6">এই হিসাব শুধু মালিকের জন্য। আগে লগইন করুন।</p><button class="btn block" onclick="location.hash=\'#/login\'">লগইন করুন</button></div>';
+    return;
+  }
+  if(!isOwner()){
+    app.innerHTML='<h2 class="sec">'+ic('chart',18)+' ভিজিটর হিসাব</h2><div class="card"><p style="line-height:1.6">এই হিসাব শুধু মালিকের জন্য।</p></div>';
+    return;
+  }
+  if(sessionStorage.getItem('kg_stats_ok')!=='1'){
+    app.innerHTML='<h2 class="sec">'+ic('chart',18)+' ভিজিটর হিসাব</h2><div class="card"><p style="line-height:1.6">মালিকের গোপন পিন দিন।</p>'
+      +fld('পিন','stats_pin','','******','inputmode="numeric" maxlength="6" type="password"')
+      +'<button class="btn block" style="margin-top:14px" onclick="statsPinCheck()">দেখুন</button></div>';
+    return;
+  }
+  app.innerHTML='<h2 class="sec">'+ic('chart',18)+' ভিজিটর হিসাব</h2><div id="statsBody"><div class="skel"></div></div>';
+  try{
+    var from=dhakaDate(-29);
+    var r=await SB.from('khedmot_visits').select('visit_date,district').gte('visit_date',from).order('visit_date',{ascending:false}).limit(10000);
+    var el=$('#statsBody');if(!el)return;
+    if(r.error)throw r.error;
+    var rows=r.data||[],byDay={},byDist={};
+    rows.forEach(function(x){byDay[x.visit_date]=(byDay[x.visit_date]||0)+1;if(x.district)byDist[x.district]=(byDist[x.district]||0)+1;});
+    var today=dhakaDate(0),h='';
+    h+='<div class="card" style="text-align:center;padding:22px"><div style="color:var(--muted)">আজকের ভিজিটর</div><div style="font-size:2.6rem;font-weight:bold;color:var(--pink);line-height:1.2">'+bn(byDay[today]||0)+'</div><div style="color:var(--muted);font-size:.85rem">একই মানুষ দিনে একবারই গোনা হয়</div></div>';
+    h+='<h2 class="sec">'+ic('clock',18)+' গত ৭ দিন</h2><div class="card">';
+    for(var i=0;i<7;i++){var d=dhakaDate(-i);h+='<div class="detailrow"><div class="k">'+bn(d)+'</div><div class="v">'+bn(byDay[d]||0)+' জন</div></div>';}
+    h+='</div>';
+    h+='<div class="card"><div class="detailrow"><div class="k">গত ৩০ দিনে মোট</div><div class="v">'+bn(rows.length)+' জন-দিন</div></div></div>';
+    var dists=Object.keys(byDist).sort(function(a,b){return byDist[b]-byDist[a];}).slice(0,10);
+    if(dists.length){h+='<h2 class="sec">'+ic('pin',18)+' জেলা অনুযায়ী (গত ৩০ দিন)</h2><div class="card">'
+      +dists.map(function(d){return '<div class="detailrow"><div class="k">'+esc(d)+'</div><div class="v">'+bn(byDist[d])+' জন</div></div>';}).join('')+'</div>';}
+    el.innerHTML=h;
+  }catch(e){
+    var el2=$('#statsBody');
+    if(el2)el2.innerHTML='<div class="empty">হিসাব এখন আনা যাচ্ছে না। গণনার টেবিল তৈরি না হলে এমন দেখাবে — কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
+  }
+}
+async function statsPinCheck(){
+  try{
+    var pin=v('stats_pin').trim();
+    var h=await sha256Hex('khedmot-stats-'+pin);
+    if(h===STATS_PIN_HASH){sessionStorage.setItem('kg_stats_ok','1');viewStats();}
+    else toast('পিন ঠিক হয়নি');
+  }catch(e){toast('আবার চেষ্টা করুন');}
+}
 </script>
 <script>
 /* ---------- রাউটার ---------- */
@@ -1145,6 +1221,7 @@ function render(){
   else if(r.page==='terms')viewTerms();
   else if(r.page==='privacy')viewPrivacy();
   else if(r.page==='notify')viewNotify();
+  else if(r.page==='stats')viewStats();
   else view404();
 }
 document.querySelectorAll('#tabbar button').forEach(function(b){
@@ -1208,6 +1285,7 @@ function syncThemeBtn(){
     await authRestore();
     await loadData();
     computeNewNotifs();
+    countVisit();
     render();
     registerSW();
   })();
