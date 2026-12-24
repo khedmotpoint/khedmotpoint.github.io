@@ -1116,7 +1116,7 @@ async function togglePush(){
 
 /* ---------- গোপন ভিজিটর গণনা (শুধু মালিকের জন্য; প্রকাশ্যে কিছু দেখানো হয় না) ---------- */
 var OWNER_EMAIL='01602221884@khedmot.app';
-var STATS_PIN_HASH='1a00205710d487ae84acb165c289a305fd54d3e75465233eb6fbfbe1f28c9404';
+var STATS_PIN_HASH='9eff81c8d64a53be82359a5f977eab19af71fa9955808670e196209666d51898';
 function dhakaDate(offsetDays){
   var d=new Date(Date.now()+(offsetDays||0)*86400000);
   try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}catch(e){return d.toISOString().slice(0,10);}
