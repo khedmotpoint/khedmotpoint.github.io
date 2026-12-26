@@ -665,20 +665,30 @@ async function authRestore(){
   if(!SB)return;
   try{var s=await SB.auth.getSession();if(s.data&&s.data.session)USER=s.data.session.user;}catch(e){}
 }
+async function syncProfile(name,mob){
+  if(name){UNAME=name;try{localStorage.setItem('kg_name',name);}catch(e){}}
+  try{var p=await SB.from('profiles').select('display_name,avatar_url,role,mobile').eq('id',USER.id).maybeSingle();
+    if(p.data){PROFILE=p.data;if(p.data.display_name&&!name){UNAME=p.data.display_name;try{localStorage.setItem('kg_name',UNAME);}catch(e){}}}
+    var upd={mobile:mob};if(name&&!(PROFILE&&PROFILE.display_name))upd.display_name=name;
+    await SB.from('profiles').update(upd).eq('id',USER.id);
+  }catch(e){}
+}
+var PROFILE=null;
 async function doLogin(name,mob){
   mob=normMobile(mob);
   if(!/^01[3-9]\d{8}$/.test(mob))return{ok:false,msg:'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (০১ দিয়ে শুরু)।'};
   if(!SB||DEMO)return{ok:false,msg:'সার্ভার এখনো চালু হয়নি — শীঘ্রই আসছে।'};
-  var email=mob+'@khedmot.app',pw='KHEDMOT-'+mob+'-sync-2026';
+  var email=mob+'@hidayah.app',pw='HID-'+mob+'-sync-2026';
   try{
     var r=await SB.auth.signInWithPassword({email:email,password:pw});
-    if(!r.error&&r.data&&r.data.user){USER=r.data.user;if(name){UNAME=name;try{localStorage.setItem('kg_name',name);}catch(e){}}return{ok:true};}
+    if(!r.error&&r.data&&r.data.user){USER=r.data.user;await syncProfile(name,mob);return{ok:true};}
+    var ro=await SB.auth.signInWithPassword({email:mob+'@khedmot.app',password:'KHEDMOT-'+mob+'-sync-2026'});
+    if(!ro.error&&ro.data&&ro.data.user){USER=ro.data.user;await syncProfile(name,mob);return{ok:true};}
     var su=await SB.auth.signUp({email:email,password:pw,options:{data:{display_name:name||''}}});
     if(su.error)return{ok:false,msg:'লগইন করা যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।'};
     if(su.data&&su.data.user){USER=su.data.user;}
     else{var r2=await SB.auth.signInWithPassword({email:email,password:pw});if(r2.error||!(r2.data&&r2.data.user))return{ok:false,msg:'এখন লগইন করা যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।'};USER=r2.data.user;}
-    if(name){UNAME=name;try{localStorage.setItem('kg_name',name);}catch(e){}}
-    return{ok:true};
+    await syncProfile(name,mob);return{ok:true};
   }catch(e){return{ok:false,msg:'লগইন করা যাচ্ছে না — ইন্টারনেট সংযোগ দেখুন।'};}
 }
 async function doLogout(){try{if(SB)await SB.auth.signOut();}catch(e){}USER=null;toast('লগআউট হয়েছে');location.hash='#/';render();}
@@ -1312,7 +1322,7 @@ async function submitCand(edit,btn){
 function viewLogin(){
   if(USER){location.hash='#/me';return;}
   var h='<h2 class="sec">'+ic('user',18)+' লগইন / অ্যাকাউন্ট খুলুন</h2><div class="card">'
-    +'<p style="line-height:1.6;color:var(--muted)">পোস্ট করতে হলে লগইন করুন। নতুন হলে নাম ও মোবাইল নম্বর দিলেই অ্যাকাউন্ট তৈরি হয়ে যাবে — কোনো পাসওয়ার্ড মনে রাখতে হবে না।</p>'
+    +'<p style="line-height:1.6;color:var(--muted)">নাম ও মোবাইল নম্বর দিলেই লগইন হবে — হিদায়াহ অ্যাপের একই অ্যাকাউন্ট, একই নম্বরে দুই জায়গাতেই চলবে। কোনো পাসওয়ার্ড মনে রাখতে হবে না।</p>'
     +fld('আপনার নাম (নতুন অ্যাকাউন্টের জন্য)','l_name',UNAME,'যেমন: মোঃ আব্দুল্লাহ')
     +fld('মোবাইল নম্বর *','l_mob','','যেমন: ০১৭১২৩৪৫৬৭৮','inputmode="numeric" maxlength="11"')
     +'<button class="btn block" style="margin-top:16px" onclick="doLoginUI()">লগইন করুন →</button>'
@@ -1331,10 +1341,23 @@ async function doLoginUI(){
 async function viewMe(){
   if(!USER){location.hash='#/login';return;}
   var app=$('#app');
-  app.innerHTML='<div class="profilehead"><div class="avatar" style="width:60px;height:60px;font-size:1.45rem">'+esc((UNAME||'ব').trim().charAt(0)||'ব')+'</div>'
-    +'<div style="font-size:1.05rem;font-weight:bold">'+esc(UNAME||'ব্যবহারকারী')+'</div>'
-    +'<div style="color:var(--muted);font-size:.8rem">খেদমত পয়েন্টের সদস্য</div>'
-    +'<div class="minirow"><button class="btn sm" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' নতুন পোস্ট</button><button class="btn ghost sm" onclick="doLogout()">লগআউট</button></div></div>'
+  var av=(PROFILE&&PROFILE.avatar_url)?PROFILE.avatar_url:'';
+  var mob=(PROFILE&&PROFILE.mobile)?PROFILE.mobile:((USER.email||'').split('@')[0]);
+  var role=(PROFILE&&PROFILE.role)?PROFILE.role:'user';
+  var roleTxt=role==='super_admin'?'সুপার অ্যাডমিন':role==='admin'?'অ্যাডমিন':'সদস্য';
+  app.innerHTML='<div class="card" style="text-align:center;padding:22px 16px">'
+    +(av?'<img src="'+esc(av)+'" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)">':'<div class="avatar" style="width:72px;height:72px;font-size:1.8rem;margin:0 auto">'+esc((UNAME||'ব').trim().charAt(0)||'ব')+'</div>')
+    +'<div style="font-size:1.15rem;font-weight:bold;margin-top:8px">'+esc(UNAME||'ব্যবহারকারী')+' <span class="badge newb">'+roleTxt+'</span></div>'
+    +(mob?'<div style="color:var(--muted);font-size:.85rem;margin-top:3px">মোবাইল: '+esc(bn(mob))+'</div>':'')
+    +'<div style="color:var(--muted);font-size:.8rem;margin-top:2px">হিদায়াহ ও খেদমত পয়েন্ট — একই অ্যাকাউন্ট</div>'
+    +'<div class="minirow" style="justify-content:center"><button class="btn ghost sm" onclick="editMyName()">নাম বদলান</button><button class="btn sm" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' নতুন পোস্ট</button><button class="btn ghost sm" onclick="doLogout()">লগআউট</button></div>'
+    +'<div id="mystats" style="display:flex;gap:10px;margin-top:14px"></div></div>'
+    +'<div class="card" style="padding:6px 14px">'
+    +menuRow('mega','আমার পোস্ট','#mine')+menuRow('bookmark','সেভ করা পোস্ট','#saved')
+    +menuRow('bell','জেলা ফলো / নোটিফিকেশন',null,"location.hash='#/notify'")
+    +menuRow('book','হিদায়াহ',null,"location.hash='#/hidayah'")
+    +menuRow('info','আমাদের সম্পর্কে',null,"location.hash='#/about'")
+    +'</div>'
     +'<h2 class="sec">'+ic('mega',18)+' আমার নিয়োগ বিজ্ঞপ্তি</h2><div id="mine"><div class="skel"></div></div>'
     +'<h2 class="sec">'+ic('grad',18)+' আমার প্রার্থী প্রোফাইল</h2><div id="minec"><div class="skel"></div></div>'
     +'<h2 class="sec">'+ic('bookmark',18)+' সেভ করা পোস্ট</h2><div id="saved"></div>'
@@ -1345,8 +1368,12 @@ async function viewMe(){
   mc.innerHTML=mine.cands.length?mine.cands.map(myCandRow).join(''):'<div class="empty">এখনো কোনো প্রোফাইল পোস্ট করেননি।</div>';
   var sList=JOBS.filter(function(j){return isSaved(j.id);});
   sv.innerHTML=sList.length?sList.map(jobCard).join(''):'<div class="empty">কোনো পোস্ট সেভ করা নেই। পোস্টের সেভ বোতামে চাপ দিয়ে সেভ করুন।</div>';
+  var st=$('#mystats');if(st)st.innerHTML=statBox(mine.jobs.length,'নিয়োগ বিজ্ঞপ্তি')+statBox(mine.cands.length,'প্রার্থী প্রোফাইল')+statBox(sList.length,'সেভ করা');
   fillThemeGrids();
 }
+function statBox(n,label){return '<div style="flex:1;background:var(--pink-bg);border-radius:14px;padding:10px 4px"><div style="font-size:1.2rem;font-weight:bold;color:var(--pink-dark)">'+bn(n)+'</div><div style="font-size:.75rem;color:var(--muted)">'+label+'</div></div>';}
+function menuRow(icon,label,anchor,act){var oc=act||("document.querySelector('"+anchor+"').scrollIntoView({behavior:'smooth'})");return '<button onclick="'+oc+'" style="display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--border);padding:13px 2px;font:inherit;color:var(--ink);cursor:pointer;text-align:left">'+ic(icon,20)+'<span style="flex:1">'+label+'</span><span style="color:var(--muted)">›</span></button>';}
+async function editMyName(){var v=prompt('আপনার নাম লিখুন',UNAME||'');if(!v||!v.trim())return;v=v.trim();UNAME=v;try{localStorage.setItem('kg_name',v);await SB.from('profiles').update({display_name:v}).eq('id',USER.id);if(PROFILE)PROFILE.display_name=v;}catch(e){}toast('নাম বদল হয়েছে');render();}
 function myJobRow(j){
   return '<div class="card"><div class="jtitle">'+esc(j.post_title)+' — '+esc(j.org_name)+'</div>'
     +'<div class="meta"><span>'+ic('pin',13)+' '+esc(j.district)+'</span><span>'+ic('clock',13)+' '+ago(j.created_at)+'</span>'
