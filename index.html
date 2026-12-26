@@ -18,18 +18,18 @@
 <style>
 @font-face{font-family:'SolaimanLipi';src:url('./SolaimanLipi.ttf') format('truetype');font-weight:normal;font-style:normal}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--pink:#0B6B4F;--pink-dark:#095A42;--pink-soft:#C9E2D6;--pink-bg:#EAF4EF;--ink:#1C2B24;--muted:#66796E;--cream:#F7FAF8;--line:#DCE8E0;--green:#1E9E62;--red:#D93A2B;--gold:#C9A227;--surface:#fff;--hero1:#0E7A5A;--hero2:#084C38;--accent-ink:#0B6B4F;--meta:#66796E}
+:root{--primary-rgb:11,107,79;--pink:#0B6B4F;--pink-dark:#095A42;--pink-soft:#C9E2D6;--pink-bg:#EAF4EF;--ink:#1C2B24;--muted:#66796E;--cream:#F7FAF8;--line:#DCE8E0;--green:#1E9E62;--red:#D93A2B;--gold:#C9A227;--surface:#fff;--hero1:#0E7A5A;--hero2:#084C38;--accent-ink:#0B6B4F;--meta:#66796E}
 .badge.oldb{background:#E9EDEA;color:var(--muted)}
-[data-theme="dark"]{--pink:#1B8A64;--pink-dark:#14795A;--pink-soft:#214236;--pink-bg:#15241C;--ink:#EAF2ED;--muted:#9DB4A8;--cream:#0E1512;--line:#26382E;--surface:#16211B;--hero1:#0E7A5A;--hero2:#073F2E;--accent-ink:#4CC79A;--meta:#B9CCC1}
+[data-theme="dark"]{--primary-rgb:8,76,56;--pink:#1B8A64;--pink-dark:#14795A;--pink-soft:#214236;--pink-bg:#15241C;--ink:#EAF2ED;--muted:#9DB4A8;--cream:#0E1512;--line:#26382E;--surface:#16211B;--hero1:#0E7A5A;--hero2:#073F2E;--accent-ink:#4CC79A;--meta:#B9CCC1}
 /* ===== কালার থিম (মালিকের নির্দেশ 2026-12-26) ===== */
-[data-color-theme="navy"]{--pink:#14467C;--pink-dark:#0F3560;--pink-soft:#C7DDF2;--pink-bg:#EAF2FB;--ink:#1B2735;--muted:#5F7185;--cream:#F5F9FD;--line:#D8E5F2;--gold:#E8B33C;--hero1:#1B5A9E;--hero2:#0C2F55;--accent-ink:#14467C;--meta:#5F7185}
-[data-color-theme="navy"][data-theme="dark"]{--pink:#2E7CC4;--pink-dark:#2568A8;--pink-soft:#1E3A56;--pink-bg:#13273C;--ink:#EAF1F8;--muted:#9DB4C9;--cream:#0C141E;--line:#24394F;--surface:#14222F;--hero1:#1B5A9E;--hero2:#0A2748;--accent-ink:#7FB8E8;--meta:#B9CCDD}
-[data-color-theme="teal"]{--pink:#0F766E;--pink-dark:#0B5C56;--pink-soft:#BFE6E1;--pink-bg:#E6F5F3;--ink:#17302D;--muted:#5C7672;--cream:#F4FAF9;--line:#D3E8E4;--gold:#C9A227;--hero1:#149588;--hero2:#084F49;--accent-ink:#0F766E;--meta:#5C7672}
-[data-color-theme="teal"][data-theme="dark"]{--pink:#1FA79B;--pink-dark:#178A80;--pink-soft:#1C403C;--pink-bg:#122B28;--ink:#E8F4F2;--muted:#9CC0BA;--cream:#0B1514;--line:#24423E;--surface:#13211F;--hero1:#149588;--hero2:#063F3A;--accent-ink:#5FD3C6;--meta:#B9D6D1}
-[data-color-theme="maroon"]{--pink:#8B1E3F;--pink-dark:#6E1732;--pink-soft:#F0CBD6;--pink-bg:#FAEEF2;--ink:#2E1B22;--muted:#7A5F6A;--cream:#FDF8F4;--line:#EEDCE2;--gold:#C9A227;--hero1:#A62650;--hero2:#5E1229;--accent-ink:#8B1E3F;--meta:#7A5F6A}
-[data-color-theme="maroon"][data-theme="dark"]{--pink:#C2436B;--pink-dark:#A8365A;--pink-soft:#46222F;--pink-bg:#2C1620;--ink:#F7EBEF;--muted:#C4A3B0;--cream:#170D11;--line:#3D2430;--surface:#221319;--hero1:#A62650;--hero2:#4E0E22;--accent-ink:#F08CAE;--meta:#DCC0CA}
-[data-color-theme="pink"]{--pink:#D91668;--pink-dark:#B01054;--pink-soft:#F8C6DA;--pink-bg:#FDEEF5;--ink:#2B1C24;--muted:#7A6470;--cream:#FFF7FA;--line:#F3DCE7;--gold:#E8B33C;--hero1:#E93B85;--hero2:#A30E4C;--accent-ink:#D91668;--meta:#7A6470}
-[data-color-theme="pink"][data-theme="dark"]{--pink:#F0458C;--pink-dark:#D92F78;--pink-soft:#4A2236;--pink-bg:#2E1521;--ink:#FBEAF1;--muted:#C9A7B8;--cream:#170C12;--line:#3F2433;--surface:#22131C;--hero1:#E93B85;--hero2:#8A0B40;--accent-ink:#FF8FBB;--meta:#E3C4D3}
+[data-color-theme="navy"]{--primary-rgb:20,70,124;--pink:#14467C;--pink-dark:#0F3560;--pink-soft:#C7DDF2;--pink-bg:#EAF2FB;--ink:#1B2735;--muted:#5F7185;--cream:#F5F9FD;--line:#D8E5F2;--gold:#E8B33C;--hero1:#1B5A9E;--hero2:#0C2F55;--accent-ink:#14467C;--meta:#5F7185}
+[data-color-theme="navy"][data-theme="dark"]{--primary-rgb:12,47,85;--pink:#2E7CC4;--pink-dark:#2568A8;--pink-soft:#1E3A56;--pink-bg:#13273C;--ink:#EAF1F8;--muted:#9DB4C9;--cream:#0C141E;--line:#24394F;--surface:#14222F;--hero1:#1B5A9E;--hero2:#0A2748;--accent-ink:#7FB8E8;--meta:#B9CCDD}
+[data-color-theme="teal"]{--primary-rgb:15,118,110;--pink:#0F766E;--pink-dark:#0B5C56;--pink-soft:#BFE6E1;--pink-bg:#E6F5F3;--ink:#17302D;--muted:#5C7672;--cream:#F4FAF9;--line:#D3E8E4;--gold:#C9A227;--hero1:#149588;--hero2:#084F49;--accent-ink:#0F766E;--meta:#5C7672}
+[data-color-theme="teal"][data-theme="dark"]{--primary-rgb:8,79,73;--pink:#1FA79B;--pink-dark:#178A80;--pink-soft:#1C403C;--pink-bg:#122B28;--ink:#E8F4F2;--muted:#9CC0BA;--cream:#0B1514;--line:#24423E;--surface:#13211F;--hero1:#149588;--hero2:#063F3A;--accent-ink:#5FD3C6;--meta:#B9D6D1}
+[data-color-theme="maroon"]{--primary-rgb:139,30,63;--pink:#8B1E3F;--pink-dark:#6E1732;--pink-soft:#F0CBD6;--pink-bg:#FAEEF2;--ink:#2E1B22;--muted:#7A5F6A;--cream:#FDF8F4;--line:#EEDCE2;--gold:#C9A227;--hero1:#A62650;--hero2:#5E1229;--accent-ink:#8B1E3F;--meta:#7A5F6A}
+[data-color-theme="maroon"][data-theme="dark"]{--primary-rgb:94,18,41;--pink:#C2436B;--pink-dark:#A8365A;--pink-soft:#46222F;--pink-bg:#2C1620;--ink:#F7EBEF;--muted:#C4A3B0;--cream:#170D11;--line:#3D2430;--surface:#221319;--hero1:#A62650;--hero2:#4E0E22;--accent-ink:#F08CAE;--meta:#DCC0CA}
+[data-color-theme="pink"]{--primary-rgb:217,22,104;--pink:#D91668;--pink-dark:#B01054;--pink-soft:#F8C6DA;--pink-bg:#FDEEF5;--ink:#2B1C24;--muted:#7A6470;--cream:#FFF7FA;--line:#F3DCE7;--gold:#E8B33C;--hero1:#E93B85;--hero2:#A30E4C;--accent-ink:#D91668;--meta:#7A6470}
+[data-color-theme="pink"][data-theme="dark"]{--primary-rgb:163,14,76;--pink:#F0458C;--pink-dark:#D92F78;--pink-soft:#4A2236;--pink-bg:#2E1521;--ink:#FBEAF1;--muted:#C9A7B8;--cream:#170C12;--line:#3F2433;--surface:#22131C;--hero1:#E93B85;--hero2:#8A0B40;--accent-ink:#FF8FBB;--meta:#E3C4D3}
 /* থিম পিকার — ক্লাসিক প্রিমিয়াম মিনি-প্রিভিউ কার্ড (মালিকের নির্দেশ 2026-12-26) */
 .themegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:4px 0 6px}
 .themecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:9px 9px 10px;text-align:left;position:relative;box-shadow:0 2px 10px rgba(20,40,30,.06);transition:box-shadow .18s,transform .12s,border-color .18s}
@@ -84,9 +84,9 @@ header .free{background:var(--gold);color:#1C2B24;font-weight:bold;font-size:.72
 header .themebtn{margin-left:auto;width:38px;height:38px;flex:none;background:rgba(255,255,255,.16);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
 main{max-width:680px;margin:0 auto;padding:11px 12px 8px}
 .hero{background:var(--hero2);color:#fff;border-radius:14px;padding:16px 15px 14px;box-shadow:0 1px 4px rgba(20,35,28,.15);position:relative;overflow:hidden}
-.hero .hslide{position:absolute;inset:0;background-size:cover;background-position:center right;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.hero .hslide{position:absolute;inset:0;background-size:cover;background-position:center right;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s ease;pointer-events:none;filter:saturate(1.18) contrast(1.06)}
 .hero .hslide.on{opacity:1}
-.hero .hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,43,32,.90) 0%,rgba(4,43,32,.82) 52%,rgba(4,43,32,.28) 100%),linear-gradient(0deg,rgba(4,43,32,.58) 0%,rgba(4,43,32,0) 55%);pointer-events:none}
+.hero .hshade{position:absolute;inset:0;background:linear-gradient(rgba(var(--primary-rgb),.27),rgba(var(--primary-rgb),.27)),linear-gradient(90deg,rgba(var(--primary-rgb),.88) 0%,rgba(var(--primary-rgb),.78) 52%,rgba(var(--primary-rgb),.22) 100%),linear-gradient(0deg,rgba(var(--primary-rgb),.55) 0%,rgba(var(--primary-rgb),0) 55%);mix-blend-mode:normal;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hero .hslide{transition:none}}
 
 .hero h2{font-size:1.33rem;line-height:1.3;margin-bottom:5px;position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.45)}
@@ -676,14 +676,12 @@ function viewHome(){
     +'<div class="hslide on" style="background-image:url(hero1.webp)"></div>'
     +'<div class="hslide" data-bg="hero2.webp"></div>'
     +'<div class="hslide" data-bg="hero3.webp"></div>'
-    +'<div class="hslide" data-bg="hero4.webp"></div>'
     +'<div class="hshade"></div><h2>'+ic('dome',24)+' খেদমত নিয়ে আর নয় হতাশা</h2>'
     +'<p>মসজিদ–মাদ্রাসার সব নিয়োগ বিজ্ঞপ্তি এক জায়গায় — <b>সম্পূর্ণ ফ্রি</b>, নম্বর দেখতে কোনো টাকা লাগে না।</p>'
     +'<div class="stats"><div class="stat"><b>'+bn(JOBS.filter(freshPost).length)+'+</b><span>নিয়োগ বিজ্ঞপ্তি</span></div>'
     +'<div class="stat"><b>'+bn(CANDS.filter(freshPost).length)+'+</b><span>খেদমত প্রার্থী</span></div>'
     +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
     +todayStripHTML()
-    +homeDuaCardHTML()
     +notifBannerHTML()+notifEntryHTML()
     +matchSectionHTML()
     +(INAPP?'':'<a id="dlAppBtn" onclick="dlAppClick()" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(20,35,28,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a><div id="dlFallback" style="display:none;text-align:center;margin-top:8px;font-size:.86rem"><a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest" target="_blank" rel="noopener" style="font-weight:bold;text-decoration:underline">ডাউনলোড শুরু না হলে এখানে চাপুন</a></div>')
