@@ -316,9 +316,36 @@ h2.sec{line-height:1.4}
 .hidhero h2{line-height:1.4}
 .dr-head b{line-height:1.35}
 @media(max-width:380px){header{padding:8px 10px;gap:6px}header .logo{width:34px;height:34px}header h1{font-size:1rem}header p{font-size:.63rem}header .themebtn,header .bellbtn{width:34px;height:34px}}
+
+/* Entry splash — same sunset-mosque identity, modern smooth motion */
+#entrySplash{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#095A42;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
+#entrySplash.gone{opacity:0;pointer-events:none}
+#entrySplash .es-bg{position:absolute;inset:0;background:url('./splash.webp') center/cover no-repeat;animation:esZoom 2.2s ease-out both}
+#entrySplash .es-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--primary-rgb),.25),rgba(var(--primary-rgb),.45) 55%,rgba(var(--primary-rgb),.72))}
+#entrySplash .es-shine{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);animation:esShine 1.9s ease-in-out .25s both}
+#entrySplash .es-in{position:relative;text-align:center;padding:24px;animation:esIn .9s cubic-bezier(.2,.9,.25,1.15) both}
+#entrySplash .es-logo{width:104px;height:104px;margin:0 auto;border-radius:28px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 44px rgba(0,0,0,.35);animation:esLogo 1s cubic-bezier(.2,.9,.3,1.25) both}
+#entrySplash h2{font-family:'Hind Siliguri',sans-serif;color:#fff;font-size:1.9rem;font-weight:700;margin-top:20px;text-shadow:0 2px 14px rgba(0,0,0,.45);animation:esRise .8s ease .35s both}
+#entrySplash .es-line{width:120px;height:3px;margin:14px auto;border-radius:3px;background:linear-gradient(90deg,transparent,#E8C65A,transparent);transform-origin:center;animation:esLine .9s ease .65s both}
+#entrySplash p{color:rgba(255,255,255,.92);font-size:.98rem;text-shadow:0 1px 8px rgba(0,0,0,.5);animation:esRise .8s ease .55s both}
+#entrySplash .es-dots{display:flex;gap:7px;justify-content:center;margin-top:26px;animation:esRise .8s ease .8s both}
+#entrySplash .es-dots i{width:7px;height:7px;border-radius:50%;background:#E8C65A;opacity:.35;animation:esDot 1s ease-in-out infinite}
+#entrySplash .es-dots i:nth-child(2){animation-delay:.18s}#entrySplash .es-dots i:nth-child(3){animation-delay:.36s}
+#entrySplash .es-p{position:absolute;border-radius:50%;background:rgba(232,198,90,.75);animation:esFloat 2.4s ease-in-out infinite}
+@keyframes esZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes esShine{from{transform:translateX(-55%)}to{transform:translateX(55%)}}
+@keyframes esIn{from{opacity:0}to{opacity:1}}
+@keyframes esLogo{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes esRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes esLine{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes esDot{0%,100%{opacity:.3;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes esFloat{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(-16px);opacity:.85}}
+@media(prefers-reduced-motion:reduce){#entrySplash *{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="entrySplash" aria-hidden="true"><div class="es-bg"></div><div class="es-tint"></div><div class="es-shine"></div><i class="es-p" style="width:5px;height:5px;left:18%;top:26%"></i><i class="es-p" style="width:4px;height:4px;left:78%;top:22%;animation-delay:.5s"></i><i class="es-p" style="width:6px;height:6px;left:84%;top:64%;animation-delay:.9s"></i><i class="es-p" style="width:4px;height:4px;left:12%;top:70%;animation-delay:1.2s"></i><div class="es-in"><div class="es-logo"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="5.5" r="1.8"/><path d="M32 8v6"/><path d="M32 14c5.5 6.5 12 9 12 18v13H20V32c0-9 6.5-11.5 12-18z"/><path d="M27.5 45v-5.5a4.5 4.5 0 0 1 9 0V45"/><path d="M15 45h34"/><path d="M10 45V25"/><path d="M6.5 25h7"/><path d="M10 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/><path d="M54 45V25"/><path d="M50.5 25h7"/><path d="M54 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/></svg></div><h2>খেদমত পয়েন্ট</h2><div class="es-line"></div><p>মসজিদ–মাদরাসার ফ্রি খেদমত প্ল্যাটফর্ম</p><div class="es-dots"><i></i><i></i><i></i></div></div></div>
+<script>(function(){var el=document.getElementById('entrySplash');if(!el)return;try{if(sessionStorage.getItem('kg_splash_seen')&&location.search.indexOf('splashhold')<0){el.remove();return;}sessionStorage.setItem('kg_splash_seen','1');}catch(e){}if(location.search.indexOf('splashhold')>=0)return;var inapp=/; wv\)/.test(navigator.userAgent);setTimeout(function(){el.classList.add('gone');setTimeout(function(){el.remove();},500);},inapp?1250:1800);})();</script>
 <header>
   <div class="logo"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="5.5" r="1.8"/><path d="M32 8v6"/><path d="M32 14c5.5 6.5 12 9 12 18v13H20V32c0-9 6.5-11.5 12-18z"/><path d="M27.5 45v-5.5a4.5 4.5 0 0 1 9 0V45"/><path d="M15 45h34"/><path d="M10 45V25"/><path d="M6.5 25h7"/><path d="M10 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/><path d="M54 45V25"/><path d="M50.5 25h7"/><path d="M54 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/></svg></div>
   <div class="htitle"><h1>খেদমত পয়েন্ট</h1><p>মসজিদ–মাদ্রাসার ফ্রি খেদমত প্ল্যাটফর্ম</p></div>
