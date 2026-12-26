@@ -246,7 +246,9 @@ var F={q:'',org:'',post:'',district:''};
 var CF={q:'',division:'',post:''};
 var POST_TAB='job',EDIT_ID=null,EDIT_KIND=null;
 try{UNAME=localStorage.getItem('kg_name')||'';}catch(e){}
-try{F.district=localStorage.getItem('kg_district')||'';}catch(e){}
+/* জেলা ফিল্টার প্রতিবার নতুন করে শুরু হবে (মালিকের নির্দেশ 2026-12-26):
+   আগের সিলেক্ট করা জেলা মনে রেখে অটো-সিলেক্ট করা যাবে না।
+   kg_district শুধু "শুধু আমার জেলা" চিপের জন্য থাকে। */
 
 function $(s){return document.querySelector(s);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
