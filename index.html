@@ -1656,13 +1656,13 @@ function drawerMenuHTML(){
   function item(icon,label,onclick){
     return '<button class="dr-item" onclick="'+onclick+'"><span class="dic">'+ic(icon,18)+'</span>'+label+'<span class="arr">›</span></button>';
   }
-  function go(hash){return "closeDrawer();location.hash='"+hash+"'";}
+  function go(hash){return "drawerGo('"+hash+"')";}
   var h='<div class="dr-group">'
     +item('book','হিদায়াহ',go('#/hidayah'))
     +item('user','আমার পোস্ট',go('#/me'))
     +item('bookmark','সেভ করা পোস্ট',go('#/saved'))
     +item('bell','জেলা ফলো / নোটিফিকেশন',go('#/notify'));
-  if(!INAPP)h+='<a class="dr-item" style="text-decoration:none" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" onclick="closeDrawer()"><span class="dic">'+ic('mobile',18)+'</span>অ্যাপ ডাউনলোড<span class="arr">›</span></a>';
+  if(!INAPP)h+='<a class="dr-item" style="text-decoration:none" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" onclick="drawerGo(location.hash||\'#/\')"><span class="dic">'+ic('mobile',18)+'</span>অ্যাপ ডাউনলোড<span class="arr">›</span></a>';
   h+='</div><div class="dr-sec">তথ্য</div><div class="dr-group">'
     +item('info','আমাদের সম্পর্কে',go('#/about'))
     +item('phone','যোগাযোগ',go('#/contact'))
@@ -1677,6 +1677,23 @@ function openDrawer(){
   var w=document.getElementById('drawerwrap');w.classList.add('open');w.setAttribute('aria-hidden','false');
   document.body.classList.add('drawer-open');
   try{history.pushState({kgDrawer:1},'');DRAWER_PUSHED=true;}catch(e){DRAWER_PUSHED=false;}
+}
+/* ড্রয়ার থেকে অন্য পেজে যাওয়া: closeDrawer() history.back() ডাকে, তারপর
+   location.hash বসালে back-নেভিগেশন সেটাকে মুছে আগের পেজে ফিরিয়ে নেয়
+   (মালিকের রিপোর্ট 2026-12-26: মেনুর কোনো আইটেমই কাজ করে না)।
+   তাই ড্রয়ারের push করা history entry-টাই target hash দিয়ে replace করে
+   সরাসরি render করা হয় — back চাপলে আগের পেজেই ফিরবে। */
+function drawerGo(hash){
+  var w=document.getElementById('drawerwrap');
+  w.classList.remove('open');w.setAttribute('aria-hidden','true');
+  document.body.classList.remove('drawer-open');
+  var pushed=DRAWER_PUSHED;DRAWER_PUSHED=false;
+  if(pushed){
+    try{history.replaceState(null,'',hash);}catch(e){location.hash=hash;return;}
+    render();
+  }else{
+    location.hash=hash;
+  }
 }
 function closeDrawer(fromPop){
   var w=document.getElementById('drawerwrap');
