@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('kg_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');var _ct=localStorage.getItem('kg_color_theme');if(_ct&&_ct!=='green')document.documentElement.setAttribute('data-color-theme',_ct);}catch(e){}</script>
+<script>try{var _dk=localStorage.getItem('kg_theme')==='dark';if(_dk)document.documentElement.setAttribute('data-theme','dark');var _ct=localStorage.getItem('kg_color_theme')||'green';if(_ct!=='green')document.documentElement.setAttribute('data-color-theme',_ct);var _cm={green:['#0B6B4F','#1B8A64'],navy:['#14467C','#2E7CC4'],teal:['#0F766E','#1FA79B'],maroon:['#8B1E3F','#C2436B'],pink:['#D91668','#F0458C']};var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_cm[_ct])_m.setAttribute('content',_cm[_ct][_dk?1:0]);}catch(e){}</script>
 <style>
 @font-face{font-family:'SolaimanLipi';src:url('./SolaimanLipi.ttf') format('truetype');font-weight:normal;font-style:normal}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -253,16 +253,45 @@ h2.sec{margin:16px 0 4px;padding-left:9px;border-left:4px solid var(--gold);line
 .homeduacard .hd-txt .arabic{display:block;font-size:1.12rem;text-align:right;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7;max-width:100%}
 .homeduacard .hd-go{flex:none;font-weight:bold}
 @media(max-width:400px){nav button{font-size:.7rem;padding:7px 0 9px}nav button .ic svg{width:21px;height:21px}nav button.post .ic{width:38px;height:38px}}
+
+/* ===== মেনু ড্রয়ার (মালিকের নির্দেশ 2026-12-26) ===== */
+header{gap:8px}
+header .htitle{flex:1;min-width:0}
+header h1{white-space:nowrap}
+header p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .themebtn,header .bellbtn{width:37px;height:37px}
+#drawerwrap{position:fixed;inset:0;z-index:90;visibility:hidden}
+#drawerwrap .dovl{position:absolute;inset:0;background:rgba(8,16,12,.55);opacity:0;transition:opacity .25s}
+#drawer{position:absolute;top:0;right:0;bottom:0;width:min(84vw,330px);background:var(--cream);box-shadow:-6px 0 24px rgba(0,0,0,.28);transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+#drawerwrap.open{visibility:visible}
+#drawerwrap.open .dovl{opacity:1}
+#drawerwrap.open #drawer{transform:translateX(0)}
+.dr-head{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:18px 16px 15px;border-bottom:3px solid var(--gold);position:relative}
+.dr-head .dr-logo{width:46px;height:46px;background:rgba(255,255,255,.16);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.dr-head b{font-size:1.16rem;display:block;line-height:1.25}
+.dr-head p{font-size:.76rem;opacity:.92;margin-top:2px}
+.dr-head .free{display:inline-block;background:var(--gold);color:#1C2B24;font-weight:bold;font-size:.72rem;border-radius:99px;padding:3px 11px;margin-top:9px}
+.dr-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center}
+.dr-sec{font-size:.8rem;font-weight:bold;color:var(--muted);margin:16px 16px 7px}
+#drawer .themegrid{grid-template-columns:repeat(3,1fr);margin:0 14px}
+#drawer .themecard{padding:9px 4px 7px}
+#drawer .themecard .sw{width:34px;height:34px}
+.dr-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;font-size:.93rem;color:var(--ink);min-height:50px}
+.dr-item:active{background:var(--pink-bg)}
+.dr-item .dic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--pink-bg);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
+.dr-item .arr{margin-left:auto;color:var(--muted)}
+.dr-div{height:1px;background:var(--line);margin:10px 16px 4px}
+body.drawer-open{overflow:hidden}
+@media(max-width:380px){header{padding:8px 10px;gap:6px}header .logo{width:34px;height:34px}header h1{font-size:1rem}header p{font-size:.63rem}header .themebtn,header .bellbtn{width:34px;height:34px}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="5.5" r="1.8"/><path d="M32 8v6"/><path d="M32 14c5.5 6.5 12 9 12 18v13H20V32c0-9 6.5-11.5 12-18z"/><path d="M27.5 45v-5.5a4.5 4.5 0 0 1 9 0V45"/><path d="M15 45h34"/><path d="M10 45V25"/><path d="M6.5 25h7"/><path d="M10 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/><path d="M54 45V25"/><path d="M50.5 25h7"/><path d="M54 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/></svg></div>
-  <div><h1>খেদমত পয়েন্ট</h1><p>মসজিদ–মাদ্রাসার ফ্রি খেদমত প্ল্যাটফর্ম</p></div>
+  <div class="htitle"><h1>খেদমত পয়েন্ট</h1><p>মসজিদ–মাদ্রাসার ফ্রি খেদমত প্ল্যাটফর্ম</p></div>
   <button class="bellbtn" id="bellBtn" onclick="location.hash='#/notify'" title="জেলার নোটিফিকেশন" aria-label="জেলার নোটিফিকেশন"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bdg" id="bellBadge" style="display:none"></span></button>
-  <button class="themebtn" style="margin-left:0" onclick="openThemeSheet()" title="কালার থিম" aria-label="কালার থিম"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 9-2.2 9-9"/></svg></button>
   <button class="themebtn" style="margin-left:0" id="themeBtn" onclick="toggleTheme()" title="ডার্ক মোড" aria-label="ডার্ক মোড"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-  <div class="free">সম্পূর্ণ ফ্রি</div>
+  <button class="themebtn" style="margin-left:0" onclick="openDrawer()" title="মেনু" aria-label="মেনু"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
 </header>
 <main id="app"><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>
 <footer>
@@ -279,6 +308,20 @@ h2.sec{margin:16px 0 4px;padding-left:9px;border-left:4px solid var(--gold);line
   <button data-nav="hidayah"><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>হিদায়াহ</button>
   <button data-nav="me"><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.6c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/></svg></span>আমার</button>
 </nav>
+<div id="drawerwrap" aria-hidden="true"><div class="dovl" onclick="closeDrawer()"></div>
+<aside id="drawer" role="dialog" aria-label="মেনু">
+  <div class="dr-head">
+    <button class="dr-x" onclick="closeDrawer()" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dr-logo"><svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="5.5" r="1.8"/><path d="M32 8v6"/><path d="M32 14c5.5 6.5 12 9 12 18v13H20V32c0-9 6.5-11.5 12-18z"/><path d="M27.5 45v-5.5a4.5 4.5 0 0 1 9 0V45"/><path d="M15 45h34"/><path d="M10 45V25"/><path d="M6.5 25h7"/><path d="M10 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/><path d="M54 45V25"/><path d="M50.5 25h7"/><path d="M54 22c-2-1.8-2-4.4 0-6.2 2 1.8 2 4.4 0 6.2z"/></svg></div>
+    <b>খেদমত পয়েন্ট</b>
+    <p>মসজিদ–মাদ্রাসার ফ্রি খেদমত প্ল্যাটফর্ম</p>
+    <span class="free">সম্পূর্ণ ফ্রি</span>
+  </div>
+  <div class="dr-sec">কালার থিম</div>
+  <div class="themegrid" id="themeGridDrawer"></div>
+  <div class="dr-sec">মেনু</div>
+  <div id="drawerMenu"></div>
+</aside></div>
 <div id="themesheet" onclick="if(event.target===this)closeThemeSheet()"><div class="sheet"><h3>কালার থিম বেছে নিন</h3><p>যেটা পছন্দ সেটাতে চাপ দিন — পছন্দটা মনে থাকবে।</p><div class="themegrid" id="themeGridSheet"></div><button class="btn ghost" style="width:100%" onclick="closeThemeSheet()">বন্ধ করুন</button></div></div>
 <div id="toast"></div>
 <div id="ptr"></div>
@@ -389,6 +432,10 @@ moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
 bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
 chart:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/>',
+menu:'<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
 share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'
 };
 function ic(n,sz){sz=sz||17;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;flex:none">'+(ICONS[n]||'')+'</svg>';}
@@ -402,11 +449,11 @@ function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');
 function waNum(m){var d=String(m||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='880'+d.slice(1);return d;}
 function savedIds(){try{return JSON.parse(localStorage.getItem('kg_saved')||'[]');}catch(e){return[];}}
 function isSaved(id){return savedIds().indexOf(id)>=0;}
-function toggleSave(id){var a=savedIds(),i=a.indexOf(id);if(i>=0){a.splice(i,1);toast('সেভ সরিয়ে দেওয়া হয়েছে');}else{a.push(id);toast('পোস্ট সেভ করা হয়েছে');}try{localStorage.setItem('kg_saved',JSON.stringify(a));}catch(e){}render();}
+function toggleSave(id){var a=savedIds(),i=a.indexOf(id);if(i>=0){a.splice(i,1);toast('সেভ সরিয়ে দেওয়া হয়েছে');}else{a.push(id);toast('পোস্ট সেভ করা হয়েছে');}try{localStorage.setItem('kg_saved',JSON.stringify(a));}catch(e){}renderKeepScroll();}
 /* ---------- নম্বর ট্যাপ-করে-দেখা (তালিকা থেকে পাইকারি কপি ঠেকাতে) ---------- */
 var REVEALED={};
 function isRevealed(kind,id){return !!REVEALED[kind+':'+id];}
-function revealNum(kind,id){REVEALED[kind+':'+id]=true;render();}
+function revealNum(kind,id){REVEALED[kind+':'+id]=true;renderKeepScroll();}
 function maskMobile(m){
   var d=String(m||'');
   if(d.length<6)return bn(d);
@@ -546,14 +593,14 @@ function chipsHTML(){
   h+='</div>';
   return h;
 }
-function setF(k,v){F[k]=v;if(k==='district'){try{localStorage.setItem('kg_district',v);}catch(e){}}render();}
+function setF(k,v){F[k]=v;if(k==='district'){try{localStorage.setItem('kg_district',v);}catch(e){}}renderKeepScroll();}
 function myDistrict(){try{return localStorage.getItem('kg_district')||'';}catch(e){return '';}}
-function toggleMyDistrict(){var d=myDistrict();F.district=(F.district===d)?'':d;render();}
+function toggleMyDistrict(){var d=myDistrict();F.district=(F.district===d)?'':d;renderKeepScroll();}
 function myDistrictChip(){var d=myDistrict();if(!d)return '';var on=F.district===d;return '<div class="chips"><button class="chip'+(on?' on':'')+'" onclick="toggleMyDistrict()">'+ic('pin',14)+' শুধু আমার জেলা: '+esc(d)+'</button></div>';}
-function setCF(k,v){CF[k]=v;render();}
-function clearCFilters(){CF.q='';CF.division='';CF.post='';render();}
+function setCF(k,v){CF[k]=v;renderKeepScroll();}
+function clearCFilters(){CF.q='';CF.division='';CF.post='';renderKeepScroll();}
 function filtersActive(){return !!(F.q||F.org||F.post||F.district);}
-function clearFilters(){F.q='';F.org='';F.post='';F.district='';render();}
+function clearFilters(){F.q='';F.org='';F.post='';F.district='';renderKeepScroll();}
 function resetChipHTML(){return filtersActive()?'<div class="chips"><button class="chip" onclick="clearFilters()">'+ic('xc',14)+' ফিল্টার মুছুন</button></div>':'';}
 /* ---------- হোম আপডেট 2026-12-26 ---------- */
 var DHAKA_DAY=null;
@@ -568,7 +615,7 @@ function todayStripHTML(){
   var sub=n>0?('মোট '+bn(total)+'টা লাইভ পোস্ট — প্রতিদিন নতুন খেদমত যোগ হচ্ছে'):'প্রতিদিন নতুন খেদমত যোগ হচ্ছে — আবার এসে দেখুন';
   return '<div class="todaystrip"><div class="ts-ic">'+ic('mega',20)+'</div><div class="ts-txt"><b>'+head+'</b><span class="ts-sub">'+sub+'</span></div></div>';
 }
-function toggleDistrict(d){F.district=(F.district===d)?'':d;try{localStorage.setItem('kg_district',F.district);}catch(e){}render();}
+function toggleDistrict(d){F.district=(F.district===d)?'':d;try{localStorage.setItem('kg_district',F.district);}catch(e){}renderKeepScroll();}
 function districtChipsHTML(){
   var counts={};
   JOBS.filter(freshPost).forEach(function(j){if(j.district)counts[j.district]=(counts[j.district]||0)+1;});
@@ -621,7 +668,7 @@ function refreshFeed(){var list=JOBS.filter(matchJob);var f=$('#feed');if(f)f.in
 function viewJobs(){
   var list=JOBS.filter(matchJob);
   var h='<h2 class="sec">'+ic('mega',18)+' সকল নিয়োগ বিজ্ঞপ্তি ('+bn(list.length)+')</h2>'
-    +'<div class="searchbar"><input type="search" placeholder="জেলা, উপজেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;render()">'
+    +'<div class="searchbar"><input id="jq" type="search" placeholder="জেলা, উপজেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;renderKeepScroll()">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' দিন</button></div>'
     +chipsHTML()
      +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'
@@ -665,7 +712,7 @@ function viewCands(){
     if(CF.q){var t=c.name+' '+c.post_wanted+' '+c.district+' '+(c.upazila||'')+' '+(c.qualification||'');if(t.indexOf(CF.q)<0)return false;}
     return true;});
   var h='<h2 class="sec">'+ic('grad',18)+' খেদমত প্রার্থী ('+bn(list.length)+')</h2>'
-    +'<div class="searchbar"><input type="search" placeholder="জেলা, উপজেলা অথবা নাম লিখে খুঁজুন…" value="'+esc(CF.q)+'" oninput="CF.q=this.value;render()"></div>'
+    +'<div class="searchbar"><input id="cq" type="search" placeholder="জেলা, উপজেলা অথবা নাম লিখে খুঁজুন…" value="'+esc(CF.q)+'" oninput="CF.q=this.value;renderKeepScroll()"></div>'
     +'<div class="chips"><button class="chip'+(CF.division===''?' on':'')+'" onclick="setCF(\'division\',\'\')">সব বিভাগ</button>';
   DIVISIONS.forEach(function(d){h+='<button class="chip'+(CF.division===d?' on':'')+'" onclick="setCF(\'division\',\''+d+'\')">'+d+'</button>';});
   h+='</div><div class="chips lbl"><button class="chip'+(CF.post===''?' on':'')+'" onclick="setCF(\'post\',\'\')">সব পদ</button>';
@@ -1025,6 +1072,12 @@ function myCandRow(c){
     +(c.status!=='filled'?'<button class="btn green sm" onclick="markFilled(\'cand\',\''+c.id+'\')">'+ic('check',14)+' খেদমত পেয়েছি</button>':'<button class="btn ghost sm" onclick="markActive(\'cand\',\''+c.id+'\')">'+ic('back',14)+' আবার সক্রিয়</button>')
     +(isOld(c.created_at)?'<button class="btn ghost sm" onclick="renewPost(\'cand\',\''+c.id+'\')">'+ic('refresh',14)+' নবায়ন করুন</button>':'')
     +'<button class="btn ghost sm" style="color:var(--red);border-color:#F3C1BA" onclick="delPost(\'cand\',\''+c.id+'\')">'+ic('trash',14)+' মুছুন</button></div></div>';
+}
+function viewSaved(){
+  var sList=JOBS.filter(function(j){return isSaved(j.id);});
+  $('#app').innerHTML='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
+    +'<h2 class="sec">'+ic('bookmark',18)+' সেভ করা পোস্ট ('+bn(sList.length)+')</h2>'
+    +(sList.length?sList.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('bookmark',40)+'</span>কোনো পোস্ট সেভ করা নেই।<br>পোস্টের সেভ বোতামে চাপ দিয়ে সেভ করুন।</div>');
 }
 function editPost(kind,id){EDIT_KIND=kind;EDIT_ID=id;location.hash='#/edit';}
 async function markFilled(kind,id){await setStatus(kind,id,'filled');}
@@ -1438,16 +1491,27 @@ function currentRoute(){
   return{page:parts[0]||'home',arg:parts[1]||''};
 }
 function setNav(page){
-  var map={home:'home',jobs:'jobs',cands:'cands',cand:'cands',job:'jobs',post:'post',edit:'post',me:'me',login:'me',notify:'home',hidayah:'hidayah'};
+  var map={home:'home',jobs:'jobs',cands:'cands',cand:'cands',job:'jobs',post:'post',edit:'post',me:'me',login:'me',saved:'me',notify:'home',hidayah:'hidayah'};
   var act=map[page]||'home';
   document.querySelectorAll('#tabbar button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===act);});
 }
 function view404(){
   $('#app').innerHTML='<div class="empty" style="padding:52px 14px"><span class="big">'+ic('xc',44)+'</span><div style="font-size:1.15rem;font-weight:bold;color:var(--ink);margin-bottom:6px">পেজটি পাওয়া যায়নি</div>আপনি যে ঠিকানায় এসেছেন তা সঠিক নয়, অথবা পেজটি সরিয়ে ফেলা হয়েছে।<br><button class="btn" style="margin-top:14px" onclick="location.hash=\'#/\'">'+ic('home',16)+' হোমে ফিরুন</button></div>';
 }
+/* ফিল্টার বদলালে পেজ যেন লাফ না দেয় (মালিকের অভিযোগ 2026-12-26):
+   renderKeepScroll() স্ক্রল অবস্থান ধরে রেখে আবার বসিয়ে দেয়। */
+var KEEP_SCROLL=null;
+function renderKeepScroll(){
+  var chips=[];document.querySelectorAll('.chips').forEach(function(c){chips.push(c.scrollLeft);});
+  var ae=document.activeElement, fid=(ae&&ae.id&&(ae.tagName==='INPUT'))?ae.id:'';
+  var sel=null;try{if(fid)sel=[ae.selectionStart,ae.selectionEnd];}catch(e){}
+  KEEP_SCROLL={y:window.scrollY,chips:chips,fid:fid,sel:sel};
+  render();
+}
 function render(){
   var r=currentRoute();setNav(r.page);
-  window.scrollTo(0,0);
+  var keep=KEEP_SCROLL;KEEP_SCROLL=null;
+  if(!keep)window.scrollTo(0,0);
   if(r.page===''||r.page==='home')viewHome();
   else if(r.page==='jobs')viewJobs();
   else if(r.page==='job')viewJobDetail(r.arg);
@@ -1464,7 +1528,17 @@ function render(){
   else if(r.page==='notify')viewNotify();
   else if(r.page==='hidayah')viewHidayah();
   else if(r.page==='stats')viewStats();
+  else if(r.page==='saved')viewSaved();
   else view404();
+  if(keep){
+    var restore=function(){
+      window.scrollTo(0,keep.y);
+      document.querySelectorAll('.chips').forEach(function(c,i){if(keep.chips[i])c.scrollLeft=keep.chips[i];});
+    };
+    restore();
+    if(window.requestAnimationFrame)requestAnimationFrame(restore);
+    if(keep.fid){var el=document.getElementById(keep.fid);if(el){el.focus();try{if(keep.sel)el.setSelectionRange(keep.sel[0],keep.sel[1]);}catch(e){}}}
+  }
 }
 document.querySelectorAll('#tabbar button').forEach(function(b){
   b.addEventListener('click',function(){
@@ -1505,11 +1579,11 @@ async function doRefresh(){
 
 /* ---------- কালার থিম ---------- */
 var COLOR_THEMES=[
- {id:'green',name:'সবুজ',c1:'#0E7A5A',c2:'#084C38',meta:'#0B6B4F'},
- {id:'navy',name:'নেভি নীল',c1:'#1B5A9E',c2:'#0C2F55',meta:'#14467C'},
- {id:'teal',name:'টিল',c1:'#149588',c2:'#084F49',meta:'#0F766E'},
- {id:'maroon',name:'মেরুন',c1:'#A62650',c2:'#5E1229',meta:'#8B1E3F'},
- {id:'pink',name:'গোলাপি',c1:'#E93B85',c2:'#A30E4C',meta:'#D91668'}
+ {id:'green',name:'সবুজ',c1:'#0E7A5A',c2:'#084C38',meta:'#0B6B4F',metaDark:'#1B8A64'},
+ {id:'navy',name:'নেভি নীল',c1:'#1B5A9E',c2:'#0C2F55',meta:'#14467C',metaDark:'#2E7CC4'},
+ {id:'teal',name:'টিল',c1:'#149588',c2:'#084F49',meta:'#0F766E',metaDark:'#1FA79B'},
+ {id:'maroon',name:'মেরুন',c1:'#A62650',c2:'#5E1229',meta:'#8B1E3F',metaDark:'#C2436B'},
+ {id:'pink',name:'গোলাপি',c1:'#E93B85',c2:'#A30E4C',meta:'#D91668',metaDark:'#F0458C'}
 ];
 function curColorTheme(){try{return localStorage.getItem('kg_color_theme')||'green';}catch(e){return 'green';}}
 function themeCardsHTML(){
@@ -1524,10 +1598,17 @@ function themeCardsHTML(){
 function fillThemeGrids(){
   var a=document.getElementById('themeGridSheet');if(a)a.innerHTML=themeCardsHTML();
   var b=document.getElementById('themeGridMe');if(b)b.innerHTML=themeCardsHTML();
+  var c=document.getElementById('themeGridDrawer');if(c)c.innerHTML=themeCardsHTML();
 }
 function applyColorThemeMeta(id){
   var t=COLOR_THEMES.filter(function(x){return x.id===id;})[0]||COLOR_THEMES[0];
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t.meta);
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  var col=dark?(t.metaDark||t.meta):t.meta;
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',col);
+  /* Android অ্যাপে native bridge থাকলে status bar-এর রঙও বদলাবে।
+     বর্তমান APK (v1.3)-তে bridge নেই — রঙ native code-এ গোলাপি বসানো,
+     তাই অ্যাপে status bar বদলাতে নতুন APK লাগবে (bridge যোগ করে)। */
+  try{if(window.KhedmotAndroid&&window.KhedmotAndroid.setStatusBarColor)window.KhedmotAndroid.setStatusBarColor(col);}catch(e){}
 }
 function setColorTheme(id){
   if(id==='green')document.documentElement.removeAttribute('data-color-theme');
@@ -1537,6 +1618,45 @@ function setColorTheme(id){
   var t=COLOR_THEMES.filter(function(x){return x.id===id;})[0];
   toast('থিম বদলে গেছে — '+(t?t.name:''));
 }
+/* ---------- মেনু ড্রয়ার ---------- */
+var DRAWER_PUSHED=false,DRAWER_SUPPRESS_POP=false;
+function drawerMenuHTML(){
+  function item(icon,label,onclick){
+    return '<button class="dr-item" onclick="'+onclick+'"><span class="dic">'+ic(icon,18)+'</span>'+label+'<span class="arr">›</span></button>';
+  }
+  function go(hash){return "closeDrawer();location.hash='"+hash+"'";}
+  var h=item('book','হিদায়াহ',go('#/hidayah'))
+    +item('user','আমার পোস্ট',go('#/me'))
+    +item('bookmark','সেভ করা পোস্ট',go('#/saved'))
+    +item('bell','জেলা ফলো / নোটিফিকেশন',go('#/notify'));
+  if(!INAPP)h+='<a class="dr-item" style="text-decoration:none" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" onclick="closeDrawer()"><span class="dic">'+ic('mobile',18)+'</span>অ্যাপ ডাউনলোড<span class="arr">›</span></a>';
+  h+='<div class="dr-div"></div>'
+    +item('info','আমাদের সম্পর্কে',go('#/about'))
+    +item('phone','যোগাযোগ',go('#/contact'))
+    +item('file','ব্যবহারের শর্ত',go('#/terms'))
+    +item('shield','গোপনীয়তা নীতি',go('#/privacy'));
+  return h;
+}
+function openDrawer(){
+  fillThemeGrids();
+  var m=document.getElementById('drawerMenu');if(m)m.innerHTML=drawerMenuHTML();
+  var w=document.getElementById('drawerwrap');w.classList.add('open');w.setAttribute('aria-hidden','false');
+  document.body.classList.add('drawer-open');
+  try{history.pushState({kgDrawer:1},'');DRAWER_PUSHED=true;}catch(e){DRAWER_PUSHED=false;}
+}
+function closeDrawer(fromPop){
+  var w=document.getElementById('drawerwrap');
+  if(!w.classList.contains('open'))return;
+  w.classList.remove('open');w.setAttribute('aria-hidden','true');
+  document.body.classList.remove('drawer-open');
+  if(DRAWER_PUSHED&&!fromPop){DRAWER_SUPPRESS_POP=true;try{history.back();}catch(e){}}
+  DRAWER_PUSHED=false;
+}
+window.addEventListener('popstate',function(){
+  if(DRAWER_SUPPRESS_POP){DRAWER_SUPPRESS_POP=false;return;}
+  if(document.getElementById('drawerwrap').classList.contains('open'))closeDrawer(true);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
 function openThemeSheet(){fillThemeGrids();document.getElementById('themesheet').classList.add('open');}
 function closeThemeSheet(){document.getElementById('themesheet').classList.remove('open');}
 /* ---------- ডার্ক মোড ---------- */
@@ -1544,7 +1664,7 @@ function toggleTheme(){
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
   if(dark){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('kg_theme','light');}catch(e){}}
   else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('kg_theme','dark');}catch(e){}}
-  syncThemeBtn();
+  syncThemeBtn();applyColorThemeMeta(curColorTheme());
 }
 function syncThemeBtn(){
   var b=document.getElementById('themeBtn');if(!b)return;
@@ -1565,7 +1685,7 @@ function syncThemeBtn(){
     await loadData();
     computeNewNotifs();
     countVisit();
-    render();
+    renderKeepScroll();
     registerSW();
   })();
 })();
