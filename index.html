@@ -111,6 +111,8 @@ main{max-width:680px;margin:0 auto;padding:11px 12px 8px}
 .chip{flex:none;background:#fff;border:1.5px solid var(--pink-soft);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:.84rem;min-height:38px}
 .chip.on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:bold}
 .chips.lbl{flex-wrap:wrap;overflow:visible}
+.chips.fchips{gap:5px;padding:5px 2px 1px}
+.chips.fchips .chip{padding:3px 9px;font-size:.76rem;min-height:28px;border-width:1px}
 select.sel{width:100%;border:1.5px solid var(--pink-soft);border-radius:10px;padding:9px 11px;background:#fff;min-height:44px;outline:none}
 select.sel:focus{border-color:var(--pink)}
 .card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px 11px;margin:9px 0;box-shadow:0 1px 2px rgba(20,35,28,.05)}
@@ -267,6 +269,26 @@ h2.sec{margin:16px 0 4px;padding-left:9px;border-left:4px solid var(--gold);line
 .homeduacard .hd-txt b{display:block;font-size:.9rem}
 .homeduacard .hd-txt .arabic{display:block;font-size:1.12rem;text-align:right;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7;max-width:100%}
 .homeduacard .hd-go{flex:none;font-weight:bold}
+/* ===== হোম: হিদায়াহ আইকনিক নামাজ কার্ড (মালিকের নমুনা 2026-12-26) ===== */
+.hpcard{position:relative;overflow:hidden;margin-top:11px;border-radius:16px;color:#fff;background:linear-gradient(118deg,#063B36 0%,#0A5C50 52%,rgba(var(--primary-rgb),.94) 130%);box-shadow:0 4px 16px rgba(6,59,54,.35);border-bottom:3px solid var(--gold)}
+.hpcard .hp-sil{position:absolute;right:-6px;bottom:-4px;opacity:.10;pointer-events:none}
+.hpcard .hp-cres{position:absolute;top:10px;right:14px;opacity:.85;pointer-events:none}
+.hpcard .hp-in{position:relative;display:flex;align-items:stretch;padding:13px 14px 12px}
+.hpcard .hp-left{flex:1.05;text-align:center;padding-right:12px;min-width:0}
+.hpcard .hp-arc{display:block;margin:0 auto -34px;width:138px;height:78px}
+.hpcard .hp-name{font-family:var(--font-head);font-weight:700;font-size:1.22rem;line-height:1.25;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.hpcard .hp-lbl{font-size:.78rem;opacity:.92;margin-top:1px}
+.hpcard .hp-count{font-family:var(--font-head);font-weight:700;font-size:1.62rem;line-height:1.25;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hpcard .hp-div{width:1px;background:rgba(255,255,255,.28);margin:4px 0}
+.hpcard .hp-right{flex:1;padding-left:14px;display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0}
+.hpcard .hp-row{display:flex;align-items:center;gap:8px;font-size:.86rem;line-height:1.35}
+.hpcard .hp-row .ic{opacity:.95}
+.hpcard .hp-row b{font-weight:bold}
+.hpcard button.hp-city{color:#fff;text-align:left;font-size:.86rem;display:flex;align-items:center;gap:8px;padding:2px 0;min-height:24px}
+.hpcard .hp-sun{font-size:.74rem;white-space:nowrap;opacity:.94;border-top:1px solid rgba(255,255,255,.22);padding-top:6px}
+.hpcard .hp-msg{position:relative;padding:20px 14px;text-align:center;font-size:.88rem}
+@media(max-width:380px){.hpcard .hp-count{font-size:1.42rem}.hpcard .hp-name{font-size:1.1rem}.hpcard .hp-row,.hpcard button.hp-city{font-size:.8rem}.hpcard .hp-arc{width:118px}}
+
 @media(max-width:400px){nav button{font-size:.7rem;padding:7px 0 9px}nav button .ic svg{width:21px;height:21px}nav button.post .ic{width:38px;height:38px}}
 
 /* ===== মেনু ড্রয়ার (মালিকের নির্দেশ 2026-12-26) ===== */
@@ -497,6 +519,7 @@ menu:'<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
 x:'<path d="M18 6 6 18M6 6l12 12"/>',
 shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/>',
 file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'
 };
 function ic(n,sz){sz=sz||17;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;flex:none">'+(ICONS[n]||'')+'</svg>';}
@@ -645,10 +668,10 @@ function matchJob(j){
   return true;
 }
 function chipsHTML(){
-  var h='<div class="chips">';
+  var h='<div class="chips fchips">';
   h+='<button class="chip'+(F.org===''?' on':'')+'" onclick="setF(\'org\',\'\')">সব</button>';
   ORG_TYPES.forEach(function(t){h+='<button class="chip'+(F.org===t?' on':'')+'" onclick="setF(\'org\',\''+t+'\')">'+t+'</button>';});
-  h+='</div><div class="chips lbl">';
+  h+='</div><div class="chips lbl fchips">';
   h+='<button class="chip'+(F.post===''?' on':'')+'" onclick="setF(\'post\',\'\')">সব পদ</button>';
   POST_CATS.forEach(function(c){h+='<button class="chip'+(F.post===c.id?' on':'')+'" onclick="setF(\'post\',\''+c.id+'\')">'+c.label+'</button>';});
   h+='</div>';
@@ -676,6 +699,126 @@ function todayStripHTML(){
   var sub=n>0?('মোট '+bn(total)+'টা লাইভ পোস্ট — প্রতিদিন নতুন খেদমত যোগ হচ্ছে'):'প্রতিদিন নতুন খেদমত যোগ হচ্ছে — আবার এসে দেখুন';
   return '<div class="todaystrip"><div class="ts-ic">'+ic('mega',20)+'</div><div class="ts-txt"><b>'+head+'</b><span class="ts-sub">'+sub+'</span></div></div>';
 }
+
+/* ---------- হোম: হিদায়াহ আইকনিক নামাজ কার্ড ---------- */
+var HP_TIMER=null,HP_DATA=null,HP_CITY=null;
+var HP_CITIES=['ঢাকা','চট্টগ্রাম','সিলেট','রাজশাহী','খুলনা','বরিশাল','রংপুর','ময়মনসিংহ'];
+var HP_HIJRI_MONTHS=['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জুমাদাল উলা','জুমাদাল আখিরা','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+function hpCity(){var c='ঢাকা';try{c=localStorage.getItem('kg_prayer_city')||'ঢাকা';}catch(e){}return HP_CITIES.indexOf(c)>=0?c:'ঢাকা';}
+function hpBangla(d){
+  var ML=[31,31,31,31,31,31,30,30,30,30,29,30];
+  var MN=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+  var gy=d.getFullYear(),start=new Date(gy,3,14),base,by;
+  if(d>=start){by=gy-593;base=start;}else{by=gy-594;base=new Date(gy-1,3,14);}
+  var ml=ML.slice(),fy=base.getFullYear()+1;
+  if((fy%4===0&&fy%100!==0)||fy%400===0)ml[10]=30;
+  var idx=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-base)/86400000),mi=0;
+  while(idx>=ml[mi]){idx-=ml[mi];mi++;}
+  return bn(idx+1)+' '+MN[mi];
+}
+function hpDatesHTML(hijri){
+  var now=new Date();
+  var wd=['রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি'][now.getDay()];
+  var gm=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'][now.getMonth()];
+  var hj=hijri?(bn(hijri.day)+' '+HP_HIJRI_MONTHS[hijri.month-1]):'…';
+  return '<div class="hp-row">'+ic('cal',16)+'<span><b>'+wd+', '+hj+'</b><br>'+bn(now.getDate())+' '+gm+', '+hpBangla(now)+'</span></div>';
+}
+function homePrayerHTML(){
+  return '<div class="hpcard" id="homePrayer"><div class="hp-msg">নামাজের সময় আনা হচ্ছে…</div></div>';
+}
+function hpTimeDate(t,addDays){
+  var p=String(t).split(':'),d=new Date();
+  d.setHours(parseInt(p[0],10),parseInt(p[1],10),0,0);
+  if(addDays)d.setDate(d.getDate()+addDays);
+  return d;
+}
+function hpPeriod(times){
+  var now=new Date();
+  var fajr=hpTimeDate(times.Fajr),sun=hpTimeDate(times.Sunrise),dhu=hpTimeDate(times.Dhuhr),
+      asr=hpTimeDate(times.Asr),mag=hpTimeDate(times.Maghrib),isha=hpTimeDate(times.Isha);
+  if(now<fajr)return{name:'তাহাজ্জুদ',start:hpTimeDate(times.Isha,-1),end:fajr};
+  if(now<sun)return{name:'ফজর',start:fajr,end:sun};
+  if(now<dhu)return{name:'চাশত',start:sun,end:dhu};
+  if(now<asr)return{name:'যোহর',start:dhu,end:asr};
+  if(now<mag)return{name:'আসর',start:asr,end:mag};
+  if(now<isha)return{name:'মাগরিব',start:mag,end:isha};
+  return{name:'তাহাজ্জুদ',start:isha,end:hpTimeDate(times.Fajr,1)};
+}
+function hpSilhouette(){
+  return '<svg class="hp-sil" width="170" height="86" viewBox="0 0 170 86" fill="#fff" aria-hidden="true"><path d="M118 86V52c0-10 8-14 12-24 4 10 12 14 12 24v34z"/><rect x="126" y="16" width="8" height="10" rx="4"/><path d="M52 86V60c0-8 6-11 9-19 3 8 9 11 9 19v26z"/><rect x="86" y="34" width="7" height="52"/><path d="M82 34h15l-7.5-12z"/><rect x="18" y="44" width="6" height="42"/><path d="M15 44h12l-6-10z"/><rect x="0" y="80" width="170" height="6"/></svg>'
+    +'<svg class="hp-cres" width="22" height="22" viewBox="0 0 24 24" fill="#FFE9A8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11z"/></svg>';
+}
+function hpRender(){
+  var box=document.getElementById('homePrayer');if(!box||!HP_DATA)return;
+  var times=HP_DATA,per=hpPeriod(times);
+  box.innerHTML=hpSilhouette()
+    +'<div class="hp-in"><div class="hp-left">'
+    +'<svg class="hp-arc" viewBox="0 0 150 84" aria-hidden="true"><path d="M14,80 A61,61 0 0 1 136,80" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="6" stroke-linecap="round" pathLength="100"/><path id="hpArcFg" d="M14,80 A61,61 0 0 1 136,80" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><circle id="hpArcDot" r="4.5" fill="#F2C14E" cx="14" cy="80"/></svg>'
+    +'<div class="hp-name" id="hpName">'+per.name+'</div>'
+    +'<div class="hp-lbl">শেষ হতে বাকি</div>'
+    +'<div class="hp-count" id="hpCount">--:--:--</div></div>'
+    +'<div class="hp-div"></div><div class="hp-right">'
+    +hpDatesHTML(times.hijri)
+    +'<button class="hp-city" onclick="hpCycleCity()" title="শহর বদলাতে চাপুন">'+ic('pin',16)+'<span>'+esc(HP_CITY)+'</span></button>'
+    +'<div class="hp-row hp-sun">'+ic('sun',14)+'<span>সূর্যোদয় '+hidFmtTime(times.Sunrise)+' | সূর্যাস্ত '+hidFmtTime(times.Maghrib)+'</span></div>'
+    +'</div></div>';
+  hpTick();
+}
+function hpTick(){
+  var box=document.getElementById('homePrayer');
+  if(!box){if(HP_TIMER){clearInterval(HP_TIMER);HP_TIMER=null;}return;}
+  if(!HP_DATA)return;
+  var now=new Date(),per=hpPeriod(HP_DATA);
+  var nameEl=document.getElementById('hpName');
+  if(nameEl&&nameEl.textContent!==per.name){hpRender();return;}
+  var diff=Math.max(0,Math.floor((per.end-now)/1000));
+  var hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;
+  var pad=function(n){return (n<10?'0':'')+n;};
+  var c=document.getElementById('hpCount');
+  if(c)c.textContent=bn(pad(hh))+':'+bn(pad(mm))+':'+bn(pad(ss));
+  var frac=Math.min(1,Math.max(0,(now-per.start)/(per.end-per.start)));
+  var fg=document.getElementById('hpArcFg');
+  if(fg)fg.setAttribute('stroke-dasharray',(frac*100).toFixed(1)+' 100');
+  var dot=document.getElementById('hpArcDot');
+  if(dot){var th=Math.PI*(1-frac);dot.setAttribute('cx',(75+61*Math.cos(th)).toFixed(1));dot.setAttribute('cy',(80-61*Math.sin(th)).toFixed(1));}
+}
+function hpLoad(city){
+  HP_CITY=city;
+  var box=document.getElementById('homePrayer');if(!box)return;
+  var today=dhakaDay(new Date().toISOString());
+  var key='kg_prayer_'+city+'_'+today;
+  try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&c.hijri){HP_DATA=c;hpRender();return;}}catch(e){}
+  box.innerHTML='<div class="hp-msg">নামাজের সময় আনা হচ্ছে…</div>';
+  var co=(typeof HID_CITIES!=='undefined'&&HID_CITIES[city])||[23.8103,90.4125];
+  var parts=today.split('-'),dd=parts[2]+'-'+parts[1]+'-'+parts[0];
+  fetch('https://api.aladhan.com/v1/timings/'+dd+'?latitude='+co[0]+'&longitude='+co[1]+'&method=1&school=1')
+    .then(function(r){return r.json();})
+    .then(function(j){
+      var t=j.data.timings,times={};
+      ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha','Lastthird','Midnight'].forEach(function(k){if(t[k])times[k]=t[k].split(' ')[0];});
+      times.hijri={day:j.data.date.hijri.day,month:j.data.date.hijri.month.number,year:j.data.date.hijri.year};
+      try{localStorage.setItem(key,JSON.stringify(times));}catch(e){}
+      if(HP_CITY!==city)return;
+      HP_DATA=times;hpRender();
+    })
+    .catch(function(){
+      var b=document.getElementById('homePrayer');
+      if(b)b.innerHTML='<div class="hp-msg">ইন্টারনেট সংযোগ না থাকায় নামাজের সময় আনা যায়নি।</div>';
+    });
+}
+function hpCycleCity(){
+  var i=HP_CITIES.indexOf(hpCity());
+  var next=HP_CITIES[(i+1)%HP_CITIES.length];
+  try{localStorage.setItem('kg_prayer_city',next);}catch(e){}
+  hpLoad(next);
+}
+function startHomePrayer(){
+  if(HP_TIMER){clearInterval(HP_TIMER);HP_TIMER=null;}
+  if(!document.getElementById('homePrayer'))return;
+  hpLoad(hpCity());
+  HP_TIMER=setInterval(hpTick,1000);
+}
+
 function toggleDistrict(d){F.district=(F.district===d)?'':d;try{localStorage.setItem('kg_district',F.district);}catch(e){}renderKeepScroll();}
 function districtChipsHTML(){
   var counts={};
@@ -709,6 +852,7 @@ function viewHome(){
     +'<div class="stat"><b>'+bn(CANDS.filter(freshPost).length)+'+</b><span>খেদমত প্রার্থী</span></div>'
     +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
     +todayStripHTML()
+    +homePrayerHTML()
     +notifBannerHTML()+notifEntryHTML()
     +matchSectionHTML()
     +(INAPP?'':'<a id="dlAppBtn" onclick="dlAppClick()" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(20,35,28,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a><div id="dlFallback" style="display:none;text-align:center;margin-top:8px;font-size:.86rem"><a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest" target="_blank" rel="noopener" style="font-weight:bold;text-decoration:underline">ডাউনলোড শুরু না হলে এখানে চাপুন</a></div>')
@@ -728,6 +872,7 @@ function viewHome(){
     +'</div><button class="btn ghost block" style="margin-top:12px" onclick="location.hash=\'#/cands\'">সব প্রার্থী দেখুন →</button>';
   $('#app').innerHTML=h;
   startHeroSlides();
+  startHomePrayer();
 }
 var heroTimer=null;
 function startHeroSlides(){
@@ -1517,7 +1662,8 @@ function hidLoadPrayer(city){
     .then(function(r){return r.json();})
     .then(function(j){
       var t=j.data.timings,times={};
-      ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){times[k]=t[k].split(' ')[0];});
+      ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha','Lastthird','Midnight'].forEach(function(k){if(t[k])times[k]=t[k].split(' ')[0];});
+      times.hijri={day:j.data.date.hijri.day,month:j.data.date.hijri.month.number,year:j.data.date.hijri.year};
       try{localStorage.setItem(key,JSON.stringify(times));}catch(e){}
       var b=document.getElementById('hidPrayer');if(b)b.innerHTML=hidPrayerHTML(city,times);
     })
