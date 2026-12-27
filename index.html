@@ -159,6 +159,14 @@ input.inp:focus,textarea.inp:focus{border-color:var(--pink)}
 .tabs{display:flex;background:var(--pink-soft);border-radius:11px;padding:4px;gap:4px;margin-bottom:6px}
 .tabs button{flex:1;border-radius:9px;padding:9px 6px;font-size:.9rem;color:var(--pink-dark)}
 .tabs button.on{background:#fff;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.logintabs{background:var(--pink-bg);border:1.5px solid var(--pink-soft);border-radius:14px;padding:5px;gap:5px;margin:2px 0 14px}
+.logintabs button{border-radius:10px;padding:11px 6px;font-size:.94rem;color:var(--muted);font-weight:bold;transition:background .2s,color .2s,box-shadow .2s}
+.logintabs button.on{background:var(--pink);color:#fff;box-shadow:0 3px 10px rgba(var(--primary-rgb),.35)}
+.authmsg{background:var(--pink-bg);border:1.5px solid var(--pink-soft);color:var(--pink-dark);border-radius:11px;padding:10px 12px;font-size:.88rem;line-height:1.55;margin:0 0 12px}
+[data-theme="dark"] .authmsg{color:var(--accent-ink)}
+.authswitch{text-align:center;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.authswitch button{color:var(--pink);font-weight:bold;padding:4px 2px}
+[data-theme="dark"] .authswitch button{color:var(--accent-ink)}
 .empty{text-align:center;color:var(--muted);padding:28px 14px;font-size:.92rem;line-height:1.6}
 .empty .big{display:block;margin-bottom:8px;line-height:1}
 h2.sec{font-size:1.05rem;margin:12px 0 3px}
@@ -674,22 +682,46 @@ async function syncProfile(name,mob){
   }catch(e){}
 }
 var PROFILE=null;
-async function doLogin(name,mob){
+async function trySignIn(mob){
+  var r=await SB.auth.signInWithPassword({email:mob+'@hidayah.app',password:'HID-'+mob+'-sync-2026'});
+  if(!r.error&&r.data&&r.data.user)return r.data.user;
+  var ro=await SB.auth.signInWithPassword({email:mob+'@khedmot.app',password:'KHEDMOT-'+mob+'-sync-2026'});
+  if(!ro.error&&ro.data&&ro.data.user)return ro.data.user;
+  return null;
+}
+function validLoginMob(mob){return /^01[3-9]\d{8}$/.test(mob);}
+async function doLoginExisting(mob){
   mob=normMobile(mob);
-  if(!/^01[3-9]\d{8}$/.test(mob))return{ok:false,msg:'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (০১ দিয়ে শুরু)।'};
+  if(!validLoginMob(mob))return{ok:false,msg:'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (০১ দিয়ে শুরু)।'};
+  if(!SB||DEMO)return{ok:false,msg:'সার্ভার এখনো চালু হয়নি — শীঘ্রই আসছে।'};
+  try{
+    var u=await trySignIn(mob);
+    if(u){USER=u;await syncProfile('',mob);return{ok:true};}
+    return{ok:false,notFound:true,msg:'এই নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি। নম্বর ঠিক থাকলে নাম দিয়ে নতুন অ্যাকাউন্ট খুলুন।'};
+  }catch(e){return{ok:false,msg:'লগইন করা যাচ্ছে না — ইন্টারনেট সংযোগ দেখুন।'};}
+}
+async function doSignup(name,mob){
+  name=(name||'').trim();mob=normMobile(mob);
+  if(!name)return{ok:false,msg:'আপনার নাম লিখুন।'};
+  if(!validLoginMob(mob))return{ok:false,msg:'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (০১ দিয়ে শুরু)।'};
   if(!SB||DEMO)return{ok:false,msg:'সার্ভার এখনো চালু হয়নি — শীঘ্রই আসছে।'};
   var email=mob+'@hidayah.app',pw='HID-'+mob+'-sync-2026';
   try{
-    var r=await SB.auth.signInWithPassword({email:email,password:pw});
-    if(!r.error&&r.data&&r.data.user){USER=r.data.user;await syncProfile(name,mob);return{ok:true};}
-    var ro=await SB.auth.signInWithPassword({email:mob+'@khedmot.app',password:'KHEDMOT-'+mob+'-sync-2026'});
-    if(!ro.error&&ro.data&&ro.data.user){USER=ro.data.user;await syncProfile(name,mob);return{ok:true};}
-    var su=await SB.auth.signUp({email:email,password:pw,options:{data:{display_name:name||''}}});
-    if(su.error)return{ok:false,msg:'লগইন করা যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।'};
-    if(su.data&&su.data.user){USER=su.data.user;}
-    else{var r2=await SB.auth.signInWithPassword({email:email,password:pw});if(r2.error||!(r2.data&&r2.data.user))return{ok:false,msg:'এখন লগইন করা যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।'};USER=r2.data.user;}
+    var existing=await trySignIn(mob);
+    if(existing)return{ok:false,exists:true,msg:'এই নম্বরে আগেই অ্যাকাউন্ট আছে — শুধু মোবাইল নম্বর দিলেই লগইন হবে।'};
+    var su=await SB.auth.signUp({email:email,password:pw,options:{data:{display_name:name}}});
+    if(su.error){
+      if(/already|registered|exists/i.test(su.error.message||''))return{ok:false,exists:true,msg:'এই নম্বরে আগেই অ্যাকাউন্ট আছে — শুধু মোবাইল নম্বর দিলেই লগইন হবে।'};
+      return{ok:false,msg:'অ্যাকাউন্ট খোলা যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।'};
+    }
+    if(su.data&&su.data.session&&su.data.user){USER=su.data.user;}
+    else{
+      var r2=await SB.auth.signInWithPassword({email:email,password:pw});
+      if(r2.error||!(r2.data&&r2.data.user))return{ok:false,exists:true,msg:'এই নম্বরে আগেই অ্যাকাউন্ট আছে — শুধু মোবাইল নম্বর দিলেই লগইন হবে।'};
+      USER=r2.data.user;
+    }
     await syncProfile(name,mob);return{ok:true};
-  }catch(e){return{ok:false,msg:'লগইন করা যাচ্ছে না — ইন্টারনেট সংযোগ দেখুন।'};}
+  }catch(e){return{ok:false,msg:'অ্যাকাউন্ট খোলা যাচ্ছে না — ইন্টারনেট সংযোগ দেখুন।'};}
 }
 async function doLogout(){try{if(SB)await SB.auth.signOut();}catch(e){}USER=null;toast('লগআউট হয়েছে');location.hash='#/';render();}
 
@@ -1319,22 +1351,46 @@ async function submitCand(edit,btn){
 }
 
 /* ---------- লগইন ভিউ ---------- */
+var LOGIN_TAB='login',LOGIN_NAME='',LOGIN_MOB='',LOGIN_MSG='';
+function switchLoginTab(tab){
+  var n=document.getElementById('l_name'),m=document.getElementById('l_mob');
+  if(n)LOGIN_NAME=n.value;if(m)LOGIN_MOB=m.value;
+  LOGIN_TAB=tab;LOGIN_MSG='';viewLogin();
+  var f=document.getElementById(tab==='signup'&&!LOGIN_NAME?'l_name':'l_mob');if(f)f.focus();
+}
 function viewLogin(){
   if(USER){location.hash='#/me';return;}
-  var h='<h2 class="sec">'+ic('user',18)+' লগইন / অ্যাকাউন্ট খুলুন</h2><div class="card">'
-    +'<p style="line-height:1.6;color:var(--muted)">নাম ও মোবাইল নম্বর দিলেই লগইন হবে — হিদায়াহ অ্যাপের একই অ্যাকাউন্ট, একই নম্বরে দুই জায়গাতেই চলবে। কোনো পাসওয়ার্ড মনে রাখতে হবে না।</p>'
-    +fld('আপনার নাম (নতুন অ্যাকাউন্টের জন্য)','l_name',UNAME,'যেমন: মোঃ আব্দুল্লাহ')
-    +fld('মোবাইল নম্বর *','l_mob','','যেমন: ০১৭১২৩৪৫৬৭৮','inputmode="numeric" maxlength="11"')
-    +'<button class="btn block" style="margin-top:16px" onclick="doLoginUI()">লগইন করুন →</button>'
+  var signup=LOGIN_TAB==='signup';
+  var h='<h2 class="sec">'+ic('user',18)+' '+(signup?'নতুন অ্যাকাউন্ট খুলুন':'লগইন করুন')+'</h2><div class="card">'
+    +'<div class="tabs logintabs" role="tablist">'
+    +'<button role="tab" aria-selected="'+(!signup)+'" class="'+(!signup?'on':'')+'" onclick="switchLoginTab(\'login\')">লগইন করুন</button>'
+    +'<button role="tab" aria-selected="'+signup+'" class="'+(signup?'on':'')+'" onclick="switchLoginTab(\'signup\')">নতুন অ্যাকাউন্ট খুলুন</button></div>'
+    +(LOGIN_MSG?'<div class="authmsg">'+ic('info',14)+' '+esc(LOGIN_MSG)+'</div>':'')
+    +(signup
+      ?'<p style="line-height:1.6;color:var(--muted)">প্রথমবার হলে নাম ও মোবাইল নম্বর দিয়ে অ্যাকাউন্ট খুলুন — হিদায়াহ অ্যাপের একই অ্যাকাউন্ট হবে, একই নম্বরে দুই জায়গাতেই চলবে। কোনো পাসওয়ার্ড মনে রাখতে হবে না।</p>'
+       +fld('আপনার নাম *','l_name',LOGIN_NAME||UNAME,'যেমন: মোঃ আব্দুল্লাহ','autocomplete="name" onkeydown="if(event.key===\'Enter\')doLoginUI()"')
+       +fld('মোবাইল নম্বর *','l_mob',LOGIN_MOB,'যেমন: ০১৭১২৩৪৫৬৭৮','inputmode="numeric" maxlength="11" autocomplete="tel" onkeydown="if(event.key===\'Enter\')doLoginUI()"')
+       +'<button class="btn block" id="l_btn" style="margin-top:16px" onclick="doLoginUI(this)">নতুন অ্যাকাউন্ট খুলুন →</button>'
+       +'<div class="authswitch">আগে থেকেই অ্যাকাউন্ট আছে? <button onclick="switchLoginTab(\'login\')">লগইন করুন</button></div>'
+      :'<p style="line-height:1.6;color:var(--muted)">আগে থেকে অ্যাকাউন্ট থাকলে শুধু মোবাইল নম্বর দিলেই লগইন হবে — হিদায়াহ অ্যাপের একই অ্যাকাউন্ট, কোনো পাসওয়ার্ড লাগবে না।</p>'
+       +fld('মোবাইল নম্বর *','l_mob',LOGIN_MOB,'যেমন: ০১৭১২৩৪৫৬৭৮','inputmode="numeric" maxlength="11" autocomplete="tel" onkeydown="if(event.key===\'Enter\')doLoginUI()"')
+       +'<button class="btn block" id="l_btn" style="margin-top:16px" onclick="doLoginUI(this)">লগইন করুন →</button>'
+       +'<div class="authswitch">অ্যাকাউন্ট নেই? <button onclick="switchLoginTab(\'signup\')">নতুন অ্যাকাউন্ট খুলুন</button></div>')
     +(DEMO?'<div class="notice">'+ic('info',14)+' প্রিভিউ মোডে লগইন বন্ধ আছে — সার্ভার চালু হলেই কাজ করবে।</div>':'')
     +'</div>';
   $('#app').innerHTML=h;
 }
-async function doLoginUI(){
-  var btn=event.target;btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
-  var r=await doLogin(v('l_name'),v('l_mob'));
-  if(r.ok){toast('স্বাগতম! লগইন হয়েছে');location.hash='#/me';render();}
-  else{toast(r.msg);btn.disabled=false;btn.textContent='লগইন করুন →';}
+async function doLoginUI(btn){
+  btn=btn||document.getElementById('l_btn');
+  var signup=LOGIN_TAB==='signup';
+  LOGIN_NAME=v('l_name');LOGIN_MOB=v('l_mob');
+  if(btn){btn.disabled=true;btn.textContent='অপেক্ষা করুন…';}
+  var r=signup?await doSignup(LOGIN_NAME,LOGIN_MOB):await doLoginExisting(LOGIN_MOB);
+  if(r.ok){LOGIN_MSG='';toast(signup?'স্বাগতম! অ্যাকাউন্ট খোলা হয়েছে':'স্বাগতম! লগইন হয়েছে');location.hash='#/me';render();return;}
+  if(r.notFound){LOGIN_TAB='signup';LOGIN_MSG=r.msg;viewLogin();var f=document.getElementById('l_name');if(f)f.focus();return;}
+  if(r.exists){LOGIN_TAB='login';LOGIN_MSG=r.msg;viewLogin();var f2=document.getElementById('l_mob');if(f2)f2.focus();return;}
+  toast(r.msg);
+  if(btn){btn.disabled=false;btn.textContent=signup?'নতুন অ্যাকাউন্ট খুলুন →':'লগইন করুন →';}
 }
 
 /* ---------- আমার (প্রোফাইল / আমার পোস্ট / সেভ করা) ---------- */
