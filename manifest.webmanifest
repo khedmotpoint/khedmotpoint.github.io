@@ -1,0 +1,16 @@
+{
+  "name": "খেদমত পয়েন্ট — মসজিদ মাদ্রাসার খেদমতের ফ্রি প্ল্যাটফর্ম",
+  "short_name": "খেদমত পয়েন্ট",
+  "description": "মসজিদ ও মাদ্রাসার জন্য সম্পূর্ণ ফ্রি খেদমত প্ল্যাটফর্ম। নম্বর দেখতে কোনো টাকা লাগে না — কোনো প্রিমিয়াম নেই।",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7FAF8",
+  "theme_color": "#0B6B4F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

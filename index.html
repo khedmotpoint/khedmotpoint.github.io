@@ -1,4 +1,17 @@
 <!DOCTYPE html>
+<!--
+  খেদমত পয়েন্ট (Khedmot Point) — single-file web app. Developer handover: DEVELOPER.md
+  Structure of this file:
+    HEAD    meta/OG/manifest, fonts, ALL CSS (themes, dark mode, components, polish layers)
+    BODY    header, #app (views render here), footer, bottom tab bar, drawer, toast,
+            back-to-top button, offline bar
+    SCRIPTS Supabase client (CDN), then app logic in commented sections:
+            state -> icons -> data load -> login -> cards -> retention pack -> views
+            (home/jobs/detail/cands/post/me) -> notifications -> matching/weekly-best
+            -> Hidayah (duas/hadith/prayer) -> router -> pull-to-refresh -> themes/drawer
+  Rules: headlines Hind Siliguri, body SolaimanLipi, Arabic Amiri; classic line icons
+  (no emoji icons); no new hadiya display/filter; notification page v2 stays as-is.
+-->
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
@@ -9,6 +22,15 @@
 <meta property="og:title" content="খেদমত পয়েন্ট — মসজিদ মাদ্রাসার খেদমতের ফ্রি প্ল্যাটফর্ম">
 <meta property="og:description" content="সম্পূর্ণ ফ্রি খেদমত প্ল্যাটফর্ম। নম্বর দেখতে কোনো টাকা লাগে না — কোনো প্রিমিয়াম নেই।">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://khedmotpoint.github.io/">
+<meta property="og:image" content="https://khedmotpoint.github.io/hero1.webp">
+<meta property="og:locale" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="খেদমত পয়েন্ট">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B6B4F'/%3E%3Cpath d='M32 12c4 5 10 7 10 14v14H22V26c0-7 6-9 10-14z' fill='%23fff'/%3E%3Crect x='29' y='6' width='6' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://diyqsmjrzyczcfkstqpy.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -113,7 +135,7 @@ main{max-width:680px;margin:0 auto;padding:11px 12px 8px}
 .btn:disabled{opacity:.55}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;background:#fff;border:1.5px solid var(--pink-soft);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:.84rem;min-height:38px}
+.chip{flex:none;background:#fff;border:1.5px solid var(--pink-soft);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:.84rem;min-height:40px}
 .chip.on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:bold}
 .chips.lbl{flex-wrap:wrap;overflow:visible}
 .chips.fchips{gap:5px;padding:5px 2px 1px}
@@ -181,7 +203,6 @@ footer b{color:var(--pink)}
 .profilehead{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center;margin:9px 0}
 .minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .minirow .btn{flex:1;min-width:100px}
-.divider{height:1px;background:var(--line);margin:16px 0}
 @media(max-width:380px){.cgrid{grid-template-columns:1fr 1fr}.detailrow .k{width:100px}}
 .bellbtn{margin-left:auto;position:relative;width:38px;height:38px;flex:none;background:rgba(255,255,255,.16);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
 .bellbtn .bdg{position:absolute;top:-6px;right:-6px;background:#E41E3F;color:#fff;font-size:.62rem;font-weight:bold;border-radius:99px;padding:1px 6px;border:2px solid var(--pink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
@@ -218,9 +239,6 @@ footer b{color:var(--pink)}
 .permnote{font-size:.78rem;color:var(--muted);margin-top:12px;line-height:1.5}
 
 /* ---------- নোটিফিকেশন ফিড (2026-12-30, ক্লাসিক আইকন) ---------- */
-.nfeedhead{display:flex;align-items:center;margin:14px 0 8px}
-.nfeedhead h2.sec{margin:0}
-.nfeedhead .allread{margin-left:auto;color:var(--pink);font-size:.82rem;font-weight:bold;display:inline-flex;align-items:center;gap:4px;min-height:40px}
 .nrow{display:flex;gap:11px;width:100%;text-align:left;padding:12px;border-radius:14px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);position:relative;align-items:flex-start}
 .nrow.unread{background:var(--pink-bg);border-color:var(--pink-soft)}
 .nrow .nav2{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(201,162,39,.55)}
@@ -235,6 +253,30 @@ footer b{color:var(--pink)}
 .nrow .ndot{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:#E41E3F}
 .selchips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
 .selchips .chip.add{border-style:dashed;color:var(--pink);font-weight:bold}
+/* ===== Retention pack (2026-12-30 night): related posts, recently viewed, daily dua, recent searches, back-to-top, offline bar ===== */
+.relwrap{margin-top:6px}
+.rvhead{display:flex;align-items:center;margin:14px 0 8px}
+.rvhead h2.sec{margin:0;flex:1}
+.rvhead .rvclear{color:var(--muted);font-size:.8rem;font-weight:bold;min-height:40px;padding:0 6px}
+.rvrow{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.rvrow::-webkit-scrollbar{display:none}
+.rvcard{flex:none;width:172px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-height:44px}
+.rvcard .rvkind{display:inline-block;font-size:.72rem;font-weight:bold;color:var(--pink);background:var(--pink-bg);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+.rvcard b{display:block;font-size:.92rem;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.rvcard .rvmeta{display:block;color:var(--muted);font-size:.78rem;margin-top:5px;line-height:1.45}
+.homeduacard .hd-txt .arabic{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.9}
+.homeduacard .hd-meaning{display:block;font-size:.84rem;line-height:1.55;opacity:.94;margin-top:2px}
+.homeduacard .hd-more{display:block;font-size:.76rem;font-weight:bold;opacity:.85;margin-top:5px}
+.rsrow{display:flex;align-items:center;gap:7px;margin-top:9px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.rsrow::-webkit-scrollbar{display:none}
+.rsrow .rslbl{flex:none;color:var(--muted);font-size:.8rem;font-weight:bold;display:inline-flex;align-items:center;gap:4px}
+.rsrow .chip{flex:none}
+#toTop{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(20,35,28,.28);z-index:55;border:2px solid rgba(255,255,255,.65)}
+#toTop.show{display:flex}
+#offlineBar{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:660px;margin:0 auto;background:var(--ink);color:var(--cream);border-radius:13px;padding:10px 12px;display:none;align-items:center;gap:10px;z-index:56;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:.86rem;line-height:1.45}
+#offlineBar.show{display:flex}
+#offlineBar button{flex:none;background:var(--gold);color:#2A2100;font-weight:bold;border-radius:9px;padding:9px 13px;min-height:40px}
+
 /* নোটিফিকেশন পেজ v2 (2026-12-30): খবর সবার আগে, সেটিংস এক লাইনে + নিচের পাতায় */
 .ntrow{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
 .ntrow h2.sec{margin:0}
@@ -335,7 +377,6 @@ h2.sec{margin:16px 0 4px;padding-left:9px;border-left:4px solid var(--gold);line
 .homeduacard .hd-txt{flex:1;min-width:0}
 .homeduacard .hd-txt b{display:block;font-size:.9rem}
 .homeduacard .hd-txt .arabic{display:block;font-size:1.12rem;text-align:right;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7;max-width:100%}
-.homeduacard .hd-go{flex:none;font-weight:bold}
 /* ===== হোম: হিদায়াহ আইকনিক নামাজ কার্ড (মালিকের নমুনা 2026-12-26) ===== */
 /* টাইম কার্ড — আধুনিক সাজ: কাউন্টডাউন হিরো, ঘড়ি সেকেন্ডারি, গ্লাস ডিভাইডার */
 .hpcard{position:relative;overflow:hidden;margin-top:11px;border-radius:20px;color:#fff;background:radial-gradient(110% 140% at 90% -25%,rgba(242,193,78,.17),rgba(242,193,78,0) 48%),radial-gradient(90% 120% at -10% 115%,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),linear-gradient(118deg,var(--hero2) 0%,var(--hero1) 54%,var(--pink-dark) 128%);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 6px 20px rgba(var(--primary-rgb),.35);border:1px solid rgba(255,255,255,.14);border-bottom:3px solid var(--gold);font-family:'SolaimanLipi','Noto Sans Bengali',sans-serif;transition:background .35s ease,box-shadow .35s ease}
@@ -484,7 +525,7 @@ input.inp,textarea.inp,select.sel,.searchbar input{border-radius:11px}
 .searchbar input{min-width:0}
 .searchbar .btn{flex:none}
 .chip{min-height:40px;padding:7px 13px;display:inline-flex;align-items:center;gap:5px}
-.chips.fchips .chip{min-height:34px;padding:5px 11px;font-size:.8rem}
+.chips.fchips .chip{min-height:40px;padding:5px 11px;font-size:.8rem}
 .chips{gap:7px}
 .tabs button{min-height:44px;border-radius:9px}
 h2.sec{margin:18px 0 6px;display:flex;align-items:center;gap:7px}
@@ -571,6 +612,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="dr-foot"><b>খেদমত পয়েন্ট</b><br>সম্পূর্ণ ফ্রি — কোনো প্রিমিয়াম নেই</div>
 </aside></div>
 <div id="themesheet" onclick="if(event.target===this)closeThemeSheet()"><div class="sheet"><h3>কালার থিম বেছে নিন</h3><p>যেটা পছন্দ সেটাতে চাপ দিন — পছন্দটা মনে থাকবে।</p><div class="themegrid" id="themeGridSheet"></div><button class="btn ghost" style="width:100%" onclick="closeThemeSheet()">বন্ধ করুন</button></div></div>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="উপরে যান" title="উপরে যান"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+<div id="offlineBar" role="status"><span>ইন্টারনেট সংযোগ নেই — আগের দেখা পোস্টগুলোই দেখানো হচ্ছে।</span><button onclick="location.reload()">আবার চেষ্টা করুন</button></div>
 <div id="toast"></div>
 <div id="ptr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -624,7 +667,6 @@ function districtDivision(d){for(var dv in DISTRICTS){if(DISTRICTS[dv].indexOf(d
 function districtOptions(sel){var h='<option value="">সব জেলা</option>';DIVISIONS.forEach(function(dv){h+='<optgroup label="'+dv+' বিভাগ">';DISTRICTS[dv].forEach(function(d){h+='<option value="'+d+'"'+(d===sel?' selected':'')+'>'+d+'</option>';});h+='</optgroup>';});return h;}
 
 /* ---------- ডেমো ডেটা (টেবিল তৈরি না হলে প্রিভিউয়ের জন্য) ---------- */
-function hoursAgo(h){return new Date(Date.now()-h*3600*1000).toISOString();}
 var DEMO_JOBS=[];
 var DEMO_CANDS=[];
 
@@ -890,7 +932,7 @@ async function doLogout(){try{if(SB)await SB.auth.signOut();}catch(e){}USER=null
 function jobCard(j){
   var sv=isSaved(j.id);
   var h='<div class="card"><div class="jhead"><div><div class="jtitle">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+vBadge(j)+'</div></div>'
-    +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')" title="সেভ করুন">'+ic('bookmark',19)+'</button></div>'
+    +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')" title="সেভ করুন" aria-label="পোস্ট সেভ করুন">'+ic('bookmark',19)+'</button></div>'
     +'<div style="margin-top:7px"><span class="badge type">'+esc(j.org_type)+'</span> <span class="badge">'+esc(j.post_title)+'</span>'
     +(j.status==='filled'?' <span class="badge filled">'+ic('check',12)+' খেদমত পূর্ণ</span>':'')+(j.status==='hidden'?' <span class="badge hiddenb">লুকানো</span>':'')+(isNew(j.created_at)?' <span class="badge newb">নতুন</span>':'')+(daysOld(j.created_at,30)?' <span class="badge oldb">পুরনো</span>':'')+'</div>'
     +'<div class="meta"><span>'+ic('pin',14)+' <b>'+esc(j.district)+'</b>'+(j.upazila?', '+esc(j.upazila):'')+'</span>'
@@ -903,7 +945,7 @@ function jobCard(j){
   return h;
 }
 function candCard(c){
-  var av=safeImg(c.photo_url)?'<img src="'+esc(safeImg(c.photo_url))+'" alt="">':esc((c.name||'প').trim().charAt(0));
+  var av=safeImg(c.photo_url)?'<img src="'+esc(safeImg(c.photo_url))+'" alt="'+esc(c.name||'প্রার্থী')+'" loading="lazy" decoding="async">':esc((c.name||'প').trim().charAt(0));
   return '<div class="ccard" onclick="location.hash=\'#/cand/'+c.id+'\'"><div class="avatar">'+av+'</div>'+((isNew(c.created_at)||daysOld(c.created_at,30))?'<div style="margin-bottom:4px">'+(isNew(c.created_at)?'<span class="badge newb">নতুন</span> ':'')+(daysOld(c.created_at,30)?'<span class="badge oldb">পুরনো</span>':'')+'</div>':'')
     +'<div class="nm">'+esc(c.name)+vBadge(c)+'</div><div class="sub"><b style="color:var(--accent-ink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+'<br>'+ic('phone',13)+' '+maskMobile(c.mobile)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div>' +(viewsHTML(c)?'<div style="margin-top:5px">'+viewsHTML(c)+'</div>':'')
     +'<button class="btn ghost sm cshare" onclick="event.stopPropagation();shareCand(\''+c.id+'\')">'+ic('share',15)+' শেয়ার করুন</button></div>';
@@ -1075,12 +1117,6 @@ function hpLoad(city){
       if(b)b.innerHTML=hpMsgHTML('ইন্টারনেট সংযোগ না থাকায় আনা যায়নি।',true);
     });
 }
-function hpCycleCity(){
-  var i=HP_CITIES.indexOf(hpCity());
-  var next=HP_CITIES[(i+1)%HP_CITIES.length];
-  try{localStorage.setItem('kg_prayer_city',next);}catch(e){}
-  hpLoad(next);
-}
 function startHomePrayer(){
   if(HP_TIMER){clearInterval(HP_TIMER);HP_TIMER=null;}
   if(!document.getElementById('homePrayer'))return;
@@ -1108,6 +1144,103 @@ function shareCand(id){
 }
 </script>
 <script>
+/* ============================================================
+   Retention pack (2026-12-30 night, owner order: viewers must not leave)
+   1) Related posts on detail pages   2) Recently viewed (localStorage)
+   3) Recent searches (localStorage)  4) Back-to-top + offline bar
+   Front-end only; no backend, no new hadiya display/filter.
+   ============================================================ */
+function byNewest(a,b){return new Date(b.created_at)-new Date(a.created_at);}
+function rememberView(kind,id){
+  try{
+    var a=JSON.parse(localStorage.getItem('kg_recent_views')||'[]');
+    if(!Array.isArray(a))a=[];
+    a=a.filter(function(x){return !(x.k===kind&&x.id===id);});
+    a.unshift({k:kind,id:id,ts:Date.now()});
+    localStorage.setItem('kg_recent_views',JSON.stringify(a.slice(0,10)));
+  }catch(e){}
+}
+function clearRecentViews(){try{localStorage.removeItem('kg_recent_views');}catch(e){}renderKeepScroll();}
+function recentlyViewedHTML(){
+  var a=[];try{a=JSON.parse(localStorage.getItem('kg_recent_views')||'[]');}catch(e){}
+  if(!Array.isArray(a)||!a.length)return '';
+  var cards='';
+  a.forEach(function(x){
+    var o=x.k==='job'?findJob(x.id):findCand(x.id);
+    if(!o||!freshPost(o))return;
+    var title=x.k==='job'?(o.post_title+' প্রয়োজন'):o.name;
+    var sub=x.k==='job'?o.org_name:(o.post_wanted+' পদে খেদমত চান');
+    cards+='<button class="rvcard" onclick="location.hash=\'#/'+x.k+'/'+o.id+'\'">'
+      +'<span class="rvkind">'+(x.k==='job'?'নিয়োগ':'প্রার্থী')+'</span>'
+      +'<b>'+esc(title)+'</b>'
+      +'<span class="rvmeta">'+esc(sub)+'<br>'+ic('pin',12)+' '+esc(o.district)+' · '+ago(o.created_at)+'</span></button>';
+  });
+  if(!cards)return '';
+  return '<div class="rvhead"><h2 class="sec">'+ic('clock',17)+' সম্প্রতি দেখেছেন</h2>'
+    +'<button class="rvclear" onclick="clearRecentViews()">মুছুন</button></div>'
+    +'<div class="rvrow">'+cards+'</div>';
+}
+function relatedHTML(kind,o){
+  var pool=(kind==='job'?JOBS:CANDS).filter(function(x){return x.id!==o.id&&freshPost(x);});
+  var titleOf=function(x){return kind==='job'?x.post_title:x.post_wanted;};
+  var sameDistrict=pool.filter(function(x){return x.district===o.district;}).sort(byNewest);
+  var picked=sameDistrict.slice(0,4),used={};
+  picked.forEach(function(x){used[x.id]=1;});
+  var samePost=[];
+  if(picked.length<4){
+    samePost=pool.filter(function(x){return !used[x.id]&&titleOf(x)===titleOf(o);}).sort(byNewest).slice(0,4-picked.length);
+  }
+  if(!picked.length&&!samePost.length)return '';
+  var renderCards=function(list){
+    return kind==='job'?list.map(jobCard).join(''):'<div class="cgrid">'+list.map(candCard).join('')+'</div>';
+  };
+  var h='<div class="relwrap">';
+  if(picked.length)h+='<h2 class="sec">'+ic('pin',17)+' একই জেলার আরো পোস্ট</h2>'+renderCards(picked);
+  if(samePost.length)h+='<h2 class="sec">'+ic('briefcase',17)+' একই পদের আরো</h2>'+renderCards(samePost);
+  return h+'</div>';
+}
+function recentSearches(){try{var a=JSON.parse(localStorage.getItem('kg_recent_searches')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveRecentSearch(q){
+  q=String(q||'').trim();
+  if(q.length<2)return;
+  try{
+    var a=recentSearches().filter(function(x){return x!==q;});
+    a.unshift(q);
+    localStorage.setItem('kg_recent_searches',JSON.stringify(a.slice(0,6)));
+  }catch(e){}
+}
+function clearRecentSearches(){try{localStorage.removeItem('kg_recent_searches');}catch(e){}renderKeepScroll();}
+function applyRecentSearch(q,target){
+  if(target==='cand'){CF.q=q;CANDS_SHOW=24;}
+  else{F.q=q;FEED_SHOW=50;JOBS_SHOW=50;}
+  renderKeepScroll();
+}
+function recentSearchHTML(target){
+  var a=recentSearches();
+  if(!a.length)return '';
+  var h='<div class="rsrow"><span class="rslbl">'+ic('clock',13)+' সাম্প্রতিক খোঁজ:</span>';
+  a.forEach(function(q){
+    h+='<button class="chip" onclick="applyRecentSearch(decodeURIComponent(\''+jsArg(q)+'\'),\''+target+'\')">'+esc(q)+'</button>';
+  });
+  h+='<button class="chip" onclick="clearRecentSearches()" aria-label="সাম্প্রতিক খোঁজ মুছুন">'+ic('x',13)+'</button></div>';
+  return h;
+}
+/* Back-to-top button + offline indicator */
+(function(){
+  var btn=document.getElementById('toTop');
+  if(btn){
+    var onScroll=function(){btn.classList.toggle('show',window.scrollY>700);};
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  }
+  var bar=document.getElementById('offlineBar');
+  if(bar){
+    var sync=function(){bar.classList.toggle('show',!navigator.onLine);};
+    window.addEventListener('online',sync);
+    window.addEventListener('offline',sync);
+    sync();
+  }
+})();
+
 /* ---------- ভিউসমূহ ---------- */
 function viewHome(){
   var list=JOBS.filter(matchJob);
@@ -1122,16 +1255,19 @@ function viewHome(){
     +'<div class="stat"><b>১০০%</b><span>সম্পূর্ণ ফ্রি</span></div></div></div>'
     +todayStripHTML()
     +homePrayerHTML()
+    +homeDuaCardHTML()
     +notifBannerHTML()+notifEntryHTML()
     +matchSectionHTML()
+    +recentlyViewedHTML()
     +(INAPP?'':'<a id="dlAppBtn" onclick="dlAppClick()" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(20,35,28,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a><div id="dlFallback" style="display:none;text-align:center;margin-top:8px;font-size:.86rem"><a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest" target="_blank" rel="noopener" style="font-weight:bold;text-decoration:underline">ডাউনলোড শুরু না হলে এখানে চাপুন</a></div>')
-    +'<div class="searchbar"><input id="hq" type="search" placeholder="জেলা, উপজেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;FEED_SHOW=50;refreshFeed()">'
+    +'<div class="searchbar"><input id="hq" type="search" aria-label="খুঁজুন" placeholder="জেলা, উপজেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;FEED_SHOW=50;refreshFeed()" onchange="saveRecentSearch(this.value)">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
+    +recentSearchHTML('job')
     +chipsHTML()
-     +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'
+     +'<div style="margin-top:8px"><select class="sel" aria-label="জেলা বাছাই করুন" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'
     +districtChipsHTML()+myDistrictChip()
     +'<span id="resetchip">'+resetChipHTML()+'</span>'
-    +(DEMO?'<div class="notice">'+ic('info',14)+' এটি এখন প্রিভিউ মোডে আছে — নমুনা পোস্ট দেখানো হচ্ছে। আসল সার্ভার চালু হলেই সবার পোস্ট এখানে দেখা যাবে।</div>':'')
+    +(DEMO?'<div class="notice">'+ic('info',14)+' সার্ভার থেকে পোস্ট আনা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। <button class="chip" style="margin-top:8px" onclick="location.reload()">'+ic('refresh',13)+' আবার চেষ্টা করুন</button></div>':'')
     +'<h2 class="sec">সর্বশেষ নিয়োগ বিজ্ঞপ্তি</h2><div id="feed">'
     +(list.length?list.slice(0,FEED_SHOW).map(jobCard).join('')+loadMoreBtnHTML(Math.min(FEED_SHOW,list.length),list.length,JOBS_DONE,'loadMoreFeed'):'<div class="empty"><span class="big">'+ic('search',40)+'</span>এই ফিল্টারে কোনো পোস্ট পাওয়া যায়নি।<br>ফিল্টার বদলে আবার দেখুন।</div>')
     +'</div>'
@@ -1191,8 +1327,9 @@ function refreshFeed(){var list=JOBS.filter(matchJob);var f=$('#feed');if(f)f.in
 function viewJobs(){
   var list=JOBS.filter(matchJob);
   var h='<h2 class="sec">'+ic('mega',18)+' সকল নিয়োগ বিজ্ঞপ্তি ('+bn(list.length)+')</h2>'
-    +'<div class="searchbar"><input id="jq" type="search" placeholder="জেলা, উপজেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;JOBS_SHOW=50;renderKeepScroll()">'
+    +'<div class="searchbar"><input id="jq" type="search" aria-label="নিয়োগ খুঁজুন" placeholder="জেলা, উপজেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;JOBS_SHOW=50;renderKeepScroll()" onchange="saveRecentSearch(this.value)">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
+    +recentSearchHTML('job')
     +chipsHTML()
      +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'
     +districtChipsHTML()+myDistrictChip()
@@ -1209,7 +1346,7 @@ function viewJobDetail(id){
   var sv=isSaved(j.id);
   var h='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
     +'<div class="card"><div class="jhead"><div><div class="jtitle" style="font-size:1.12rem">'+esc(j.post_title)+' প্রয়োজন</div><div class="jorg">'+esc(j.org_name)+vBadge(j)+'</div></div>'
-    +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')">'+ic('bookmark',19)+'</button></div>'
+    +'<button class="savebtn'+(sv?' on':'')+'" onclick="toggleSave(\''+j.id+'\')" aria-label="পোস্ট সেভ করুন">'+ic('bookmark',19)+'</button></div>'
     +'<div style="margin-top:7px"><span class="badge type">'+esc(j.org_type)+'</span> <span class="badge">'+esc(j.post_title)+'</span></div>'
     +dRow(ic('pin',15)+' এলাকা',j.district+(j.upazila?', '+j.upazila:''))
     +dRow(ic('money',15)+' হাদিয়া/বেতন',j.hadiya)
@@ -1223,8 +1360,10 @@ function viewJobDetail(id){
     +'<div class="minirow"><button class="btn ghost sm" onclick="sharePost(\''+j.id+'\')">'+ic('link',15)+' শেয়ার করুন</button>'
     +'<button class="btn ghost sm" onclick="shareCard(\'job\',\''+j.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
     +'<button class="btn ghost sm" onclick="reportPost(\''+j.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div>'
-    +'<p style="color:var(--muted);font-size:.78rem;margin-top:10px;line-height:1.5">'+ic('check',14)+' খেদমত পয়েন্টে নম্বর দেখতে কোনো টাকা লাগে না — সরাসরি প্রতিষ্ঠানে যোগাযোগ করুন। যাওয়ার আগে ফোনে কথা বলে নিশ্চিত হয়ে নিন।</p></div>';
+    +'<p style="color:var(--muted);font-size:.78rem;margin-top:10px;line-height:1.5">'+ic('check',14)+' খেদমত পয়েন্টে নম্বর দেখতে কোনো টাকা লাগে না — সরাসরি প্রতিষ্ঠানে যোগাযোগ করুন। যাওয়ার আগে ফোনে কথা বলে নিশ্চিত হয়ে নিন।</p></div>'
+    +relatedHTML('job',j);
   $('#app').innerHTML=h;
+  rememberView('job',j.id);
   trackView('job',j.id);
 }
 function viewCands(){
@@ -1235,7 +1374,8 @@ function viewCands(){
     if(CF.q){var t=c.name+' '+c.post_wanted+' '+c.district+' '+(c.upazila||'')+' '+(c.qualification||'');if(t.indexOf(CF.q)<0)return false;}
     return true;});
   var h='<h2 class="sec">'+ic('grad',18)+' খেদমত প্রার্থী ('+bn(list.length)+')</h2>'
-    +'<div class="searchbar"><input id="cq" type="search" placeholder="জেলা, উপজেলা অথবা নাম লিখে খুঁজুন…" value="'+esc(CF.q)+'" oninput="CF.q=this.value;CANDS_SHOW=24;renderKeepScroll()"></div>'
+    +'<div class="searchbar"><input id="cq" type="search" aria-label="প্রার্থী খুঁজুন" placeholder="জেলা, উপজেলা অথবা নাম লিখে খুঁজুন…" value="'+esc(CF.q)+'" oninput="CF.q=this.value;CANDS_SHOW=24;renderKeepScroll()" onchange="saveRecentSearch(this.value)"></div>'
+    +recentSearchHTML('cand')
     +'<div class="chips"><button class="chip'+(CF.division===''?' on':'')+'" onclick="setCF(\'division\',\'\')">সব বিভাগ</button>';
   DIVISIONS.forEach(function(d){h+='<button class="chip'+(CF.division===d?' on':'')+'" onclick="setCF(\'division\',\''+d+'\')">'+d+'</button>';});
   h+='</div><div class="chips lbl"><button class="chip'+(CF.post===''?' on':'')+'" onclick="setCF(\'post\',\'\')">সব পদ</button>';
@@ -1249,7 +1389,7 @@ function viewCands(){
 function viewCandDetail(id){
   var c=findCand(id);
   if(!c){$('#app').innerHTML='<div class="empty"><span class="big">'+ic('xc',40)+'</span>প্রোফাইলটি পাওয়া যায়নি।</div>';return;}
-  var av=safeImg(c.photo_url)?'<img src="'+esc(safeImg(c.photo_url))+'" alt="">':esc((c.name||'প').trim().charAt(0));
+  var av=safeImg(c.photo_url)?'<img src="'+esc(safeImg(c.photo_url))+'" alt="'+esc(c.name||'প্রার্থী')+'" loading="lazy" decoding="async">':esc((c.name||'প').trim().charAt(0));
   var h='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
     +'<div class="card"><div style="text-align:center;padding:6px 0 4px"><div class="avatar" style="width:72px;height:72px;font-size:1.7rem">'+av+'</div>'
     +'<div class="jtitle" style="font-size:1.08rem">'+esc(c.name)+vBadge(c)+'</div><div class="jorg">'+esc(c.post_wanted)+' পদে খেদমত চান</div></div>'
@@ -1263,8 +1403,10 @@ function viewCandDetail(id){
     +warnHTML(c)
     +contactHTML('cand',c,'আসসালামু আলাইকুম। খেদমত পয়েন্টে আপনার প্রোফাইল দেখে যোগাযোগ করছি। আমাদের প্রতিষ্ঠানে \''+c.post_wanted+'\' পদের জন্য আপনাকে প্রস্তাব করতে চাই।')
     +'<div class="minirow"><button class="btn ghost sm" onclick="shareCard(\'cand\',\''+c.id+'\')">'+ic('share',15)+' শেয়ার কার্ড</button>'
-    +'<button class="btn ghost sm" onclick="reportPost(\''+c.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div></div>';
+    +'<button class="btn ghost sm" onclick="reportPost(\''+c.id+'\')">'+ic('flag',15)+' রিপোর্ট</button></div></div>'
+    +relatedHTML('cand',c);
   $('#app').innerHTML=h;
+  rememberView('cand',c.id);
   trackView('cand',c.id);
 }
 /* ---------- তথ্য পেজসমূহ ---------- */
@@ -1417,7 +1559,7 @@ function photoFld(val){
   val=val||'';
   return '<label class="lbl">আপনার ছবি (ঐচ্ছিক)</label>'
   +'<div style="display:flex;align-items:flex-start;gap:12px">'
-  +'<img id="c_photo_preview" src="'+esc(val)+'" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid var(--pink-soft);background:var(--pink-soft);'+(val?'':'display:none')+'">'
+  +'<img id="c_photo_preview" src="'+esc(val)+'" alt="আপনার ছবির প্রিভিউ" decoding="async" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid var(--pink-soft);background:var(--pink-soft);'+(val?'':'display:none')+'">'
   +'<div>'
   +'<label class="btn" for="c_photo_file" style="min-height:40px;cursor:pointer">'+ic('upload',16)+' ছবি বাছুন</label>'
   +'<button type="button" id="c_photo_remove" onclick="clearCandPhoto()" style="'+(val?'':'display:none')+';background:none;border:none;color:var(--pink-dark);font-size:.82rem;margin-left:10px;cursor:pointer;text-decoration:underline;padding:4px">ছবি সরান</button>'
@@ -1589,7 +1731,7 @@ async function viewMe(){
   var role=(PROFILE&&PROFILE.role)?PROFILE.role:'user';
   var roleTxt=role==='super_admin'?'সুপার অ্যাডমিন':role==='admin'?'অ্যাডমিন':'সদস্য';
   app.innerHTML='<div class="card" style="text-align:center;padding:22px 16px">'
-    +(safeImg(av)?'<img src="'+esc(safeImg(av))+'" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)">':'<div class="avatar" style="width:72px;height:72px;font-size:1.8rem;margin:0 auto">'+esc((UNAME||'ব').trim().charAt(0)||'ব')+'</div>')
+    +(safeImg(av)?'<img src="'+esc(safeImg(av))+'" alt="প্রোফাইল ছবি" loading="lazy" decoding="async" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)">':'<div class="avatar" style="width:72px;height:72px;font-size:1.8rem;margin:0 auto">'+esc((UNAME||'ব').trim().charAt(0)||'ব')+'</div>')
     +'<div style="font-size:1.15rem;font-weight:bold;margin-top:8px">'+esc(UNAME||'ব্যবহারকারী')+' <span class="badge newb">'+roleTxt+'</span></div>'
     +(mob?'<div style="color:var(--muted);font-size:.85rem;margin-top:3px">মোবাইল: '+esc(bn(mob))+'</div>':'')
     +'<div style="color:var(--muted);font-size:.8rem;margin-top:2px">হিদায়াহ ও খেদমত পয়েন্ট — একই অ্যাকাউন্ট</div>'
@@ -1982,24 +2124,24 @@ function matchSectionHTML(){
   var fol=followDistricts();
   if(!fol.length)return '';
   var aud=myAudience();
-  var jobs=JOBS.filter(function(j){return fol.indexOf(j.district)>=0&&freshPost(j);});
-  var cands=CANDS.filter(function(c){return fol.indexOf(c.district)>=0&&freshPost(c);});
+  var jobs=JOBS.filter(function(j){return fol.indexOf(j.district)>=0&&freshPost(j);}).sort(byNewest);
+  var cands=CANDS.filter(function(c){return fol.indexOf(c.district)>=0&&freshPost(c);}).sort(byNewest);
   var showJobs=aud!=='employer',showCands=aud!=='candidate';
   var h='';
   /* প্রার্থী -> নিয়োগ পোস্ট; নিয়োগদাতা -> প্রার্থী প্রোফাইল; দুটোই -> দুই ধরনই */
   if(showJobs&&jobs.length){
-    h+=matchHeadHTML('আপনার জন্য মানানসই নিয়োগ')
+    h+=matchHeadHTML('আপনার জেলায় নতুন নিয়োগ')
       +'<p style="color:var(--muted);font-size:.82rem;margin-bottom:2px">আপনার বাছাই করা জেলার ('+esc(fol.join(', '))+') সর্বশেষ নিয়োগ বিজ্ঞপ্তি</p>'
       +jobs.slice(0,4).map(jobCard).join('');
   }
   if(showCands&&cands.length){
-    h+=(h?'<h2 class="sec">'+ic('check',17)+' আপনার এলাকার খেদমত প্রার্থী</h2>':matchHeadHTML('আপনার এলাকার খেদমত প্রার্থী'))
+    h+=(h?'<h2 class="sec">'+ic('check',17)+' আপনার জেলায় নতুন প্রার্থী</h2>':matchHeadHTML('আপনার জেলায় নতুন প্রার্থী'))
       +'<p style="color:var(--muted);font-size:.82rem;margin-bottom:2px">আপনার বাছাই করা জেলার ('+esc(fol.join(', '))+') সর্বশেষ প্রার্থী প্রোফাইল</p>'
       +'<div class="cgrid">'+cands.slice(0,4).map(candCard).join('')+'</div>';
   }
   if(!h){
     /* বাছাই আছে কিন্তু মানানসই পোস্ট নেই — তবু বাতিলের বোতাম দেখাতে হবে */
-    h=matchHeadHTML('আপনার জন্য মানানসই')
+    h=matchHeadHTML('আপনার জেলায় নতুন')
       +'<p style="color:var(--muted);font-size:.82rem;margin-bottom:2px">আপনার বাছাই করা জেলায় ('+esc(fol.join(', '))+') এখনো নতুন পোস্ট নেই।</p>';
   }
   return h;
@@ -2138,7 +2280,7 @@ function hidTodayDua(){
 }
 function homeDuaCardHTML(){
   var d=hidTodayDua();
-  return '<button class="homeduacard" onclick="location.hash=\'#/hidayah\'"><span class="hd-ic">'+ic('book',20)+'</span><span class="hd-txt"><b>আজকের দোয়া — '+esc(d.t)+'</b><span class="arabic">'+esc(d.a)+'</span></span><span class="hd-go">→</span></button>';
+  return '<button class="homeduacard" onclick="location.hash=\'#/hidayah\'" aria-label="দিনের দোয়া, হিদায়াহ অংশে যান"><span class="hd-ic">'+ic('book',20)+'</span><span class="hd-txt"><b>দিনের দোয়া — '+esc(d.t)+'</b><span class="arabic" lang="ar" dir="rtl">'+esc(d.a)+'</span>'+(d.m?'<span class="hd-meaning">অর্থ: '+esc(d.m)+'</span>':'')+'<span class="hd-more">প্রতিদিন নতুন দোয়া — আরো দোয়া ও নামাজের সময় দেখুন →</span></span></button>';
 }
 function hidFmtTime(t){
   var p=t.split(':'),h=parseInt(p[0],10),m=p[1];
