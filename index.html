@@ -235,6 +235,25 @@ footer b{color:var(--pink)}
 .nrow .ndot{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:#E41E3F}
 .selchips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
 .selchips .chip.add{border-style:dashed;color:var(--pink);font-weight:bold}
+/* নোটিফিকেশন পেজ v2 (2026-12-30): খবর সবার আগে, সেটিংস এক লাইনে + নিচের পাতায় */
+.ntrow{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.ntrow h2.sec{margin:0}
+.ntrow .allread{margin-left:auto;color:var(--pink);font-size:.82rem;font-weight:bold;display:inline-flex;align-items:center;gap:4px;min-height:40px}
+.gearbtn{flex:none;width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--pink);display:flex;align-items:center;justify-content:center}
+.nstrip{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--muted);min-height:44px}
+.nstrip b{color:var(--ink)}
+.nstrip .chg{margin-left:auto;color:var(--pink);font-weight:bold;white-space:nowrap}
+.nfilters{display:flex;gap:7px;margin:12px 0 2px;overflow-x:auto;padding-bottom:2px}
+.nfilters .chip{flex:none}
+.nfilters .chip .n{background:#E41E3F;color:#fff;border-radius:99px;padding:0 7px;font-size:.72rem;margin-left:4px;font-weight:bold}
+.nday{font-size:.86rem;color:var(--muted);font-weight:bold;margin:14px 2px 8px;font-family:'Hind Siliguri','SolaimanLipi',sans-serif}
+.setsheet{background:var(--surface);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom));text-align:left;box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:sheetup .3s ease;max-height:88vh;overflow-y:auto}
+.setsheet .grab{width:44px;height:5px;border-radius:99px;background:var(--pink-soft);margin:0 auto 12px}
+.setsheet h3{font-size:1.12rem;color:var(--ink)}
+.setsheet .sub{color:var(--muted);font-size:.84rem;margin:3px 0 6px;line-height:1.5}
+.setsheet .lbl{font-size:.9rem;font-weight:bold;margin:14px 0 7px;color:var(--ink)}
+.setsheet .done{margin-top:16px;width:100%;background:var(--pink);color:#fff;border-radius:13px;padding:14px;font-size:1rem;font-weight:bold;min-height:52px}
+
 
 /* ---------- হোম আপডেট 2026-12-26: আজকের স্ট্রিপ, জেলা চিপ, কার্ড শেয়ার, পলিশ ---------- */
 .todaystrip{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid var(--pink-soft);border-radius:14px;padding:11px 13px;margin-top:11px;box-shadow:0 2px 8px rgba(20,35,28,.07)}
@@ -618,6 +637,7 @@ x:'<path d="M18 6 6 18M6 6l12 12"/>',
 shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/>',
 file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
 cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
 share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'
 };
 function ic(n,sz){sz=sz||17;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;flex:none">'+(ICONS[n]||'')+'</svg>';}
@@ -1683,31 +1703,44 @@ function markAllNotifRead(){
   NEW_NOTIFS={};NOTIF_UNREAD_SNAP={};syncBellBadge();render();
   toast('সব নোটিফিকেশন পড়া হয়েছে');
 }
+var NOTIF_FILTER='all';
+function setNotifFilter(f){NOTIF_FILTER=f;render();}
+function notifRowHTML(x){
+  var o=x.o,un=isNotifUnread(x),place=o.upazila?(o.district+'র '+o.upazila):o.district;
+  var txt,icon,cls;
+  if(x.kind==='job'){
+    icon='pin';cls='';
+    txt='<b>'+esc(place)+'য়</b> নতুন নিয়োগের পোস্ট এসেছে — '+esc(o.post_title)
+      +(o.hadiya?', হাদিয়া <span class="hadiya">'+esc(o.hadiya)+'</span>':'')
+      +(o.facilities?', '+esc(o.facilities):'');
+  }else{
+    icon='user';cls=' soft';
+    txt='<b>'+esc(o.district)+'য়</b> নতুন একজন প্রার্থী এসেছেন — '+esc(o.post_wanted)
+      +(o.qualification?', '+esc(o.qualification):'')
+      +(o.expected_hadiya?', প্রত্যাশিত হাদিয়া <span class="hadiya">'+esc(o.expected_hadiya)+'</span>':'');
+  }
+  return '<button class="nrow'+(un?' unread':'')+'" onclick="openNotif(\''+x.kind+'\',\''+o.id+'\')">'
+    +'<span class="nav2'+cls+'">'+ic(icon,22)+'</span>'
+    +'<span class="ntxt">'+txt+'<span class="ntime">'+ic('clock',12)+' '+ago(o.created_at)+' · '+esc(o.district)+'</span></span>'
+    +(un?'<span class="ndot"></span>':'')+'</button>';
+}
 function notifFeedHTML(){
-  var items=notifFeedItems(),fol=followDistricts();
-  var h='<div class="nfeedhead"><h2 class="sec">আজকের নতুন খবর</h2>'
-    +'<button class="allread" onclick="markAllNotifRead()">সব পড়া হয়েছে '+ic('check',13)+'</button></div>';
-  if(!fol.length)h+='<p style="color:var(--muted);font-size:.82rem;line-height:1.55;margin-bottom:9px">এখন সব জেলার নতুন খবর দেখানো হচ্ছে। উপরে নিজের জেলা বেছে নিলে শুধু সেই জেলার খবর আসবে।</p>';
-  if(!items.length)return h+'<div class="empty"><span class="big">'+ic('bell',40)+'</span>এখনো কোনো নতুন খবর নেই।<br>নতুন পোস্ট এলে এখানেই জানিয়ে দেওয়া হবে।</div>';
-  items.forEach(function(x){
-    var o=x.o,un=isNotifUnread(x),place=o.upazila?(o.district+'র '+o.upazila):o.district;
-    var txt,icon,cls;
-    if(x.kind==='job'){
-      icon='pin';cls='';
-      txt='<b>'+esc(place)+'য়</b> নতুন নিয়োগের পোস্ট এসেছে — '+esc(o.post_title)
-        +(o.hadiya?', হাদিয়া <span class="hadiya">'+esc(o.hadiya)+'</span>':'')
-        +(o.facilities?', '+esc(o.facilities):'');
-    }else{
-      icon='user';cls=' soft';
-      txt='<b>'+esc(o.district)+'য়</b> নতুন একজন প্রার্থী এসেছেন — '+esc(o.post_wanted)
-        +(o.qualification?', '+esc(o.qualification):'')
-        +(o.expected_hadiya?', প্রত্যাশিত হাদিয়া <span class="hadiya">'+esc(o.expected_hadiya)+'</span>':'');
-    }
-    h+='<button class="nrow'+(un?' unread':'')+'" onclick="openNotif(\''+x.kind+'\',\''+o.id+'\')">'
-      +'<span class="nav2'+cls+'">'+ic(icon,22)+'</span>'
-      +'<span class="ntxt">'+txt+'<span class="ntime">'+ic('clock',12)+' '+ago(o.created_at)+' · '+esc(o.district)+'</span></span>'
-      +(un?'<span class="ndot"></span>':'')+'</button>';
-  });
+  var all=notifFeedItems();
+  var unreadN=all.filter(isNotifUnread).length;
+  var items=all;
+  if(NOTIF_FILTER==='unread')items=all.filter(isNotifUnread);
+  else if(NOTIF_FILTER==='job')items=all.filter(function(x){return x.kind==='job';});
+  else if(NOTIF_FILTER==='cand')items=all.filter(function(x){return x.kind==='cand';});
+  function fchip(f,label,extra){return '<button class="chip'+(NOTIF_FILTER===f?' on':'')+'" onclick="setNotifFilter(\''+f+'\')">'+label+(extra||'')+'</button>';}
+  var h='<div class="nfilters">'+fchip('all','সব')
+    +fchip('unread','না-পড়া',unreadN?'<span class="n">'+bn(unreadN)+'</span>':'')
+    +fchip('job','নিয়োগ')+fchip('cand','প্রার্থী')+'</div>';
+  if(!items.length)return h+'<div class="empty"><span class="big">'+ic('bell',40)+'</span>'+(NOTIF_FILTER==='all'?'এখনো কোনো নতুন খবর নেই।<br>নতুন পোস্ট এলে এখানেই জানিয়ে দেওয়া হবে।':'এই ভাগে এখন কোনো খবর নেই।')+'</div>';
+  var today=new Date();today.setHours(0,0,0,0);
+  var todays=items.filter(function(x){return new Date(x.o.created_at)>=today;});
+  var older=items.filter(function(x){return new Date(x.o.created_at)<today;});
+  if(todays.length){h+='<div class="nday">আজকের নতুন খবর</div>';todays.forEach(function(x){h+=notifRowHTML(x);});}
+  if(older.length){h+='<div class="nday">আগের খবর</div>';older.forEach(function(x){h+=notifRowHTML(x);});}
   return h;
 }
 
@@ -1764,38 +1797,56 @@ async function allowNotifPrompt(){
 }
 
 /* ---------- নোটিফিকেশন পেজ ---------- */
+function audienceLabel(){var a=myAudience();return a==='candidate'?'আমি প্রার্থী':(a==='employer'?'আমি নিয়োগদাতা':'দুটোই');}
 function viewNotify(){
   var fol=followDistricts();
+  var distTxt=fol.length?(fol.length<=2?fol.join(', '):bn(fol.length)+'টি জেলা'):'সব জেলা';
   var h='<button class="backbtn" onclick="history.back()">← ফিরে যান</button>'
-    +'<h2 class="sec">'+ic('bell',18)+' নোটিফিকেশন</h2>'
-    +'<div class="card"><div style="display:flex;align-items:center;gap:6px;color:var(--pink);font-weight:bold">'+ic('pin',17)+'<span style="color:var(--ink)">কোন জেলার খবর চান?</span></div>'
-    +'<div class="selchips">'
-    +(fol.length?fol.map(function(d){return '<button class="chip on" onclick="toggleFollowDistrict(\''+d+'\')">'+ic('check',13)+' '+esc(d)+'</button>';}).join(''):'<span style="color:var(--muted);font-size:.88rem">কোনো জেলা বাছাই করা নেই</span>')
-    +'<button class="chip add" onclick="document.getElementById(\'distList\').scrollIntoView({behavior:\'smooth\'})">+ আরো জেলা</button></div>'
-    +'<div class="tabs" style="margin-top:12px">'
-    +'<button class="'+(myAudience()==='candidate'?'on':'')+'" onclick="setAudience(\'candidate\')">'+ic('grad',15)+' আমি প্রার্থী</button>'
-    +'<button class="'+(myAudience()==='employer'?'on':'')+'" onclick="setAudience(\'employer\')">'+ic('mega',15)+' আমি নিয়োগদাতা</button>'
-    +'<button class="'+(myAudience()===''?'on':'')+'" onclick="setAudience(\'\')">দুটোই</button></div>'
-    +'<div class="switchrow" style="margin-bottom:2px"><div class="grow"><b>ফোনে নোটিফিকেশন</b><div style="color:var(--muted);font-size:.8rem;line-height:1.5">'+(INAPP?'অ্যাপের ভেতরে ফোন-নোটিফিকেশন এখনো চালু হয়নি — আপাতত অ্যাপ খুললেই নতুন পোস্টের খবর এখানে দেখতে পাবেন।':'চালু করলে নতুন পোস্ট এলেই ফোনে নোটিফিকেশন আসবে, অ্যাপ বন্ধ থাকলেও।')+'</div></div>'
-    +'<button class="switch'+(pushEnabled()?' on':'')+'" id="pushSwitch" onclick="togglePush()" aria-label="ফোনে নোটিফিকেশন"></button></div></div>';
+    +'<div class="ntrow"><h2 class="sec">'+ic('bell',18)+' নোটিফিকেশন</h2>'
+    +'<button class="allread" onclick="markAllNotifRead()">সব পড়া হয়েছে '+ic('check',13)+'</button>'
+    +'<button class="gearbtn" onclick="openNotifSettings()" aria-label="নোটিফিকেশন সেটিংস" title="সেটিংস">'+ic('gear',19)+'</button></div>'
+    +'<button class="nstrip" onclick="openNotifSettings()">'+ic('pin',15)
+    +'<span><b>'+esc(distTxt)+'</b> · '+audienceLabel()+' · ফোনে নোটিফিকেশন '+(pushEnabled()?'চালু':'বন্ধ')+'</span>'
+    +'<span class="chg">বদলান ›</span></button>';
   h+=notifFeedHTML();
-  h+='<div id="distList"></div><h2 class="sec" style="margin-top:16px">'+ic('pin',17)+' জেলা বাছাই করুন</h2>'
-    +'<p style="color:var(--muted);font-size:.82rem;line-height:1.55;margin-bottom:4px">যে জেলাগুলোতে খেদমত খুঁজছেন সেগুলো বেছে রাখুন। ওই জেলায় নতুন পোস্ট এলেই উপরের খবরে ও বেলের ব্যাজে জানিয়ে দেওয়া হবে।</p>';
-  DIVISIONS.forEach(function(dv){
-    h+='<h2 class="sec" style="font-size:.98rem">'+dv+' বিভাগ</h2><div class="distgrid">';
-    DISTRICTS[dv].forEach(function(d){
-      var on=fol.indexOf(d)>=0;
-      h+='<button class="chip'+(on?' on':'')+'" onclick="toggleFollowDistrict(\''+d+'\')">'+(on?ic('check',13)+' ':'')+d+'</button>';
-    });
-    h+='</div>';
-  });
-  h+='<p style="color:var(--muted);font-size:.8rem;line-height:1.55;margin-top:4px">'+ic('info',14)+' জেলার পছন্দ আপনার নিজের ফোনেই সংরক্ষিত থাকে। ফোন-নোটিফিকেশন চালু করলে শুধু বাছাই করা জেলার তালিকাটি নোটিফিকেশন পাঠানোর জন্য সার্ভারে রাখা হয় — নাম বা নম্বর নয়।</p>';
   $('#app').innerHTML=h;
   /* পেজ খুললেই বেলের ব্যাজ মুছে যাবে, কিন্তু না-পড়া সারি এই ভিজিটে হাইলাইট থাকবে */
   var _snap={};notifFeedItems().forEach(function(x){if(isNotifUnread(x))_snap[x.kind+':'+x.o.id]=true;});NOTIF_UNREAD_SNAP=_snap;
   try{localStorage.setItem('kg_notif_seen_at',new Date().toISOString());}catch(e){}
   var bb=document.getElementById('bellBadge');if(bb)bb.style.display='none';
 }
+function openNotifSettings(){
+  closeNotifSettings();
+  var fol=followDistricts();
+  var w=document.createElement('div');
+  w.className='permwrap';w.id='notifSetWrap';
+  w.onclick=function(e){if(e.target===w)closeNotifSettings();};
+  var h='<div class="setsheet" role="dialog" aria-label="নোটিফিকেশন সেটিংস"><div class="grab"></div>'
+    +'<h3>নোটিফিকেশন সেটিংস</h3><div class="sub">কোন খবর পেতে চান, এখান থেকে বেছে নিন। জেলা না বাছলে সব জেলার খবর আসবে।</div>'
+    +'<div class="lbl">কোন জেলার খবর চান?</div><div class="selchips">'
+    +(fol.length?fol.map(function(d){return '<button class="chip on" onclick="toggleFollowDistrict(\''+d+'\')">'+ic('check',13)+' '+esc(d)+'</button>';}).join(''):'<span style="color:var(--muted);font-size:.88rem">কোনো জেলা বাছাই করা নেই — সব জেলার খবর আসছে</span>')
+    +'</div>';
+  DIVISIONS.forEach(function(dv){
+    h+='<div class="lbl" style="font-size:.84rem;color:var(--muted)">'+dv+' বিভাগ</div><div class="distgrid">';
+    DISTRICTS[dv].forEach(function(d){
+      var on=fol.indexOf(d)>=0;
+      h+='<button class="chip'+(on?' on':'')+'" onclick="toggleFollowDistrict(\''+d+'\')">'+(on?ic('check',13)+' ':'')+d+'</button>';
+    });
+    h+='</div>';
+  });
+  h+='<div class="lbl">আপনি কে?</div><div class="tabs">'
+    +'<button class="'+(myAudience()==='candidate'?'on':'')+'" onclick="setAudience(\'candidate\')">'+ic('grad',15)+' আমি প্রার্থী</button>'
+    +'<button class="'+(myAudience()==='employer'?'on':'')+'" onclick="setAudience(\'employer\')">'+ic('mega',15)+' আমি নিয়োগদাতা</button>'
+    +'<button class="'+(myAudience()===''?'on':'')+'" onclick="setAudience(\'\')">দুটোই</button></div>'
+    +'<div class="switchrow"><div class="grow"><b>ফোনে নোটিফিকেশন</b><div style="color:var(--muted);font-size:.8rem;line-height:1.5">'+(INAPP?'অ্যাপের ভেতরে ফোন-নোটিফিকেশন এখনো চালু হয়নি — আপাতত অ্যাপ খুললেই নতুন পোস্টের খবর এখানে দেখতে পাবেন।':'চালু করলে নতুন পোস্ট এলেই ফোনে নোটিফিকেশন আসবে, অ্যাপ বন্ধ থাকলেও।')+'</div></div>'
+    +'<button class="switch'+(pushEnabled()?' on':'')+'" id="pushSwitch" onclick="togglePush()" aria-label="ফোনে নোটিফিকেশন"></button></div>'
+    +'<p style="color:var(--muted);font-size:.78rem;line-height:1.55">'+ic('info',14)+' জেলার পছন্দ আপনার নিজের ফোনেই সংরক্ষিত থাকে। ফোন-নোটিফিকেশন চালু করলে শুধু বাছাই করা জেলার তালিকাটি নোটিফিকেশন পাঠানোর জন্য সার্ভারে রাখা হয় — নাম বা নম্বর নয়।</p>'
+    +'<button class="done" onclick="closeNotifSettings()">হয়ে গেছে</button></div>';
+  w.innerHTML=h;
+  document.body.appendChild(w);
+}
+function closeNotifSettings(){var w=document.getElementById('notifSetWrap');if(w)w.remove();}
+function refreshNotifSettings(){if(document.getElementById('notifSetWrap'))openNotifSettings();}
 function toggleFollowDistrict(d){
   var a=followDistricts(),i=a.indexOf(d);
   if(i>=0){a.splice(i,1);toast(d+' জেলার নোটিফিকেশন বন্ধ হলো');}
@@ -1803,7 +1854,7 @@ function toggleFollowDistrict(d){
   saveFollowDistricts(a);
   computeNewNotifs();
   if(pushEnabled())syncPushSubscription();
-  render();
+  render();refreshNotifSettings();
 }
 /* ---------- Web Push (ব্রাউজার / PWA) ---------- */
 var SW_REG=null;
@@ -1854,7 +1905,7 @@ function myAudience(){try{return localStorage.getItem('kg_audience')||'';}catch(
 function setAudience(a){
   try{localStorage.setItem('kg_audience',a);}catch(e){}
   if(pushEnabled())syncPushSubscription();
-  render();
+  render();if(typeof refreshNotifSettings==='function')refreshNotifSettings();
 }
 function clearFollowDistricts(){
   saveFollowDistricts([]);
