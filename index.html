@@ -677,7 +677,7 @@ var JOBS=[],CANDS=[];
    তালিকা থেকে উধাও হতো। এখন প্রথম পেজ (২০০) দ্রুত আসে, বাকি পেজ
    range() দিয়ে পেছনে পেছনে লোড হয়; তালিকায় «আরো দেখুন» বোতাম। */
 var PAGE_SIZE=200,JOBS_OFF=0,CANDS_OFF=0,JOBS_DONE=true,CANDS_DONE=true,TOTAL_JOBS=null,TOTAL_CANDS=null;
-var FEED_SHOW=50,JOBS_SHOW=50,CANDS_SHOW=24,LOADING_MORE=false;
+var FEED_SHOW=12,JOBS_SHOW=50,CANDS_SHOW=24,LOADING_MORE=false;
 var USER=null,UNAME='';
 var F={q:'',org:'',post:'',district:''};
 var CF={q:'',division:'',post:''};
@@ -968,14 +968,14 @@ function chipsHTML(){
   h+='</div>';
   return h;
 }
-function setF(k,v){F[k]=v;FEED_SHOW=50;JOBS_SHOW=50;if(k==='district'){try{localStorage.setItem('kg_district',v);}catch(e){}}renderKeepScroll();}
+function setF(k,v){F[k]=v;FEED_SHOW=12;JOBS_SHOW=50;if(k==='district'){try{localStorage.setItem('kg_district',v);}catch(e){}}renderKeepScroll();}
 function myDistrict(){try{return localStorage.getItem('kg_district')||'';}catch(e){return '';}}
-function toggleMyDistrict(){var d=myDistrict();F.district=(F.district===d)?'':d;FEED_SHOW=50;JOBS_SHOW=50;renderKeepScroll();}
+function toggleMyDistrict(){var d=myDistrict();F.district=(F.district===d)?'':d;FEED_SHOW=12;JOBS_SHOW=50;renderKeepScroll();}
 function myDistrictChip(){var d=myDistrict();if(!d)return '';var on=F.district===d;return '<div class="chips"><button class="chip'+(on?' on':'')+'" onclick="toggleMyDistrict()">'+ic('pin',14)+' শুধু আমার জেলা: '+esc(d)+'</button></div>';}
 function setCF(k,v){CF[k]=v;CANDS_SHOW=24;renderKeepScroll();}
 function clearCFilters(){CF.q='';CF.division='';CF.post='';CANDS_SHOW=24;renderKeepScroll();}
 function filtersActive(){return !!(F.q||F.org||F.post||F.district);}
-function clearFilters(){F.q='';F.org='';F.post='';F.district='';FEED_SHOW=50;JOBS_SHOW=50;renderKeepScroll();}
+function clearFilters(){F.q='';F.org='';F.post='';F.district='';FEED_SHOW=12;JOBS_SHOW=50;renderKeepScroll();}
 function resetChipHTML(){return filtersActive()?'<div class="chips"><button class="chip" onclick="clearFilters()">'+ic('xc',14)+' ফিল্টার মুছুন</button></div>':'';}
 /* ---------- হোম আপডেট 2026-12-26 ---------- */
 var DHAKA_DAY=null;
@@ -1124,7 +1124,7 @@ function startHomePrayer(){
   HP_TIMER=setInterval(hpTick,1000);
 }
 
-function toggleDistrict(d){F.district=(F.district===d)?'':d;FEED_SHOW=50;JOBS_SHOW=50;try{localStorage.setItem('kg_district',F.district);}catch(e){}renderKeepScroll();}
+function toggleDistrict(d){F.district=(F.district===d)?'':d;FEED_SHOW=12;JOBS_SHOW=50;try{localStorage.setItem('kg_district',F.district);}catch(e){}renderKeepScroll();}
 function districtChipsHTML(){
   var counts={};
   JOBS.filter(freshPost).forEach(function(j){if(j.district)counts[j.district]=(counts[j.district]||0)+1;});
@@ -1257,9 +1257,8 @@ function viewHome(){
     +homePrayerHTML()
     +notifBannerHTML()+notifEntryHTML()
     +matchSectionHTML()
-    +recentlyViewedHTML()
     +(INAPP?'':'<a id="dlAppBtn" onclick="dlAppClick()" href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest/download/KhedmotPoint.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:12px;margin-top:11px;text-decoration:none;box-shadow:0 1px 4px rgba(20,35,28,.15)">'+ic('mobile',17)+' সম্পূর্ণ ফ্রি — অ্যাপ ডাউনলোড করুন</a><div id="dlFallback" style="display:none;text-align:center;margin-top:8px;font-size:.86rem"><a href="https://github.com/khedmotpoint/khedmotpoint.github.io/releases/latest" target="_blank" rel="noopener" style="font-weight:bold;text-decoration:underline">ডাউনলোড শুরু না হলে এখানে চাপুন</a></div>')
-    +'<div class="searchbar"><input id="hq" type="search" aria-label="খুঁজুন" placeholder="জেলা, উপজেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;FEED_SHOW=50;refreshFeed()" onchange="saveRecentSearch(this.value)">'
+    +'<div class="searchbar"><input id="hq" type="search" aria-label="খুঁজুন" placeholder="জেলা, উপজেলা, পদ বা প্রতিষ্ঠান খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;FEED_SHOW=12;refreshFeed()" onchange="saveRecentSearch(this.value)">'
     +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
     +recentSearchHTML('job')
     +chipsHTML()
@@ -1270,10 +1269,11 @@ function viewHome(){
     +'<h2 class="sec">সর্বশেষ নিয়োগ বিজ্ঞপ্তি</h2><div id="feed">'
     +(list.length?list.slice(0,FEED_SHOW).map(jobCard).join('')+loadMoreBtnHTML(Math.min(FEED_SHOW,list.length),list.length,JOBS_DONE,'loadMoreFeed'):'<div class="empty"><span class="big">'+ic('search',40)+'</span>এই ফিল্টারে কোনো পোস্ট পাওয়া যায়নি।<br>ফিল্টার বদলে আবার দেখুন।</div>')
     +'</div>'
+    +recentlyViewedHTML()
     +weeklyBestHTML()
     +'<h2 class="sec">খেদমত প্রার্থীরা</h2><div class="cgrid">'
-    +(CANDS.filter(freshPost).length?CANDS.filter(freshPost).slice(0,4).map(candCard).join(''):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এখনো কোনো প্রার্থীর প্রোফাইল নেই।<br>আপনার প্রোফাইল পোস্ট করুন।</div>')
-    +'</div><button class="btn ghost block" style="margin-top:12px" onclick="location.hash=\'#/cands\'">সব প্রার্থী দেখুন →</button>';
+    +(CANDS.filter(freshPost).length?CANDS.filter(freshPost).slice(0,12).map(candCard).join(''):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এখনো কোনো প্রার্থীর প্রোফাইল নেই।<br>আপনার প্রোফাইল পোস্ট করুন।</div>')
+    +'</div><button class="btn ghost block" style="margin-top:12px" onclick="location.hash=\'#/cands\'">আরো দেখুন →</button>';
   $('#app').innerHTML=h;
   startHeroSlides();
   startHomePrayer();
@@ -1302,10 +1302,10 @@ function loadMoreBtnHTML(shown,total,done,fn){
 }
 async function loadMoreFeed(){
   var list=JOBS.filter(matchJob);
-  if(FEED_SHOW<list.length){FEED_SHOW+=50;refreshFeed();return;}
+  if(FEED_SHOW<list.length){FEED_SHOW+=15;refreshFeed();return;}
   if(JOBS_DONE||LOADING_MORE)return;
   LOADING_MORE=true;refreshFeed();
-  try{await fetchPage('job');FEED_SHOW+=50;}catch(e){toast('আরো পোস্ট আনা যাচ্ছে না — ইন্টারনেট দেখুন।');}
+  try{await fetchPage('job');FEED_SHOW+=15;}catch(e){toast('আরো পোস্ট আনা যাচ্ছে না — ইন্টারনেট দেখুন।');}
   LOADING_MORE=false;refreshFeed();
 }
 async function loadMoreJobs(){
