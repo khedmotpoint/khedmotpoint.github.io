@@ -469,6 +469,66 @@ input,select,textarea{line-height:1.45}
 @keyframes esDot{0%,100%{opacity:.3;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
 @keyframes esFloat{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(-16px);opacity:.85}}
 @media(prefers-reduced-motion:reduce){#entrySplash *{animation:none!important}}
+
+/* ===== গোছানো পলিশ (মালিকের নির্দেশ 2026-12-30 রাত: শুরু থেকে শেষ, কোনো কম্প্রোমাইজ নয়) ===== */
+/* একই মাপের সিস্টেম: কার্ড ১৪, বোতাম/ইনপুট ১১, ছোট বোতাম ৯, চিপ গোল */
+body{overflow-x:hidden}
+img{max-width:100%}
+main{padding:12px 12px 10px}
+.card,.ccard,.profilehead,.duagroup,.hadcard{border-radius:14px}
+.card{padding:13px 14px 12px;margin:10px 0}
+.btn{border-radius:11px;min-height:44px;padding:10px 15px;white-space:nowrap}
+.btn.sm{border-radius:9px;min-height:38px;padding:7px 12px}
+.btn.block{white-space:normal}
+input.inp,textarea.inp,select.sel,.searchbar input{border-radius:11px}
+.searchbar input{min-width:0}
+.searchbar .btn{flex:none}
+.chip{min-height:40px;padding:7px 13px;display:inline-flex;align-items:center;gap:5px}
+.chips.fchips .chip{min-height:34px;padding:5px 11px;font-size:.8rem}
+.chips{gap:7px}
+.tabs button{min-height:44px;border-radius:9px}
+h2.sec{margin:18px 0 6px;display:flex;align-items:center;gap:7px}
+h2.sec:first-child{margin-top:4px}
+.backbtn{min-height:40px;padding:5px 0 2px}
+.jtitle{font-family:var(--font-head);font-weight:700;overflow-wrap:anywhere}
+.jorg{overflow-wrap:anywhere}
+.jhead>div{min-width:0}
+.badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.meta span{display:inline-flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+.cardfoot{flex-wrap:wrap}
+.cardfoot .ago{display:inline-flex;align-items:center;gap:4px}
+.ccard{display:flex;flex-direction:column}
+.ccard .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ccard .sub{overflow-wrap:anywhere}
+.ccard .cshare{margin-top:auto;padding-top:7px}
+.cgrid .empty{grid-column:1/-1}
+.detailrow .k{display:flex;align-items:center;gap:5px}
+.detailrow .v{min-width:0;overflow-wrap:anywhere}
+.callrow{flex-wrap:wrap}
+.callrow .btn{min-width:130px}
+.minirow .btn{flex:1 1 96px;white-space:normal;text-align:center}
+label.lbl{font-weight:bold;color:var(--ink);margin:13px 0 5px}
+.card>label.lbl:first-child{margin-top:2px}
+.empty{background:var(--surface);border:1.5px dashed var(--pink-soft);border-radius:14px;padding:30px 16px;margin:10px 0;color:var(--muted)}
+.empty .big{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--pink-bg);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
+.notice{border-radius:11px;line-height:1.55}
+header .logo,header .themebtn,header .bellbtn{width:38px;height:38px;border-radius:11px;flex:none}
+nav button{position:relative}
+nav button.on::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:16px 16px 6px}
+footer a{display:inline-block;padding:5px 3px;font-weight:bold}
+.menurow{min-height:52px}
+.card .menurow:last-child{border-bottom:none!important}
+.todaystrip,.notifbanner,.ptcard{border-radius:14px}
+.hpcard .hp-row{min-width:0}
+.hpcard .hp-row>span:last-child{min-width:0;overflow-wrap:anywhere}
+.hero{border-radius:16px}
+.hero .stat{border-radius:11px}
+.dr-item{min-height:54px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){.detailrow .k{width:94px}.callrow .btn{min-width:118px}.btn{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -845,7 +905,7 @@ function jobCard(j){
 function candCard(c){
   var av=safeImg(c.photo_url)?'<img src="'+esc(safeImg(c.photo_url))+'" alt="">':esc((c.name||'প').trim().charAt(0));
   return '<div class="ccard" onclick="location.hash=\'#/cand/'+c.id+'\'"><div class="avatar">'+av+'</div>'+((isNew(c.created_at)||daysOld(c.created_at,30))?'<div style="margin-bottom:4px">'+(isNew(c.created_at)?'<span class="badge newb">নতুন</span> ':'')+(daysOld(c.created_at,30)?'<span class="badge oldb">পুরনো</span>':'')+'</div>':'')
-    +'<div class="nm">'+esc(c.name)+vBadge(c)+'</div><div class="sub"><b style="color:var(--pink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+'<br>'+ic('phone',13)+' '+maskMobile(c.mobile)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div>' +(viewsHTML(c)?'<div style="margin-top:5px">'+viewsHTML(c)+'</div>':'')
+    +'<div class="nm">'+esc(c.name)+vBadge(c)+'</div><div class="sub"><b style="color:var(--accent-ink)">'+esc(c.post_wanted)+'</b><br>'+esc(c.qualification||'')+'<br>'+ic('pin',13)+' '+esc(c.district)+'<br>'+ic('phone',13)+' '+maskMobile(c.mobile)+(c.expected_hadiya?'<br>'+ic('money',13)+' '+esc(c.expected_hadiya):'')+'</div>' +(viewsHTML(c)?'<div style="margin-top:5px">'+viewsHTML(c)+'</div>':'')
     +'<button class="btn ghost sm cshare" onclick="event.stopPropagation();shareCand(\''+c.id+'\')">'+ic('share',15)+' শেয়ার করুন</button></div>';
 }
 function matchJob(j){
@@ -1077,7 +1137,7 @@ function viewHome(){
     +'</div>'
     +weeklyBestHTML()
     +'<h2 class="sec">খেদমত প্রার্থীরা</h2><div class="cgrid">'
-    +(CANDS.filter(freshPost).length?CANDS.filter(freshPost).slice(0,4).map(candCard).join(''):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এখনো কোনো প্রার্থীর প্রোফাইল নেই।</div>')
+    +(CANDS.filter(freshPost).length?CANDS.filter(freshPost).slice(0,4).map(candCard).join(''):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এখনো কোনো প্রার্থীর প্রোফাইল নেই।<br>আপনার প্রোফাইল পোস্ট করুন।</div>')
     +'</div><button class="btn ghost block" style="margin-top:12px" onclick="location.hash=\'#/cands\'">সব প্রার্থী দেখুন →</button>';
   $('#app').innerHTML=h;
   startHeroSlides();
@@ -1132,12 +1192,12 @@ function viewJobs(){
   var list=JOBS.filter(matchJob);
   var h='<h2 class="sec">'+ic('mega',18)+' সকল নিয়োগ বিজ্ঞপ্তি ('+bn(list.length)+')</h2>'
     +'<div class="searchbar"><input id="jq" type="search" placeholder="জেলা, উপজেলা অথবা পদের নাম লিখে খুঁজুন…" value="'+esc(F.q)+'" oninput="F.q=this.value;JOBS_SHOW=50;renderKeepScroll()">'
-    +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' দিন</button></div>'
+    +'<button class="btn" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' পোস্ট</button></div>'
     +chipsHTML()
      +'<div style="margin-top:8px"><select class="sel" onchange="setF(\'district\',this.value)">'+districtOptions(F.district)+'</select></div>'
     +districtChipsHTML()+myDistrictChip()
     +resetChipHTML()
-    +(list.length?list.slice(0,JOBS_SHOW).map(jobCard).join('')+loadMoreBtnHTML(Math.min(JOBS_SHOW,list.length),list.length,JOBS_DONE,'loadMoreJobs'):'<div class="empty"><span class="big">'+ic('inbox',40)+'</span>এই ফিল্টারে কোনো নিয়োগ বিজ্ঞপ্তি নেই।</div>');
+    +(list.length?list.slice(0,JOBS_SHOW).map(jobCard).join('')+loadMoreBtnHTML(Math.min(JOBS_SHOW,list.length),list.length,JOBS_DONE,'loadMoreJobs'):'<div class="empty"><span class="big">'+ic('inbox',40)+'</span>এই ফিল্টারে কোনো নিয়োগ বিজ্ঞপ্তি নেই।<br>ফিল্টার বদলে আবার দেখুন।</div>');
   $('#app').innerHTML=h;
 }
 function findJob(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id===id)return JOBS[i];for(var i=0;i<DEMO_JOBS.length;i++)if(DEMO_JOBS[i].id===id)return DEMO_JOBS[i];return null;}
@@ -1182,7 +1242,7 @@ function viewCands(){
   POST_CATS.forEach(function(c){h+='<button class="chip'+(CF.post===c.id?' on':'')+'" onclick="setCF(\'post\',\''+c.id+'\')">'+c.label+'</button>';});
   h+='</div>'
     +((CF.q||CF.division||CF.post)?'<div class="chips"><button class="chip" onclick="clearCFilters()">'+ic('xc',14)+' ফিল্টার মুছুন</button></div>':'')
-    +(list.length?'<div class="cgrid">'+list.slice(0,CANDS_SHOW).map(candCard).join('')+'</div>'+loadMoreBtnHTML(Math.min(CANDS_SHOW,list.length),list.length,CANDS_DONE,'loadMoreCands'):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এই ফিল্টারে কোনো প্রার্থী পাওয়া যায়নি।</div>')
+    +(list.length?'<div class="cgrid">'+list.slice(0,CANDS_SHOW).map(candCard).join('')+'</div>'+loadMoreBtnHTML(Math.min(CANDS_SHOW,list.length),list.length,CANDS_DONE,'loadMoreCands'):'<div class="empty"><span class="big">'+ic('grad',40)+'</span>এই ফিল্টারে কোনো প্রার্থী পাওয়া যায়নি।<br>ফিল্টার বদলে আবার দেখুন।</div>')
     +'<button class="btn block" style="margin-top:14px" onclick="location.hash=\'#/post\'">'+ic('plus',15)+' আপনার প্রোফাইল পোস্ট করুন</button>';
   $('#app').innerHTML=h;
 }
@@ -1547,15 +1607,15 @@ async function viewMe(){
     +'<h2 class="sec">কালার থিম</h2><div class="themegrid" id="themeGridMe"></div>';
   var mine=await loadMine();
   var mj=$('#mine'),mc=$('#minec'),sv=$('#saved');if(!mj)return;
-  mj.innerHTML=mine.jobs.length?mine.jobs.map(myJobRow).join(''):'<div class="empty">এখনো কোনো বিজ্ঞপ্তি দেননি।</div>';
-  mc.innerHTML=mine.cands.length?mine.cands.map(myCandRow).join(''):'<div class="empty">এখনো কোনো প্রোফাইল পোস্ট করেননি।</div>';
+  mj.innerHTML=mine.jobs.length?mine.jobs.map(myJobRow).join(''):'<div class="empty"><span class="big">'+ic('mega',36)+'</span>এখনো কোনো বিজ্ঞপ্তি দেননি।<br>উপরের «নতুন পোস্ট» বোতামে চাপ দিয়ে প্রথম বিজ্ঞপ্তি দিন।</div>';
+  mc.innerHTML=mine.cands.length?mine.cands.map(myCandRow).join(''):'<div class="empty"><span class="big">'+ic('grad',36)+'</span>এখনো কোনো প্রোফাইল পোস্ট করেননি।<br>প্রোফাইল পোস্ট করলে প্রতিষ্ঠানগুলো আপনাকে খুঁজে পাবে।</div>';
   var sList=JOBS.filter(function(j){return isSaved(j.id);});
-  sv.innerHTML=sList.length?sList.map(jobCard).join(''):'<div class="empty">কোনো পোস্ট সেভ করা নেই। পোস্টের সেভ বোতামে চাপ দিয়ে সেভ করুন।</div>';
+  sv.innerHTML=sList.length?sList.map(jobCard).join(''):'<div class="empty"><span class="big">'+ic('bookmark',36)+'</span>কোনো পোস্ট সেভ করা নেই।<br>পোস্টের সেভ বোতামে চাপ দিয়ে সেভ করুন।</div>';
   var st=$('#mystats');if(st)st.innerHTML=statBox(mine.jobs.length,'নিয়োগ বিজ্ঞপ্তি')+statBox(mine.cands.length,'প্রার্থী প্রোফাইল')+statBox(sList.length,'সেভ করা');
   fillThemeGrids();
 }
-function statBox(n,label){return '<div style="flex:1;background:var(--pink-bg);border-radius:14px;padding:10px 4px"><div style="font-size:1.2rem;font-weight:bold;color:var(--pink-dark)">'+bn(n)+'</div><div style="font-size:.75rem;color:var(--muted)">'+label+'</div></div>';}
-function menuRow(icon,label,anchor,act){var oc=act||("document.querySelector('"+anchor+"').scrollIntoView({behavior:'smooth'})");return '<button onclick="'+oc+'" style="display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--border);padding:13px 2px;font:inherit;color:var(--ink);cursor:pointer;text-align:left">'+ic(icon,20)+'<span style="flex:1">'+label+'</span><span style="color:var(--muted)">›</span></button>';}
+function statBox(n,label){return '<div style="flex:1;background:var(--pink-bg);border-radius:14px;padding:10px 4px"><div style="font-size:1.2rem;font-weight:bold;color:var(--accent-ink)">'+bn(n)+'</div><div style="font-size:.75rem;color:var(--muted)">'+label+'</div></div>';}
+function menuRow(icon,label,anchor,act){var oc=act||("document.querySelector('"+anchor+"').scrollIntoView({behavior:'smooth'})");return '<button class="menurow" onclick="'+oc+'" style="display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;font:inherit;color:var(--ink);cursor:pointer;text-align:left">'+ic(icon,20)+'<span style="flex:1">'+label+'</span><span style="color:var(--muted)">›</span></button>';}
 async function editMyName(){var v=prompt('আপনার নাম লিখুন',UNAME||'');if(!v||!v.trim())return;v=v.trim();UNAME=v;try{localStorage.setItem('kg_name',v);await SB.from('profiles').update({display_name:v}).eq('id',USER.id);if(PROFILE)PROFILE.display_name=v;}catch(e){}toast('নাম বদল হয়েছে');render();}
 function myJobRow(j){
   return '<div class="card"><div class="jtitle">'+esc(j.post_title)+' — '+esc(j.org_name)+'</div>'
